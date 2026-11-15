@@ -63,6 +63,14 @@ const sections = [
             { head: 'Termination by Us', body: 'We may suspend or terminate accounts that violate these Terms, engage in fraud, or fail to maintain payment for more than 30 days — with 7 days\' written notice except in cases of serious violations (e.g., fraud, illegal activity) which may result in immediate termination.' },
         ],
     },
+    {
+        icon: <FileText size={20} />, color: '#0284c7', bg: '#f0f9ff',
+        title: '7. Digital Services & Third-Party Advertising (Google AdSense)',
+        content: [
+            { head: 'Digital Services & Third-Party Advertisements', body: 'OnePath Lab public web pages and patient-facing digital receipts may display relevant, non-intrusive healthcare partner advertisements served via Google AdSense and accredited digital advertising networks.' },
+            { head: 'Health Data Confidentiality', body: 'No clinical test parameters, medical reports, or protected health information (PHI) are ever shared with or accessible to advertising networks. Advertisements are served in strict compliance with Google publisher policies and Indian privacy regulations.' },
+        ],
+    },
 ]
 
 export default function TermsAndConditions() {

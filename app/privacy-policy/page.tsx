@@ -62,6 +62,15 @@ const sections = [
             { head: 'Right to Withdraw Consent & Nominate', body: 'Patients have the statutory right to withdraw consent for non-essential communications (such as marketing announcements or AI assistance opt-in) and nominate an individual to exercise their rights in case of death or incapacity.' },
         ],
     },
+    {
+        icon: <FileText size={20} />, color: '#ea580c', bg: '#fff7ed',
+        title: '7. Advertising, Cookies & Third-Party Vendors (Google AdSense)',
+        content: [
+            { head: 'Third-Party Advertising & Cookies', body: 'Third party vendors, including Google, use cookies to serve ads based on a user\'s prior visits to our website or other websites on the Internet. Google\'s use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our sites and/or other sites on the Internet.' },
+            { head: 'Personalized Advertising Opt-Out', body: 'Users may opt out of personalized advertising by visiting Google Ads Settings (https://www.google.com/settings/ads) or through www.aboutads.info. We enforce strict medical and healthcare-only filtering to ensure all displayed content is safe, non-intrusive, and relevant.' },
+            { head: 'Zero Patient Clinical Data Sharing', body: 'Diagnostic test parameters, medical reports, and protected health information (PHI) are strictly isolated and are NEVER shared with or accessible to third-party advertising partners or ad networks.' },
+        ],
+    },
 ]
 
 export default function PrivacyPolicy() {
