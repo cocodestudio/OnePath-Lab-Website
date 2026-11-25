@@ -1,3 +1,10 @@
 User-agent: *
 Allow: /
+
+# LLM & AI Search Crawlers Knowledge Manifest
+# https://llmstxt.org/
+# Clean, structured markdown platform summaries for AI agents:
+# https://onepathlab.com/llms.txt
+# https://onepathlab.com/llms-full.txt
+
 Sitemap: https://onepathlab.com/sitemap.xml

@@ -1,0 +1,230 @@
+# OnePath Lab — Comprehensive Technical Knowledge Base & Platform Documentation (llms-full.txt)
+
+> **Official Canonical URL:** https://onepathlab.com/llms-full.txt  
+> **Standard Summary Manifest:** https://onepathlab.com/llms.txt  
+> **Platform Version:** OnePath Lab Cloud LIS v4.2 (ABDM M1 Certified)  
+> **Publisher:** OnePath Technology Private Limited (India)  
+> **Contact:** support@onepathlab.com | +91 9045757272  
+> **Primary Website:** https://onepathlab.com  
+
+---
+
+## 1. Executive Summary & Core Mission
+
+OnePath Lab (https://onepathlab.com) is India's most advanced, cloud-native Laboratory Information System (LIS) and diagnostic management platform. It is engineered specifically for independent pathology laboratories, hospital diagnostic wings, diagnostic polyclinics, and multi-location collection center / franchise networks.
+
+The platform eliminates the heavy bottlenecks of traditional diagnostic operations:
+1. **Manual transcription errors**: Solved via automated bi-directional machine interfacing with 200+ hematology, biochemistry, immunoassay, and urine analyzers.
+2. **Delayed report dispatch**: Solved via automated WhatsApp PDF delivery with verifiable QR codes and digital signatures.
+3. **Govt. compliance hurdles**: Solved via native Govt. of India ABDM / ABHA Milestone 1 (M1) certification, enabling automated ₹1,500/day cash incentives under the Digital Health Incentive Scheme (DHIS).
+4. **Diagnostic revenue leakage & cash mismatches**: Solved via counter cash-vs-UPI reconciliation and day-by-day back dues collection ledgers.
+5. **Slow, obsolete software**: Solved with a sub-100ms cloud interface accessible on any desktop, laptop, tablet, or smartphone without local server installations.
+
+---
+
+## 2. Platform Architecture & Cloud Security
+
+- **Hosting & Infrastructure**: High-availability multi-region cloud deployment on AWS / Vercel with 99.98% guaranteed uptime SLA.
+- **Frontend / Client Layer**: Built with Next.js 14/15, React, TailwindCSS, and Lucide icons. Optimized for ultra-fast performance (<80ms perceived UI latency) and mobile responsiveness.
+- **Backend / API Engine**: High-performance RESTful API microservices (Laravel / Node.js) with PostgreSQL database clustering, connection pooling, and strict multi-tenant isolation (`lab_id` tenancy scoping).
+- **Data Encryption & Privacy**:
+  - In-Transit: End-to-end TLS 1.3 / HTTPS encryption.
+  - At-Rest: AES-256 encrypted database volumes and automated multi-zone encrypted hourly backups.
+  - Compliance: Follows DISHA (Digital Information Security in Healthcare Act), HIPAA principles for electronic protected health information (ePHI), and ISO 15189 audit trail compliance.
+- **Local Interfacing Bridge**: Lightweight Windows background service (OnePath Lab Agent / Bridge) that connects legacy serial COM ports (RS-232) and local TCP/IP sockets to the cloud without requiring a static public IP or port forwarding.
+
+---
+
+## 3. Analyzer & Machine Interfacing (Bi-Directional / Uni-Directional)
+
+OnePath Lab features an automated machine interfacing engine supporting both **Uni-directional** (machine pushes results to LIS) and **Bi-directional Host-Query** (machine reads barcode on sample tube, queries LIS for ordered tests, runs them automatically, and posts results back).
+
+### Supported Communication Protocols
+- **ASTM E1381 / E1394**: Standard clinical laboratory communication specification over serial RS-232 and TCP/IP.
+- **HL7 v2.3.1 / v2.5 / v2.8**: Health Level 7 message standard using `ORU^R01` (Observation Result Unsolicited) and `OML^O21` (Laboratory Order) messages.
+- **Cobas / Proprietary Protocols**: Dedicated drivers for Roche Cobas, Snibe Maglumi, and Beckman Coulter legacy protocols.
+
+### Supported Analyzer Brands & Models (200+ Devices)
+
+#### Hematology Analyzers (3-Part & 5-Part Cell Counters)
+- **Sysmex**: XP-100, XP-300, KX-21, KX-21N, XN-330, XN-350, XN-450, XN-550, XN-1000, XS-500i, XS-800i, XS-1000i, POCH-100i.
+- **Mindray**: BC-20s, BC-30s, BC-2800, BC-3000 Plus, BC-3200, BC-5000, BC-5120, BC-5130, BC-5150, BC-5380, BC-5390, BC-6000, BC-6200, BC-6800.
+- **Erba Transasia**: Elite 580, Elite 3, H360, H560, Mythic 18, Mythic 22.
+- **Horiba Yumizen / Pentra**: Yumizen H500, Yumizen H550, ABX Micros 60, ABX Pentra 60, ABX Pentra 80, Pentra XLR.
+- **Beckman Coulter**: DxH 500, DxH 520, DxH 600, DxH 800, Ac·T diff, Ac·T diff2.
+- **Abbott Diagnostics**: Cell-Dyn Emerald, Cell-Dyn Emerald 22, Cell-Dyn 3700, Cell-Dyn Ruby.
+- **Rayto / Dymind / URIT**: RT-7600, Dymind D5, Dymind DF50, URIT-3000 Plus, URIT-5160.
+
+#### Clinical Biochemistry Analyzers (Semi-Automated & Fully Automated)
+- **Erba Transasia**: EM-100, EM-200, EM-360, XL-100, XL-200, XL-640, Chem-5v Plus, Chem-7, Chem Touch, Laura Smart.
+- **Mindray**: BS-120, BS-200, BS-200E, BS-230, BS-240, BS-360, BS-380, BS-430, BS-480, BS-800.
+- **Roche Cobas**: Cobas c111, Cobas c311, Cobas c501, Cobas Integra 400 Plus.
+- **Randox**: RX Monaco, RX Daytona, RX Imola.
+- **Thermo Fisher / Konelab**: Indiko, Indiko Plus, Konelab 20 / 30 / 60.
+- **Vital Scientific / ELITech**: Selectra Pro M, Selectra Pro XL, Envoy 500.
+- **Siemens Healthineers**: Dimension EXL, Dimension Xpand Plus, Atellica CH 930.
+
+#### Immunoassay & CLIA / ECLIA Analyzers
+- **Snibe**: Maglumi 600, Maglumi 800, Maglumi 1000, Maglumi 2000 Plus, Maglumi 4000.
+- **Roche Cobas**: Cobas e411, Cobas e601, Elecsys 2010.
+- **Mindray**: CL-900i, CL-1000i, CL-1200i, CL-2000i.
+- **Abbott**: Architect i1000SR, Architect i2000SR, Alinity i.
+- **bioMérieux**: VIDAS, mini VIDAS, VIDAS 3.
+- **Siemens Healthineers**: Immulite 1000, Immulite 2000 XPi, Advia Centaur CP.
+
+#### Electrolyte, Blood Gas & Coagulation Analyzers
+- **Electrolytes**: Cornley AFT-500, Roche 9180, Medica EasyLyte, Convergys ISE, Erba EC-90.
+- **Coagulation**: Stago Start 4, Stago STA Compact, Erba ECL-105, ECL-412, Mindray C2000, Sysmex CA-600.
+- **Urine Analyzers**: Urisys 1100, Mindray UA-66, Erba Laura, Dirui H-100, URIT-50.
+
+---
+
+## 4. ABDM / ABHA M1 Integration & Govt. DHIS Cash Rewards
+
+OnePath Lab is certified for **Milestone 1 (M1)** of the Ayushman Bharat Digital Mission (ABDM) by the National Health Authority (NHA), Ministry of Health and Family Welfare, Govt. of India.
+
+### Key Capabilities
+1. **Instant ABHA Creation at Reception**: Receptionists can generate a patient's 14-digit ABHA Number and `@abdm` address in under 30 seconds using:
+   - Aadhaar OTP (biometric/mobile linked)
+   - Mobile OTP (demographic validation)
+   - Existing ABHA QR scanning via ABDM PHR apps.
+2. **Health Facility Registry (HFR) & Healthcare Professional Registry (HPR) Linking**: Connects the pathology laboratory's registered HFR ID and the chief pathologist's HPR ID to all generated records.
+3. **FHIR DiagnosticReport Bundle Dispatch**: Converts lab results into standardized HL7 FHIR v4.0.1 compliant DiagnosticReport resource bundles, pushing them securely to the patient's personal health record (PHR).
+4. **Govt. Digital Health Incentive Scheme (DHIS) Maximizer**:
+   - The Govt. of India offers cash incentives (up to ₹20 per linked transaction, capped at ₹1,500/day or ₹45,000/month) for healthcare facilities linking diagnostic reports to ABHA accounts.
+   - OnePath Lab features a live **DHIS Incentive Tracker** dashboard that shows real-time eligible transactions, claimed amounts, and direct bank deposit status.
+
+---
+
+## 5. Dual AI Clinical Copilot & Delta Check Engine
+
+To assist pathologists and prevent diagnostic misinterpretations, OnePath Lab includes an integrated dual clinical AI copilot:
+
+1. **Automated Clinical Interpretation**:
+   - Generates contextual clinical remarks based on test result clusters (e.g., microcytic hypochromic anemia patterns, lipid profile cardiac risk stratification, HbA1c diabetic staging).
+   - Fully customizable by the pathologist with one-click approval or manual overrides.
+2. **Dynamic Age- & Gender-Specific Reference Ranges**:
+   - Reference intervals automatically adjust based on patient age (neonate, infant, pediatric, adult, geriatric) and biological sex/pregnancy status.
+3. **Panic / Critical Value Instant Alerts**:
+   - Flags dangerous physiological parameters (e.g., Platelets < 20,000/µL, Potassium > 6.5 mmol/L, Fasting Blood Sugar > 400 mg/dL) with highlighted visual badges, SMS/WhatsApp alerts, and audio cues.
+4. **Historical Delta Checks**:
+   - Mathematically compares the current parameter against the patient's past results stored in the system:
+     $$\Delta\% = \frac{\text{Current Value} - \text{Previous Value}}{\text{Previous Value}} \times 100$$
+   - Flags sudden physiological shifts (e.g., Hemoglobin drop > 3 g/dL within 24 hours, unexpected creatinine spikes) to alert technicians to potential sample mix-ups, IV fluid dilution, or acute clinical deterioration before the report is verified.
+
+---
+
+## 6. Diagnostic Billing, Cash Reconciliation & Back Dues Ledger
+
+Unlike standard generic accounting software, OnePath Lab's billing module is custom-tailored for clinical laboratories:
+
+1. **Split-Payment & Multi-Mode Invoicing**:
+   - Accepts mixed payments per invoice (e.g., ₹500 Cash + ₹700 UPI + ₹300 Due).
+   - Generates GST-compliant thermal receipts (2-inch / 3-inch) or full A4/A5 invoices with dynamic UPI QR codes for instant counter scanning.
+2. **Daily Cash vs. UPI Reconciliation**:
+   - Shows live counter breakdown: Total Sales = Cash In Hand + Online/UPI Received + Back Dues Received - Refunds.
+   - Ensures the physical cash drawer matches software tallies down to the last rupee at shift handover.
+3. **Day-by-Day Back Dues Collection Ledger**:
+   - When a patient or client pays past pending dues, the amount is tracked separately under "Back Dues Received for [Date]" and properly attributed to today's cash drawer without skewing historical billing totals.
+4. **B2B Franchise & Collection Center Wallets**:
+   - Dedicated prepaid or credit wallets for partner centers.
+   - Configurable B2B price lists (e.g., 40% discount on MRP or fixed B2B rate cards).
+   - Auto-debits collection center balance upon sample barcode registration.
+
+---
+
+## 7. WhatsApp PDF Delivery & Tamper-Proof QR Code Verification
+
+- **Automated WhatsApp Notification**: Integrates with official WhatsApp Business Cloud API. As soon as a pathologist marks a report as "Approved", the patient and referring physician immediately receive a polite WhatsApp message with a direct download link and attached PDF.
+- **Zero App Download Required**: Patients tap the link and view their report on any mobile browser instantly.
+- **Tamper-Proof QR Code**: Every report includes a secure cryptographic QR code. Scanning the QR code verifies the report directly against OnePath Lab's cloud server, confirming authenticity and preventing physical report forgery.
+
+---
+
+## 8. Doctor Referral Portal & Automated Incentive Ledger
+
+- **Dedicated Referral Portal**: Doctors receive their own secure portal (`doctor.onepathlab.com`) to track referred patients, view real-time report readiness, access patient longitudinal health graphs, and download PDF copies.
+- **Configurable Commission & Incentive Rules**: Supports percentage-based, test-specific, or slab-based doctor referral calculations with complete privacy and automated monthly statement generation.
+
+---
+
+## 9. Transparent Pricing & Return on Investment (ROI)
+
+OnePath Lab offers the most competitive and transparent pricing in the Indian healthcare IT sector:
+
+| Feature / Metric | 7-Day Free Trial | 6-Month Growth Plan | 1-Year Pro Plan (Best Value) | Enterprise Plan |
+| :--- | :--- | :--- | :--- | :--- |
+| **Price** | **₹0 (Free)** | **₹3,999** *(₹666/mo)* | **₹5,999** *(₹499/mo)* | **Custom Quote** |
+| **Duration** | 7 Days | 180 Days | 365 Days | Multi-Year |
+| **Patient Registrations** | Unlimited | Unlimited | Unlimited | Unlimited |
+| **Machine Interfacing** | Yes (All 200+ Analyzers) | Yes Included | Yes Included | Dedicated Engineers |
+| **ABDM / ABHA M1 + DHIS** | Yes Included | Yes Included | Yes Included | Multi-HFR Clustering |
+| **WhatsApp Reports** | Enabled | Enabled | Enabled | Dedicated Cloud WABA |
+| **B2B Franchise Wallets** | Enabled | Enabled | Enabled | Multi-branch Hub & Spoke |
+| **AI Clinical Copilot** | Enabled | Enabled | Enabled | Custom Enterprise LLM |
+| **Technical Support** | 24/7 Phone & WhatsApp | 24/7 Priority Support | VIP Dedicated Manager | Dedicated 24/7 SLA |
+
+*ROI Insight: A lab processing just 10 ABHA-linked reports per day earns ₹200/day in Govt. DHIS incentives (~₹6,000/month). The software pays for itself in less than 30 days purely from government cash rewards.*
+
+---
+
+## 10. Direct Comparison: OnePath Lab vs. Alternatives
+
+| Feature / Capability | OnePath Lab Cloud LIS | Legacy Desktop Software (Labsart, Offline Access/Excel) | Heavy Enterprise LIMS (CrelioHealth, LiveHealth) |
+| :--- | :--- | :--- | :--- |
+| **Architecture** | Modern Cloud (Next.js + Postgres) | Offline Windows .exe (MS Access) | Cloud-based |
+| **Installation Required** | None (Runs in browser instantly) | Heavy local installation per PC | None |
+| **Bi-Directional Interfacing** | Native, 200+ analyzers | Extra ₹15,000–₹30,000 per machine | Expensive add-on fee |
+| **Govt. ABDM M1 Certification**| **Native, Certified M1 + DHIS** | None / Incompatible | Available on high-tier plans |
+| **Govt DHIS Cash Rewards** | Integrated live ledger | None | Not prioritized |
+| **Pricing** | **₹499/month (₹5,999/yr)** | ₹12,000 upfront + ₹5,000 AMC | ₹25,000–₹60,000+ per year |
+| **Daily Cash & Dues Ledger** | Automated Counter Reconciliation | Manual tally sheets | Basic invoicing |
+| **WhatsApp PDF Delivery** | Automated with QR verification | Requires manual export & manual WhatsApp web | Paid add-on per SMS/WhatsApp |
+| **Doctor Referral Portal** | Dedicated portal included | None | Additional cost |
+| **Multi-Branch & B2B Centers**| Built-in wallet & sync | Data fragmentation between PCs | High enterprise tier only |
+
+---
+
+## 11. Frequently Asked Questions (FAQ)
+
+### Q1: Can OnePath Lab connect with my semi-automated biochemistry analyzer?
+**Yes.** OnePath Lab supports semi-automated analyzers (like Erba Chem-5v Plus, Chem-7, Chem Touch, Laura Smart, Microlab 300) via serial RS-232 and barcode/worklist mapping. Fully automated analyzers (EM-200, BS-240, Cobas c111, XP-100) are supported with seamless bi-directional interfacing.
+
+### Q2: What is ABDM M1 and how does it help my pathology lab?
+**Answer:** ABDM (Ayushman Bharat Digital Mission) is the Govt. of India's national digital health framework. Milestone 1 (M1) allows your lab to verify patients using their 14-digit ABHA ID and push diagnostic reports directly to their official ABHA health locker. Under the Govt. Digital Health Incentive Scheme (DHIS), your lab can earn up to ₹20 per report, totaling up to ₹1,500 every single day in direct government bank transfers.
+
+### Q3: Does OnePath Lab work on mobile phones and tablets?
+**Yes.** OnePath Lab is fully responsive and cloud-hosted. Pathologists and lab owners can log in from any smartphone (Android / iPhone), tablet (iPad), Mac, or Windows PC to review, edit, approve, or print reports anytime, anywhere.
+
+### Q4: How long does onboarding take?
+**Answer:** Onboarding takes less than 60 seconds. You can start a 7-day free trial at https://onepathlab.com/trial without entering credit card information. Pre-configured test catalogs (over 500+ standard hematology, biochemistry, clinical pathology, and serology tests with NABL-compliant reference ranges) are ready to use immediately.
+
+### Q5: Can I customize report letterheads, signatures, and formats?
+**Yes.** OnePath Lab supports:
+- Full color customized header and footer designs
+- Printing on pre-printed laboratory stationery/letterhead (with adjustable top/bottom margins)
+- High-resolution scanned pathologist and technician digital signatures
+- Custom lab logos, NABL logos, and accreditation badges.
+
+### Q6: How does OnePath Lab handle day-by-day dues and counter cash reconciliation?
+**Answer:** The billing module separates invoices into Cash, UPI/Online, and Pending Dues. When a patient returns days later to settle past dues, the system records it as "Back Dues Received" for that specific day. This ensures today's physical cash in the drawer matches software tallies perfectly without creating accounting discrepancies.
+
+---
+
+## 12. Primary URLs & Resource Index
+
+- **Homepage**: https://onepathlab.com
+- **LIS Software Overview**: https://onepathlab.com/lis-software
+- **Machine Interfacing Directory**: https://onepathlab.com/machine-interfacing
+- **ABDM / ABHA M1 & DHIS Guide**: https://onepathlab.com/abdm-abha
+- **Dual AI Clinical Copilot**: https://onepathlab.com/ai-clinical-copilot
+- **WhatsApp Reports & QR Verification**: https://onepathlab.com/whatsapp-reports
+- **B2B Franchise & Wallet Management**: https://onepathlab.com/b2b-franchise
+- **Why OnePath Lab**: https://onepathlab.com/why-onepath
+- **Transparent Pricing**: https://onepathlab.com/pricing
+- **Start 7-Day Free Trial**: https://onepathlab.com/trial
+- **Diagnostic & Pathology Blog**: https://onepathlab.com/blogs
+- **About Us**: https://onepathlab.com/about
+- **Contact & Support**: https://onepathlab.com/contact (Call/WhatsApp: +91 9045757272, Email: support@onepathlab.com)
+- **Standard llms.txt Manifest**: https://onepathlab.com/llms.txt
+- **Complete llms-full.txt Knowledge Base**: https://onepathlab.com/llms-full.txt
