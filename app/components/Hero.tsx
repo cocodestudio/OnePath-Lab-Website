@@ -1,521 +1,723 @@
 'use client'
+
 import Link from 'next/link'
-import { useEffect, useState, useRef } from 'react'
-import { ArrowRight, Wand2, Search, HelpCircle, Bell, Zap, Shield, TrendingUp } from 'lucide-react'
+import {
+    ArrowRight,
+    Lock,
+    Search,
+    Activity,
+    Users,
+    Microscope,
+    Boxes,
+    FileText,
+    Plus,
+} from 'lucide-react'
+
+const navItems = [
+    { icon: <Activity size={16} strokeWidth={1.5} aria-hidden="true" />, label: 'Accession', active: true },
+    { icon: <Users size={16} strokeWidth={1.5} aria-hidden="true" />, label: 'Reception desk', active: false },
+    { icon: <Microscope size={16} strokeWidth={1.5} aria-hidden="true" />, label: 'Analysis', active: false },
+    { icon: <Boxes size={16} strokeWidth={1.5} aria-hidden="true" />, label: 'Reagent stock', active: false },
+    { icon: <FileText size={16} strokeWidth={1.5} aria-hidden="true" />, label: 'Reports', active: false },
+]
+
+const deltaPoints = [
+    { month: 'Jul', val: 11.8, x: 24, y: 28 },
+    { month: 'Aug', val: 11.4, x: 110, y: 36 },
+    { month: 'Sep', val: 11.1, x: 196, y: 42 },
+    { month: 'Oct', val: 10.6, x: 282, y: 52 },
+    { month: 'Nov', val: 8.2, x: 368, y: 98 },
+]
+
+const recentQueue = [
+    { id: '#B-40893', name: 'Priya Sharma', test: 'Thyroid panel', status: 'Processing', tone: 'warning' },
+    { id: '#B-40891', name: 'Harpreet Singh', test: 'Lipid profile', status: 'Verified', tone: 'positive' },
+    { id: '#B-40889', name: 'Asha Verma', test: 'CBC + ESR', status: 'Sent on WhatsApp', tone: 'accent' },
+]
+
+const trustMetrics = [
+    { value: '200+', label: 'Labs onboarded', note: 'Across India' },
+    { value: '100K+', label: 'Reports monthly', note: 'PDF & QR verified' },
+    { value: '99.9%', label: 'Uptime SLA', note: 'AWS Mumbai region' },
+    { value: '4.9 / 5', label: 'Lab rating', note: '248 verified reviews' },
+]
 
 export default function Hero() {
-    const [mounted, setMounted] = useState(false)
-    const cardRef = useRef<HTMLDivElement>(null)
-    const orb1Ref = useRef<HTMLDivElement>(null)
-    const orb2Ref = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        setMounted(true)
-        let ticking = false
-        let curScrollY = 0
-        let normX = 0
-        let normY = 0
-
-        const applyTransform = () => {
-            if (cardRef.current) {
-                const tiltX = normY * 5
-                const tiltY = normX * -5
-                cardRef.current.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(${curScrollY * -0.03}px)`
-            }
-            if (orb1Ref.current) {
-                orb1Ref.current.style.transform = `translate(${normX * -20}px, ${normY * -16}px)`
-            }
-            if (orb2Ref.current) {
-                orb2Ref.current.style.transform = `translate(${normX * 20}px, ${normY * 16}px)`
-            }
-            ticking = false
-        }
-
-        const handleScroll = () => {
-            curScrollY = window.scrollY
-            if (!ticking) {
-                requestAnimationFrame(applyTransform)
-                ticking = true
-            }
-        }
-
-        const handleMouse = (e: MouseEvent) => {
-            normX = e.clientX / window.innerWidth - 0.5
-            normY = e.clientY / window.innerHeight - 0.5
-            if (!ticking) {
-                requestAnimationFrame(applyTransform)
-                ticking = true
-            }
-        }
-
-        window.addEventListener('scroll', handleScroll, { passive: true })
-        if (typeof window !== 'undefined' && window.innerWidth > 860) {
-            window.addEventListener('mousemove', handleMouse, { passive: true })
-        }
-
-        return () => {
-            window.removeEventListener('scroll', handleScroll)
-            window.removeEventListener('mousemove', handleMouse)
-        }
-    }, [])
-
     return (
-        <section
-            className="hero-section"
-            style={{
-                position: 'relative', minHeight: '100vh',
-                display: 'flex', flexDirection: 'column', alignItems: 'center',
-                background: '#ffffff',
-                overflow: 'hidden', width: '100%', boxSizing: 'border-box',
-            }}
-        >
-            {/* ─── Animated Mesh Gradient ─── */}
-            <div style={{
-                position: 'absolute', inset: 0, zIndex: 0,
-                background: 'radial-gradient(ellipse 130% 80% at 50% -10%, rgba(219,234,254,0.95) 0%, rgba(255,255,255,0) 60%), radial-gradient(ellipse 70% 60% at 92% 50%, rgba(237,233,254,0.6) 0%, transparent 65%), radial-gradient(ellipse 60% 50% at 8% 80%, rgba(224,242,254,0.5) 0%, transparent 65%)',
-            }} />
+        <section className="hero-root">
+            <div className="site-container">
+                {/* ── Asymmetric Top Composition ── */}
+                <div className="hero-top-grid enter-rise">
+                    <div className="hero-copy-col">
+                        <div className="eyebrow-row" style={{ marginBottom: 20 }}>
+                            <span className="status-dot" aria-hidden="true" />
+                            <span>ABDM M1 certified · 200+ analyzer models</span>
+                        </div>
 
-            {/* ─── Dot Grid ─── */}
-            <div style={{
-                position: 'absolute', inset: 0, zIndex: 0,
-                backgroundImage: 'radial-gradient(rgba(37,99,235,0.08) 1.5px, transparent 1.5px)',
-                backgroundSize: '32px 32px',
-                maskImage: 'radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 80%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 80%)',
-            }} />
+                        <h1 className="hero-headline">
+                            Pathology reporting built for clinical speed
+                        </h1>
 
-            {/* ─── Ambient Glow Orbs ─── */}
-            <div ref={orb1Ref} style={{
-                position: 'absolute', top: '-8%', left: '-6%', width: 'min(500px, 80vw)', height: 'min(500px, 80vw)',
-                background: 'radial-gradient(circle, rgba(219,234,254,0.95) 0%, transparent 70%)',
-                borderRadius: '50%', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0,
-                transform: 'none',
-                transition: 'transform 0.4s ease-out',
-                overflow: 'hidden',
-                willChange: 'transform',
-            }} />
-            <div ref={orb2Ref} style={{
-                position: 'absolute', bottom: '5%', right: '-8%', width: 'min(450px, 80vw)', height: 'min(450px, 80vw)',
-                background: 'radial-gradient(circle, rgba(237,233,254,0.8) 0%, transparent 70%)',
-                borderRadius: '50%', filter: 'blur(70px)', pointerEvents: 'none', zIndex: 0,
-                transform: 'none',
-                transition: 'transform 0.4s ease-out',
-                overflow: 'hidden',
-                willChange: 'transform',
-            }} />
+                        <p className="hero-subhead">
+                            OnePath connects lab analyzers over ASTM and HL7, checks deltas against patient history, and dispatches QR-verified PDF reports on WhatsApp.
+                        </p>
 
-            <div className="container hero-container" style={{ position: 'relative', zIndex: 2, padding: '0 clamp(16px, 3.5vw, 40px)', maxWidth: 1440, width: '100%', margin: '0 auto', boxSizing: 'border-box' }}>
-
-                {/* ─── Modern Sharp Enterprise Eyebrow ─── */}
-                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
-                    <div className="section-badge">
-                        <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0 }} />
-                        <span className="badge-tag">Govt. ABDM M1 Certified</span>
-                        <span className="badge-dot" />
-                        <span className="badge-desc">200+ Analyzers Sync · Dual AI Engine</span>
+                        <div className="hero-actions">
+                            <Link href="/trial" className="btn-primary">
+                                <span>Start 7-day free trial</span>
+                                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+                            </Link>
+                            <Link href="/pricing" className="btn-secondary">
+                                View plans
+                            </Link>
+                        </div>
                     </div>
-                </div>
 
-                {/* ─── SEO High-Intent Headline (Single Unified H1) ─── */}
-                <div className="hero-text-area" style={{ maxWidth: 1040, margin: '0 auto', textAlign: 'center', paddingBottom: 32 }}>
-                    <h1 className="hero-main-h1" style={{ margin: 0, padding: 0 }}>
-                        <span className="hero-title-top" style={{
-                            display: 'block',
-                            fontSize: 'clamp(30px, 6.2vw, 68px)', fontWeight: 800, lineHeight: 1.14,
-                            color: '#0f172a', marginBottom: 6, letterSpacing: '-0.035em',
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        }}>
-                            India&apos;s #1 AI &amp; ABDM-Ready
-                        </span>
-
-                        <span className="hero-title-bottom shimmer-text" style={{
-                            display: 'block',
-                            fontSize: 'clamp(30px, 6.2vw, 68px)', fontWeight: 900, lineHeight: 1.14,
-                            marginBottom: 20, letterSpacing: '-0.035em', fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        }}>
-                            Pathology Lab Software &amp; Cloud LIS
-                        </span>
-                    </h1>
-
-                    {/* ─── Sharp Enterprise Feature Chips ─── */}
-                    <div className="hero-proof-row" style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 24 }}>
-                        {[
-                            { icon: <Zap size={14} color="#2563eb" />, text: 'Bi-directional Analyzer Interfacing (200+ Models)', border: '#cbd5e1', col: '#0f172a' },
-                            { icon: <Shield size={14} color="#059669" />, text: 'ABDM M1 & Earn DHIS Cash Incentives', border: '#cbd5e1', col: '#0f172a' },
-                            { icon: <TrendingUp size={14} color="#7c3aed" />, text: 'Dual AI Copilot & Abnormal Delta Checks', border: '#cbd5e1', col: '#0f172a' },
-                        ].map((item, i) => (
-                            <div key={i} className="hero-proof-chip" style={{
-                                display: 'inline-flex', alignItems: 'center', gap: 8,
-                                background: '#ffffff', border: `1px solid ${item.border}`,
-                                borderRadius: 8, padding: '7px 15px', fontSize: 13, fontWeight: 600, color: item.col,
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                boxShadow: '0 1px 3px rgba(15,23,42,0.04)',
-                                maxWidth: '100%',
-                                boxSizing: 'border-box',
-                            }}>
-                                {item.icon} <span style={{ wordBreak: 'break-word' }}>{item.text}</span>
+                    {/* Right Column: Compact 2x2 Clinical Ledger */}
+                    <div className="hero-ledger" aria-label="Platform figures">
+                        {trustMetrics.map((m) => (
+                            <div key={m.label} className="ledger-cell">
+                                <div className="ledger-value tabular-nums">{m.value}</div>
+                                <div className="ledger-label">{m.label}</div>
+                                <div className="ledger-note">{m.note}</div>
                             </div>
                         ))}
                     </div>
-
-                    <p className="hero-desc" style={{
-                        fontSize: 'clamp(15.5px, 2.2vw, 18.5px)', color: '#475569',
-                        maxWidth: 780, margin: '0 auto 28px', lineHeight: 1.68, fontWeight: 500,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    }}>
-                        Eliminate manual typing errors with automated machine interfacing, push records to National Health Locker via ABDM, calculate clinical delta checks with AI, and deliver QR-verified PDF reports directly on patient WhatsApp in seconds.
-                    </p>
-
-                    {/* ─── CTAs with Modern 12px Radius ─── */}
-                    <div className="hero-cta-wrapper" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 14 }}>
-                        <Link href="/trial" className="btn-primary" style={{
-                            padding: '16px 36px',
-                            fontSize: 16,
-                            borderRadius: 12,
-                            boxShadow: '0 8px 24px -4px rgba(37,99,235,0.4)',
-                            textDecoration: 'none',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 8,
-                            fontWeight: 700,
-                        }}>
-                            Start 7-Day Free Trial <ArrowRight size={17} />
-                        </Link>
-                        <Link href="/pricing" style={{
-                            padding: '16px 30px',
-                            fontSize: 16,
-                            borderRadius: 12,
-                            background: '#ffffff',
-                            color: '#0f172a',
-                            border: '1px solid #cbd5e1',
-                            textDecoration: 'none',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 8,
-                            fontWeight: 700,
-                            boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                        }}>
-                            View Plans
-                        </Link>
-                    </div>
-
-                    <p style={{ fontSize: 12, color: '#94a3b8', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                        No credit card required · Instant full access · Zero setup fees
-                    </p>
                 </div>
 
-                {/* ─── 3D White Mockup with Full Width ─── */}
-                <div className="mockup-wrapper" style={{
-                    width: '100%', maxWidth: 1280, margin: '0 auto',
-                    perspective: '1400px', perspectiveOrigin: '50% 30%', boxSizing: 'border-box',
-                }}>
+                {/* ── Product Preview Window (LIS Workstation) ── */}
+                <div className="workstation-frame enter-rise" style={{ animationDelay: '80ms' }}>
+                    {/* Window Chrome */}
+                    <div className="workstation-chrome">
+                        <div className="chrome-dots" aria-hidden="true">
+                            <span />
+                            <span />
+                            <span />
+                        </div>
+                        <div className="chrome-url font-mono-meta">
+                            <Lock size={12} strokeWidth={1.5} aria-hidden="true" />
+                            <span>lis.onepathlab.com</span>
+                        </div>
+                        <div className="chrome-spacer" aria-hidden="true" />
+                    </div>
 
-                    <div ref={cardRef} className="mockup-tilt-card shimmer-border" style={{
-                        transform: 'rotateX(2deg) rotateY(0deg)',
-                        transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)', transformStyle: 'preserve-3d',
-                        borderRadius: '20px',
-                        padding: '1.5px',
-                        boxShadow: '0 24px 48px -18px rgba(37,99,235,0.2), 0 0 0 1px rgba(37,99,235,0.08)',
-                    }}>
-                        <div className="mockup-container" style={{
-                            background: '#f8fafc', borderRadius: '18.5px', overflow: 'hidden',
-                            display: 'flex', flexDirection: 'column', width: '100%', boxSizing: 'border-box',
-                        }}>
-                            {/* Browser bar */}
-                            <div className="mockup-browser-bar" style={{
-                                background: '#ffffff',
-                                padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 10,
-                                borderBottom: '1px solid #e2e8f0'
-                            }}>
-                                <div style={{ display: 'flex', gap: 6 }}>
-                                    {['#ef4444', '#f59e0b', '#22c55e'].map((c, i) => (
-                                        <div key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: c }} />
-                                    ))}
+                    {/* App Header */}
+                    <div className="app-topbar">
+                        <div className="app-brand">
+                            <span className="app-brand-name">OnePath LIS</span>
+                            <span className="app-center-tag">Center 1 · Ludhiana</span>
+                        </div>
+
+                        <div className="app-search" aria-hidden="true">
+                            <Search size={14} strokeWidth={1.5} />
+                            <span className="app-search-text">Search patient, sample ID, phone</span>
+                            <span className="app-keycap-group">
+                                <kbd className="keycap">Ctrl</kbd>
+                                <kbd className="keycap">K</kbd>
+                            </span>
+                        </div>
+
+                        <div className="app-user">
+                            <span className="status-dot" aria-hidden="true" />
+                            <span className="app-user-name">Dr. Mohd Zaid</span>
+                        </div>
+                    </div>
+
+                    {/* App Body */}
+                    <div className="app-body">
+                        {/* Sidebar */}
+                        <aside className="app-sidebar" aria-label="Workstation navigation preview">
+                            <div className="app-new-btn">
+                                <Plus size={14} strokeWidth={1.5} aria-hidden="true" />
+                                <span>New registration</span>
+                            </div>
+
+                            <div className="app-nav-label">Workspace</div>
+                            <ul className="app-nav-list">
+                                {navItems.map((item) => (
+                                    <li
+                                        key={item.label}
+                                        className={`app-nav-row ${item.active ? 'is-active' : ''}`}
+                                    >
+                                        <span className="app-nav-icon">{item.icon}</span>
+                                        <span>{item.label}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </aside>
+
+                        {/* Main Canvas */}
+                        <div className="app-main">
+                            {/* Stat Row: Numbers Only */}
+                            <div className="app-stats-grid">
+                                <div className="app-stat-card">
+                                    <div className="app-stat-label">Reports today</div>
+                                    <div className="app-stat-figure tabular-nums">128</div>
+                                    <div className="app-stat-delta is-positive tabular-nums">+12% vs yesterday</div>
                                 </div>
-                                <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
-                                    <div style={{
-                                        background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 6,
-                                        padding: '4px 16px', fontSize: 11.5, color: '#64748b',
-                                        fontFamily: "'Plus Jakarta Sans', sans-serif", minWidth: 160, textAlign: 'center',
-                                        fontWeight: 600,
-                                    }}>🔒 https://lis.onepathlab.com</div>
+                                <div className="app-stat-card">
+                                    <div className="app-stat-label">Pending validation</div>
+                                    <div className="app-stat-figure tabular-nums">12</div>
+                                    <div className="app-stat-delta is-positive tabular-nums">3 fewer vs yesterday</div>
+                                </div>
+                                <div className="app-stat-card">
+                                    <div className="app-stat-label">Collections today</div>
+                                    <div className="app-stat-figure tabular-nums">₹18,400</div>
+                                    <div className="app-stat-delta is-positive tabular-nums">+8% vs yesterday</div>
                                 </div>
                             </div>
 
-                            {/* App Header */}
-                            <div className="mockup-header" style={{
-                                padding: '12px 18px', display: 'flex', alignItems: 'center',
-                                justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0',
-                                background: '#ffffff', width: '100%', boxSizing: 'border-box',
-                            }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                                        {[16, 16, 10].map((w, i) => (
-                                            <div key={i} style={{ width: w, height: 2, background: i < 2 ? '#334155' : '#94a3b8', borderRadius: 2 }} />
-                                        ))}
-                                    </div>
-                                    <span style={{
-                                        fontSize: 16, fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                        background: 'linear-gradient(135deg, #2563eb, #4f46e5)',
-                                        WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                                    }}>OnePath Lab</span>
-                                </div>
-                                <div className="hide-mobile" style={{ flex: 1, maxWidth: 380, margin: '0 16px' }}>
-                                    <div style={{
-                                        display: 'flex', alignItems: 'center', gap: 8, background: '#f8fafc',
-                                        border: '1px solid #e2e8f0', padding: '6px 12px', borderRadius: 8
-                                    }}>
-                                        <Search size={14} color="#64748b" />
-                                        <span style={{ color: '#94a3b8', fontSize: 12, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                            Search patient by name, ID, phone...
-                                        </span>
-                                    </div>
-                                </div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                    <div style={{ border: '1px solid #e2e8f0', padding: '4px 10px', borderRadius: 6, fontSize: 12, color: '#334155', fontWeight: 600, background: '#f8fafc', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Center 1</div>
-                                    <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'linear-gradient(135deg, #2563eb, #7c3aed)', flexShrink: 0 }} />
-                                    <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#2563eb', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '4px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                        <HelpCircle size={12} /> Help
-                                    </div>
-                                    <Bell size={15} color="#64748b" style={{ cursor: 'pointer', flexShrink: 0 }} />
-                                </div>
-                            </div>
-
-                            {/* App Body */}
-                            <div style={{ display: 'flex', flex: 1, background: '#f8fafc', width: '100%' }}>
-                                {/* Sidebar (Desktop) */}
-                                <div className="hide-mobile" style={{
-                                    width: 190, borderRight: '1px solid #e2e8f0', background: '#ffffff',
-                                    padding: '14px 10px', display: 'flex', flexDirection: 'column', gap: 3,
-                                }}>
-                                    <div style={{
-                                        background: 'linear-gradient(135deg, #2563eb, #4f46e5)', color: '#fff',
-                                        padding: '9px 12px', borderRadius: 8, fontSize: 12, fontWeight: 700,
-                                        boxShadow: '0 2px 8px rgba(37,99,235,0.25)', marginBottom: 6,
-                                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                    }}>+ New Registration</div>
-                                    {[
-                                        { em: '⚡', label: 'Accession', active: true },
-                                        { em: '👩‍💼', label: 'Reception Desk', active: false },
-                                        { em: '🔬', label: 'Analysis', active: false },
-                                        { em: '📦', label: 'Inventory & Stock', active: false },
-                                        { em: '📄', label: 'Reports', active: false },
-                                    ].map((item, i) => (
-                                        <div key={i} style={{
-                                            padding: '8px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600,
-                                            color: item.active ? '#2563eb' : '#64748b',
-                                            background: item.active ? '#eff6ff' : 'transparent',
-                                            borderLeft: item.active ? '2px solid #2563eb' : '2px solid transparent',
-                                            display: 'flex', alignItems: 'center', gap: 6,
-                                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                        }}>
-                                            <span>{item.em}</span> {item.label}
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Main content */}
-                                <div className="mockup-main" style={{ flex: 1, padding: '16px', boxSizing: 'border-box', overflow: 'hidden' }}>
-                                    {/* Stats Cards */}
-                                    <div className="mockup-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 10, marginBottom: 12 }}>
-                                        {[
-                                            { label: "Today's Reports", count: '128', delta: '+12%', color: '#2563eb', bg: '#eff6ff', bars: [40, 60, 45, 75, 55, 88, 70] },
-                                            { label: 'Pending Analysis', count: '12', delta: '-3', color: '#7c3aed', bg: '#f5f3ff', bars: [80, 60, 70, 55, 45, 30, 20] },
-                                            { label: 'Revenue Today', count: '₹18,400', delta: '+8%', color: '#059669', bg: '#f0fdf4', bars: [40, 50, 60, 65, 70, 80, 90] },
-                                        ].map((card, i) => (
-                                            <div key={i} className="mockup-card" style={{
-                                                background: '#ffffff', border: '1px solid #e2e8f0',
-                                                borderRadius: 10, padding: '14px', boxSizing: 'border-box',
-                                                boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                                            }}>
-                                                <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 6, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                                    {card.label}
-                                                </div>
-                                                <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 8 }}>
-                                                    <div style={{ fontSize: 21, fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{card.count}</div>
-                                                    <span style={{ fontSize: 10.5, fontWeight: 700, color: card.color, background: card.bg, padding: '2px 6px', borderRadius: 4 }}>{card.delta}</span>
-                                                </div>
-                                                <div style={{ display: 'flex', gap: 2, alignItems: 'flex-end', height: 22 }}>
-                                                    {card.bars.map((h, j) => (
-                                                        <div key={j} style={{ flex: 1, height: `${h}%`, borderRadius: 2, background: j === 6 ? card.color : `${card.color}28` }} />
-                                                    ))}
-                                                </div>
+                            {/* Bright Moment: Delta Chart + Live Sample Queue */}
+                            <div className="app-detail-grid">
+                                <div className="delta-panel">
+                                    <div className="delta-header">
+                                        <div>
+                                            <div className="delta-title">
+                                                Hemoglobin delta check · <span className="font-mono-meta">#B-40892</span>
                                             </div>
-                                        ))}
+                                            <div className="delta-meta">
+                                                Ramesh Kumar, 42M · Sysmex XN-350
+                                            </div>
+                                        </div>
+                                        <div className="analyzer-live">
+                                            <span className="status-dot" aria-hidden="true" />
+                                            <span>ASTM synced</span>
+                                        </div>
                                     </div>
 
-                                    {/* Patient Table Preview */}
-                                    <div className="mockup-patient-table" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
-                                        <div style={{ padding: '8px 12px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                            <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Live Registrations</span>
-                                            <span style={{ fontSize: 10.5, color: '#059669', fontWeight: 700, background: '#f0fdf4', padding: '2px 8px', borderRadius: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
-                                                <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#22c55e', display: 'inline-block' }} />
-                                                Live
-                                            </span>
+                                    <div className="delta-body">
+                                        <div className="delta-readout">
+                                            <div className="delta-figure tabular-nums">
+                                                8.2 <span className="delta-unit">g/dL</span>
+                                            </div>
+                                            <div className="delta-change tabular-nums">
+                                                -2.4 g/dL vs October visit
+                                            </div>
+                                            <p className="delta-note">
+                                                Flagged for pathologist review before WhatsApp release.
+                                            </p>
                                         </div>
-                                        {[
-                                            { name: 'Ramesh Kumar', test: 'CBC + LFT', status: 'Ready', sc: '#059669', sb: '#f0fdf4' },
-                                            { name: 'Priya Sharma', test: 'Thyroid Panel', status: 'Processing', sc: '#d97706', sb: '#fffbeb' },
-                                        ].map((row, i) => (
-                                            <div key={i} style={{ padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: i < 1 ? '1px solid #f8fafc' : 'none' }}>
-                                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                                    <div style={{ width: 24, height: 24, borderRadius: '50%', background: `linear-gradient(135deg, #e0e7ff, #dbeafe)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#2563eb' }}>{row.name[0]}</div>
-                                                    <div>
-                                                        <div style={{ fontSize: 12, fontWeight: 600, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{row.name}</div>
-                                                        <div style={{ fontSize: 10.5, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{row.test}</div>
+
+                                        {/* Clean SVG Trend Chart on Muted Grid */}
+                                        <div className="delta-chart-wrap" aria-hidden="true">
+                                            <svg viewBox="0 0 392 124" className="delta-svg">
+                                                {/* Horizontal Gridlines */}
+                                                <line x1="20" y1="24" x2="380" y2="24" stroke="rgba(15,29,46,0.08)" strokeDasharray="3 3" />
+                                                <line x1="20" y1="62" x2="380" y2="62" stroke="rgba(15,29,46,0.08)" strokeDasharray="3 3" />
+                                                <line x1="20" y1="100" x2="380" y2="100" stroke="rgba(15,29,46,0.08)" strokeDasharray="3 3" />
+
+                                                {/* Reference Band (12 - 16 g/dL low threshold) */}
+                                                <rect x="20" y="16" width="360" height="22" fill="rgba(14,138,126,0.07)" />
+
+                                                {/* Trend Line */}
+                                                <path
+                                                    d="M 24 28 C 67 32, 85 34, 110 36 C 153 39, 171 40, 196 42 C 239 46, 257 48, 282 52 C 325 60, 345 86, 368 98"
+                                                    fill="none"
+                                                    stroke="#0f3557"
+                                                    strokeWidth="2"
+                                                    strokeLinecap="round"
+                                                />
+
+                                                {/* Neutral Historical Nodes */}
+                                                {deltaPoints.slice(0, 4).map((pt) => (
+                                                    <g key={pt.month}>
+                                                        <circle cx={pt.x} cy={pt.y} r="3.5" fill="#ffffff" stroke="#637388" strokeWidth="1.5" />
+                                                        <text x={pt.x} y="118" textAnchor="middle" fill="#637388" fontSize="10" fontFamily="var(--font-mono), monospace">
+                                                            {pt.month}
+                                                        </text>
+                                                    </g>
+                                                ))}
+
+                                                {/* Highlighted Alert Node */}
+                                                <circle cx={368} cy={98} r="5" fill="#b45309" stroke="#ffffff" strokeWidth="2" />
+                                                <text x={368} y="118" textAnchor="middle" fill="#0e1a2b" fontSize="10" fontWeight="500" fontFamily="var(--font-mono), monospace">
+                                                    Nov
+                                                </text>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="queue-panel">
+                                    <div className="queue-header">
+                                        <span>Live accessions</span>
+                                        <span className="font-mono-meta" style={{ color: 'var(--text-muted)', fontSize: 12 }}>Today</span>
+                                    </div>
+                                    <ul className="queue-list">
+                                        {recentQueue.map((row) => (
+                                            <li key={row.id} className="queue-row">
+                                                <div style={{ minWidth: 0 }}>
+                                                    <div className="queue-patient">{row.name}</div>
+                                                    <div className="queue-test">
+                                                        <span className="font-mono-meta">{row.id}</span> · {row.test}
                                                     </div>
                                                 </div>
-                                                <span style={{ fontSize: 10.5, fontWeight: 700, color: row.sc, background: row.sb, padding: '2px 8px', borderRadius: 4 }}>{row.status}</span>
-                                            </div>
+                                                <span className={`queue-status tone-${row.tone}`}>{row.status}</span>
+                                            </li>
                                         ))}
-                                    </div>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                {/* ─── Trust Stats ─── */}
-                <div className="hero-stats-row" style={{ maxWidth: 820, margin: '36px auto 0' }}>
-                    {[
-                        { number: '200+', label: 'Labs Onboarded' },
-                        { number: '10L+', label: 'Reports Done' },
-                        { number: '99.9%', label: 'Uptime SLA' },
-                        { number: '4.9 ★', label: 'Verified Rating' },
-                    ].map((stat, i) => (
-                        <div key={i} className="hero-stat-item">
-                            <div className="stat-num">{stat.number}</div>
-                            <div className="stat-lbl">{stat.label}</div>
-                        </div>
-                    ))}
                 </div>
             </div>
 
             <style>{`
-                .hero-section { padding-top: 120px; padding-bottom: 40px; }
-                .mockup-container { min-height: 380px; }
-
-                /* Desktop Stats Row */
-                .hero-stats-row {
+                .hero-root {
+                    padding: 92px 0 36px;
+                    background: var(--bg-page);
+                }
+                .hero-top-grid {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+                    gap: 40px;
+                    align-items: end;
+                    margin-bottom: 36px;
+                }
+                .hero-copy-col {
+                    min-width: 0;
+                }
+                .hero-headline {
+                    font-size: clamp(34px, 4.6vw, 58px);
+                    font-weight: 500;
+                    line-height: 1.06;
+                    letter-spacing: -0.028em;
+                    color: var(--text-primary);
+                    margin-bottom: 20px;
+                    max-width: 17ch;
+                }
+                .hero-subhead {
+                    font-size: clamp(16px, 1.7vw, 18px);
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                    max-width: 42rem;
+                    margin: 0 0 28px;
+                }
+                .hero-actions {
                     display: flex;
-                    justify-content: center;
-                    border: 1px solid #e2e8f0;
-                    border-radius: 16px;
-                    background: #ffffff;
-                    box-shadow: 0 4px 16px -4px rgba(15,23,42,0.06);
-                    box-sizing: border-box;
-                    width: 100%;
+                    align-items: center;
+                    gap: 12px;
+                    flex-wrap: wrap;
                 }
-                .hero-stat-item {
-                    flex: 1 1 150px;
-                    text-align: center;
-                    padding: 18px 12px;
-                    border-right: 1px solid #e2e8f0;
-                    box-sizing: border-box;
+                .hero-ledger {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-sm);
                 }
-                .hero-stat-item:last-child {
+                .ledger-cell {
+                    padding: 20px;
+                    border-right: 1px solid var(--border-hairline);
+                    border-bottom: 1px solid var(--border-hairline);
+                }
+                .ledger-cell:nth-child(2n) {
                     border-right: none;
                 }
-                .stat-num {
+                .ledger-cell:nth-child(n + 3) {
+                    border-bottom: none;
+                }
+                .ledger-value {
                     font-size: 26px;
-                    font-weight: 800;
-                    color: #0f172a;
-                    font-family: 'Plus Jakarta Sans', sans-serif;
-                    letter-spacing: -0.03em;
-                    margin-bottom: 3px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    letter-spacing: -0.02em;
+                    line-height: 1.1;
+                    margin-bottom: 4px;
                 }
-                .stat-lbl {
-                    font-size: 11.5px;
-                    color: #64748b;
+                .ledger-label {
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                }
+                .ledger-note {
+                    font-size: 12px;
+                    color: var(--text-muted);
+                }
+
+                /* Product Workstation Frame */
+                .workstation-frame {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 16px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-md);
+                }
+                .workstation-chrome {
+                    display: grid;
+                    grid-template-columns: 72px 1fr 72px;
+                    align-items: center;
+                    padding: 10px 16px;
+                    background: var(--bg-page);
+                    border-bottom: 1px solid var(--border-hairline);
+                }
+                .chrome-dots {
+                    display: flex;
+                    gap: 6px;
+                }
+                .chrome-dots span {
+                    width: 9px;
+                    height: 9px;
+                    border-radius: 50%;
+                    background: #d2dbe4;
+                }
+                .chrome-url {
+                    justify-self: center;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 3px 12px;
+                    border-radius: 6px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    font-size: 12px;
+                    color: var(--text-muted);
+                }
+                .app-topbar {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 16px;
+                    padding: 10px 16px;
+                    border-bottom: 1px solid var(--border-hairline);
+                    background: var(--bg-surface);
+                }
+                .app-brand {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    flex-shrink: 0;
+                }
+                .app-brand-name {
+                    font-size: 14px;
                     font-weight: 600;
-                    font-family: 'Plus Jakarta Sans', sans-serif;
-                    text-transform: uppercase;
-                    letter-spacing: 0.05em;
+                    color: var(--text-primary);
+                }
+                .app-center-tag {
+                    font-size: 12px;
+                    color: var(--text-muted);
+                    padding-left: 10px;
+                    border-left: 1px solid var(--border-hairline);
+                }
+                .app-search {
+                    flex: 1;
+                    max-width: 360px;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 6px 10px;
+                    border-radius: 8px;
+                    background: var(--bg-page);
+                    border: 1px solid var(--border-hairline);
+                    color: var(--text-muted);
+                    font-size: 12.5px;
+                }
+                .app-search-text {
+                    flex: 1;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .app-keycap-group {
+                    display: inline-flex;
+                    gap: 4px;
+                }
+                .keycap {
+                    font-family: var(--font-mono), monospace;
+                    font-size: 10.5px;
+                    padding: 1px 5px;
+                    border-radius: 4px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-strong);
+                    color: var(--text-muted);
+                }
+                .app-user {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 12.5px;
+                    font-weight: 500;
+                    color: var(--text-secondary);
+                    flex-shrink: 0;
+                }
+                .app-body {
+                    display: grid;
+                    grid-template-columns: 204px minmax(0, 1fr);
+                    background: var(--bg-page);
+                }
+                .app-sidebar {
+                    background: var(--bg-surface);
+                    border-right: 1px solid var(--border-hairline);
+                    padding: 16px 12px;
+                }
+                .app-new-btn {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    height: 32px;
+                    border-radius: 8px;
+                    background: var(--brand-navy);
+                    color: #ffffff;
+                    font-size: 12.5px;
+                    font-weight: 500;
+                    margin-bottom: 16px;
+                }
+                .app-nav-label {
+                    font-size: 12px;
+                    color: var(--text-muted);
+                    padding: 0 8px 6px;
+                }
+                .app-nav-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                }
+                .app-nav-row {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    height: 32px;
+                    padding: 0 8px;
+                    border-radius: 8px;
+                    font-size: 13px;
+                    color: var(--text-secondary);
+                }
+                .app-nav-row.is-active {
+                    background: var(--bg-page);
+                    color: var(--text-primary);
+                    font-weight: 500;
+                    border: 1px solid var(--border-hairline);
+                }
+                .app-nav-icon {
+                    display: inline-flex;
+                    color: var(--text-muted);
+                }
+                .app-nav-row.is-active .app-nav-icon {
+                    color: var(--accent-ink);
+                }
+                .app-main {
+                    padding: 20px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                    min-width: 0;
+                }
+                .app-stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 12px;
+                }
+                .app-stat-card {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 10px;
+                    padding: 16px;
+                }
+                .app-stat-label {
+                    font-size: 12.5px;
+                    color: var(--text-muted);
+                    margin-bottom: 8px;
+                }
+                .app-stat-figure {
+                    font-size: 26px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    line-height: 1.1;
+                    letter-spacing: -0.02em;
+                    margin-bottom: 6px;
+                }
+                .app-stat-delta {
+                    font-size: 12px;
+                }
+                .app-stat-delta.is-positive {
+                    color: var(--positive);
+                }
+                .app-detail-grid {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+                    gap: 12px;
+                }
+                .delta-panel,
+                .queue-panel {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 10px;
+                    padding: 16px;
+                    min-width: 0;
+                }
+                .delta-header {
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: space-between;
+                    gap: 12px;
+                    margin-bottom: 16px;
+                    flex-wrap: wrap;
+                }
+                .delta-title {
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    margin-bottom: 2px;
+                }
+                .delta-meta {
+                    font-size: 12.5px;
+                    color: var(--text-muted);
+                }
+                .analyzer-live {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 12px;
+                    color: var(--accent-ink);
+                    font-weight: 500;
+                    background: var(--accent-tint);
+                    padding: 3px 10px;
+                    border-radius: 6px;
+                }
+                .delta-body {
+                    display: grid;
+                    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+                    gap: 16px;
+                    align-items: center;
+                }
+                .delta-figure {
+                    font-size: 28px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    line-height: 1;
+                    margin-bottom: 6px;
+                }
+                .delta-unit {
+                    font-size: 14px;
+                    color: var(--text-muted);
+                    font-weight: 400;
+                }
+                .delta-change {
+                    font-size: 12.5px;
+                    font-weight: 500;
+                    color: var(--warning);
+                    margin-bottom: 8px;
+                }
+                .delta-note {
+                    font-size: 12.5px;
+                    line-height: 1.5;
+                    color: var(--text-secondary);
+                    margin: 0;
+                }
+                .delta-chart-wrap {
+                    width: 100%;
+                }
+                .delta-svg {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                }
+                .queue-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-bottom: 10px;
+                    border-bottom: 1px solid var(--border-hairline);
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                }
+                .queue-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                }
+                .queue-row {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 10px;
+                    padding: 12px 0;
+                    border-bottom: 1px solid var(--border-hairline);
+                }
+                .queue-row:last-child {
+                    border-bottom: none;
+                    padding-bottom: 0;
+                }
+                .queue-patient {
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .queue-test {
+                    font-size: 12px;
+                    color: var(--text-muted);
+                }
+                .queue-status {
+                    font-size: 12px;
+                    font-weight: 500;
+                    white-space: nowrap;
+                    flex-shrink: 0;
+                }
+                .queue-status.tone-warning {
+                    color: var(--warning);
+                }
+                .queue-status.tone-positive {
+                    color: var(--positive);
+                }
+                .queue-status.tone-accent {
+                    color: var(--accent-ink);
                 }
 
-                @media (max-width: 860px) {
-                    .hero-section { padding-top: 84px !important; padding-bottom: 24px !important; }
-                    .hide-mobile { display: none !important; }
-                    .mockup-wrapper {
-                        perspective: none !important;
-                        overflow: hidden !important;
-                        max-width: 100% !important;
+                @media (max-width: 980px) {
+                    .hero-top-grid {
+                        grid-template-columns: 1fr;
+                        gap: 28px;
                     }
-                    .mockup-tilt-card {
-                        transform: none !important;
-                        box-shadow: 0 10px 30px -10px rgba(37,99,235,0.18) !important;
+                    .hero-headline {
+                        max-width: none;
                     }
-                    .mockup-container { min-height: auto !important; }
-                    .mockup-browser-bar > div:nth-child(2) > div {
-                        min-width: 0 !important;
-                        max-width: 180px !important;
-                        font-size: 10.5px !important;
-                        padding: 3px 8px !important;
+                    .app-body {
+                        grid-template-columns: 1fr;
                     }
-                    .mockup-main { padding: 10px !important; }
-                    .mockup-grid {
-                        display: flex !important; overflow-x: auto; gap: 8px !important;
-                        scroll-snap-type: x mandatory; padding-bottom: 4px;
-                        -ms-overflow-style: none; scrollbar-width: none;
+                    .app-sidebar {
+                        display: none;
                     }
-                    .mockup-grid::-webkit-scrollbar { display: none; }
-                    .mockup-card { min-width: 72%; scroll-snap-align: start; padding: 10px !important; }
+                    .app-detail-grid {
+                        grid-template-columns: 1fr;
+                    }
                 }
-
-                @media (max-width: 640px) {
-                    .hero-container { padding: 0 14px !important; }
-                    .hero-badge { font-size: 11px !important; padding: 6px 12px !important; }
-                    .hero-title-top, .hero-title-bottom {
-                        font-size: clamp(26px, 8vw, 36px) !important;
-                        margin-bottom: 3px !important;
+                @media (max-width: 680px) {
+                    .hero-root {
+                        padding: 76px 0 28px;
                     }
-                    .hero-title-bottom { margin-bottom: 14px !important; }
-                    .proof-pill { font-size: 11px !important; padding: 5px 10px !important; }
-                    .hero-proof-row { gap: 6px !important; margin-bottom: 16px !important; }
-                    .hero-proof-chip {
-                        font-size: 11.5px !important;
-                        padding: 6px 10px !important;
-                        max-width: 100% !important;
-                        border-radius: 6px !important;
+                    .workstation-chrome {
+                        grid-template-columns: 44px 1fr 12px;
                     }
-                    .hero-desc { font-size: 14px !important; line-height: 1.6 !important; margin-bottom: 20px !important; }
-                    .hero-cta-wrapper {
-                        flex-direction: column !important;
-                        width: 100% !important;
-                        gap: 10px !important;
+                    .app-search,
+                    .app-center-tag {
+                        display: none;
                     }
-                    .hero-cta-primary {
-                        width: 100% !important;
-                        max-width: 320px !important;
-                        padding: 13px 20px !important;
-                        font-size: 14.5px !important;
+                    .app-main {
+                        padding: 12px;
                     }
-
-                    /* 2x2 Grid for Mobile Stats */
-                    .hero-stats-row {
-                        display: grid !important;
-                        grid-template-columns: 1fr 1fr !important;
-                        border-radius: 14px !important;
-                        margin-top: 22px !important;
+                    .app-stats-grid {
+                        grid-template-columns: 1fr;
                     }
-                    .hero-stat-item {
-                        padding: 12px 8px !important;
-                        border-right: 1px solid #e2e8f0 !important;
-                        border-bottom: 1px solid #e2e8f0 !important;
+                    .delta-body {
+                        grid-template-columns: 1fr;
                     }
-                    .hero-stat-item:nth-child(2n) {
-                        border-right: none !important;
+                    .hero-actions {
+                        width: 100%;
                     }
-                    .hero-stat-item:nth-child(3), .hero-stat-item:nth-child(4) {
-                        border-bottom: none !important;
+                    .hero-actions :global(a) {
+                        flex: 1 1 auto;
                     }
-                    .stat-num { font-size: 20px !important; }
-                    .stat-lbl { font-size: 10px !important; }
-                }
-
-                @media (max-width: 360px) {
-                    .hero-container { padding: 0 10px !important; }
-                    .proof-pill { font-size: 10px !important; padding: 4px 8px !important; }
                 }
             `}</style>
         </section>

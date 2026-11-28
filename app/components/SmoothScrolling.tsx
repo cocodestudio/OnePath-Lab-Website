@@ -1,8 +1,20 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(callback: () => void) {
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
 
 function RouteScrollReset() {
   const pathname = usePathname();
@@ -22,13 +34,13 @@ function RouteScrollReset() {
 }
 
 export function SmoothScrolling({ children }: { children: ReactNode }) {
-  const [mounted, setMounted] = useState(false);
+  const prefersReduced = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => true
+  );
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
+  if (prefersReduced) {
     return <>{children}</>;
   }
 
@@ -37,7 +49,7 @@ export function SmoothScrolling({ children }: { children: ReactNode }) {
       root
       options={{
         lerp: 0.09,
-        duration: 1.2,
+        duration: 1.1,
         smoothWheel: true,
         wheelMultiplier: 1.0,
         infinite: false,

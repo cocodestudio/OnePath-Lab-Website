@@ -1,28 +1,30 @@
 import type { Metadata } from 'next'
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
-import "sileo/styles.css"
+import 'sileo/styles.css'
 import { TopProgressBar } from './components/TopProgressBar'
 import { SmoothScrolling } from './components/SmoothScrolling'
 import GoogleAnalytics from './components/GoogleAnalytics'
 import WhatsAppWidget from './components/WhatsAppWidget'
 import { ToastProvider } from './components/ui/toast'
 
-const inter = Inter({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-sans',
 })
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
+  weight: ['400', '500'],
   display: 'swap',
-  variable: '--font-plus-jakarta',
+  variable: '--font-mono',
 })
 
 export const metadata: Metadata = {
-  title: 'OnePath Lab | Best Pathology Lab Software & Cloud LIS in India (AI & ABDM Ready)',
-  description: "India's #1 AI-powered Cloud Laboratory Information System (LIS) for pathology labs and diagnostic centers. Features bi-directional machine interfacing, ABDM/ABHA M1 sync, dual AI clinical copilot, automated WhatsApp PDF reports, and prepaid B2B franchise billing. Start 7-day free trial.",
+  title: 'OnePath Lab | Cloud LIS & Pathology Lab Software in India (ABDM Ready)',
+  description: "Cloud Laboratory Information System (LIS) for Indian pathology labs and diagnostic centers. Bi-directional machine interfacing for 200+ analyzers, ABDM/ABHA M1 sync, dual AI clinical copilot, automated WhatsApp PDF reports, and prepaid B2B franchise billing. Start a 7-day free trial.",
   keywords: [
     'Pathology Lab Software',
     'Best LIS Software India',
@@ -55,16 +57,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'OnePath Lab | Best AI-Powered Cloud LIS & Pathology Lab Software in India',
-    description: 'Transform your diagnostic lab with AI-driven automation, 200+ analyzer machine interfacing, ABDM/ABHA integration, and instant WhatsApp report delivery. Trusted by 200+ labs.',
+    title: 'OnePath Lab | Cloud LIS & Pathology Lab Software in India',
+    description: 'Automate analyzer interfacing across 200+ models, sync records via ABDM/ABHA, and deliver QR-verified PDF reports on WhatsApp. Trusted by 200+ labs.',
     url: 'https://onepathlab.com',
     siteName: 'OnePath Lab',
     images: [
       {
         url: '/logo.png',
-        width: 1200,
-        height: 630,
-        alt: 'OnePath Lab LIS - Best Pathology Software',
+        width: 532,
+        height: 462,
+        alt: 'OnePath Lab LIS',
       },
     ],
     locale: 'en_IN',
@@ -72,7 +74,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OnePath Lab | Best Pathology Lab Software & Cloud LIS in India',
+    title: 'OnePath Lab | Cloud LIS & Pathology Lab Software in India',
     description: 'Cloud LIS with bi-directional machine interfacing, ABDM M1 certification, dual AI interpretation, and instant WhatsApp reports.',
     images: ['/logo.png'],
     creator: '@OnePathLab',
@@ -85,26 +87,26 @@ const jsonLd = {
     {
       '@type': 'SoftwareApplication',
       '@id': 'https://onepathlab.com/#software',
-      'name': 'OnePath Lab LIS',
-      'operatingSystem': 'Cloud, Web, Windows, Android, iOS',
-      'applicationCategory': 'HealthCareApplication',
-      'applicationSubCategory': 'Laboratory Information System (LIS)',
-      'description': "India's premier AI-powered and ABDM-integrated cloud Laboratory Information System (LIS) for pathology and diagnostic labs.",
-      'url': 'https://onepathlab.com',
-      'offers': {
+      name: 'OnePath Lab LIS',
+      operatingSystem: 'Cloud, Web, Windows, Android, iOS',
+      applicationCategory: 'HealthCareApplication',
+      applicationSubCategory: 'Laboratory Information System (LIS)',
+      description: 'Cloud Laboratory Information System (LIS) for Indian pathology and diagnostic labs with analyzer interfacing and ABDM integration.',
+      url: 'https://onepathlab.com',
+      offers: {
         '@type': 'Offer',
-        'price': '0',
-        'priceCurrency': 'INR',
-        'description': '7-Day Full Feature Free Trial'
+        price: '0',
+        priceCurrency: 'INR',
+        description: '7-Day Full Feature Free Trial'
       },
-      'aggregateRating': {
+      aggregateRating: {
         '@type': 'AggregateRating',
-        'ratingValue': '4.9',
-        'ratingCount': '248',
-        'bestRating': '5',
-        'worstRating': '1'
+        ratingValue: '4.9',
+        ratingCount: '248',
+        bestRating: '5',
+        worstRating: '1'
       },
-      'featureList': [
+      featureList: [
         'Bi-directional Machine Interfacing for 200+ Analyzers (ASTM/HL7)',
         'Govt. of India ABDM / ABHA M1 & HFR Certified with DHIS Cash Incentives',
         'Dual AI Clinical Copilot with Auto-Interpretation & Delta Checks',
@@ -117,20 +119,20 @@ const jsonLd = {
     {
       '@type': 'Organization',
       '@id': 'https://onepathlab.com/#organization',
-      'name': 'OnePath Lab',
-      'url': 'https://onepathlab.com',
-      'logo': 'https://onepathlab.com/logo.png',
-      'sameAs': [
+      name: 'OnePath Lab',
+      url: 'https://onepathlab.com',
+      logo: 'https://onepathlab.com/logo.png',
+      sameAs: [
         'https://www.linkedin.com/company/cocodestudio',
         'https://www.instagram.com/cocodestudio/',
         'https://x.com/OnePathLab'
       ],
-      'contactPoint': {
+      contactPoint: {
         '@type': 'ContactPoint',
-        'telephone': '+91-9045757272',
-        'contactType': 'customer support',
-        'areaServed': 'IN',
-        'availableLanguage': ['English', 'Hindi']
+        telephone: '+91-9045757272',
+        contactType: 'customer support',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Hindi']
       }
     }
   ]
@@ -142,21 +144,21 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
+    <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
       <head>
-        {/* Google AdSense Account Verification & Script */}
         <meta name="google-adsense-account" content="ca-pub-3071851906714660" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3071851906714660"
           crossOrigin="anonymous"
         />
+      </head>
+      <body>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body>
         <GoogleAnalytics />
         <TopProgressBar />
         <ToastProvider>

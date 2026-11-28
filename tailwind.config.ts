@@ -10,44 +10,16 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                'blue-deep': '#0a1628',
-                'blue-navy': '#0d2044',
-                'blue-primary': '#2563eb',
-                'blue-medium': '#1d4ed8',
-                'blue-light': '#60a5fa',
-                'blue-glow': '#38bdf8',
-                'blue-pale': '#eff6ff',
+                'ink-navy': '#0f3557',
+                'ink-dark': '#0b1522',
+                'clinical-teal': '#0e8a7e',
+                'clinical-teal-ink': '#0b7066',
+                'clinical-paper': '#f6f8fa',
+                'clinical-subtle': '#eef2f6',
             },
             fontFamily: {
-                sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-                inter: ['"Inter"', 'sans-serif'],
-                syne: ['"Inter"', 'sans-serif'],
-                dm: ['"Inter"', 'sans-serif'],
-            },
-            animation: {
-                'scroll-left': 'scrollLeft 32s linear infinite',
-                'float': 'float 5s ease-in-out infinite',
-                'fade-up': 'fadeUp 0.6s ease forwards',
-                'pulse-dot': 'pulse 2s infinite',
-                'shimmer': 'shimmerWave 4s infinite linear',
-            },
-            keyframes: {
-                scrollLeft: {
-                    from: { transform: 'translateX(0)' },
-                    to: { transform: 'translateX(-50%)' },
-                },
-                float: {
-                    '0%, 100%': { transform: 'translateY(0px)' },
-                    '50%': { transform: 'translateY(-10px)' },
-                },
-                fadeUp: {
-                    from: { opacity: '0', transform: 'translateY(20px)' },
-                    to: { opacity: '1', transform: 'translateY(0)' },
-                },
-                shimmerWave: {
-                    '0%': { backgroundPosition: '-200% 0' },
-                    '100%': { backgroundPosition: '200% 0' },
-                },
+                sans: ['var(--font-sans)', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+                mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
             },
         },
     },

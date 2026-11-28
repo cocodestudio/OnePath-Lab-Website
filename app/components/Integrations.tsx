@@ -1,154 +1,57 @@
-'use client'
 import { CreditCard, MessageCircle, FileText, Database, ShieldCheck, Zap } from 'lucide-react'
+import { SectionHeader } from './PagePrimitives'
 
 const integrations = [
     {
-        icon: <CreditCard size={22} />,
-        name: 'Payment Gateways',
+        icon: <CreditCard size={18} strokeWidth={1.5} aria-hidden="true" />,
+        name: 'Payment gateways',
         desc: 'Direct integration with PayU India, UPI QR, and PhonePe to auto-reconcile patient collections and B2B invoices.',
-        color: '#2563eb',
-        bg: '#eff6ff',
     },
     {
-        icon: <MessageCircle size={22} />,
+        icon: <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />,
         name: 'WhatsApp Business API',
-        desc: 'Official API integration for automated report dispatch, appointment reminders, and digital payment receipts.',
-        color: '#059669',
-        bg: '#ecfdf5',
+        desc: 'Official Meta API integration for automated report dispatch, reminders, and digital payment receipts.',
     },
     {
-        icon: <FileText size={22} />,
-        name: 'Doctor Referral Portal',
-        desc: 'Dedicated web login for referring doctors to track their referred patients and live commission statements.',
-        color: '#d97706',
-        bg: '#fffbeb',
+        icon: <FileText size={18} strokeWidth={1.5} aria-hidden="true" />,
+        name: 'Doctor referral portal',
+        desc: 'Dedicated portal login for referring doctors to review patient reports and live commission statements.',
     },
     {
-        icon: <Database size={22} />,
-        name: 'LIS Hardware Middleware',
-        desc: 'Bridge software for hardware connectivity, supporting HL7/ASTM protocols for 200+ analyzer models.',
-        color: '#7c3aed',
-        bg: '#f5f3ff',
+        icon: <Database size={18} strokeWidth={1.5} aria-hidden="true" />,
+        name: 'LIS hardware middleware',
+        desc: 'Local bridge agent supporting HL7 and ASTM protocols across 200+ analyzer models.',
     },
     {
-        icon: <ShieldCheck size={22} />,
-        name: 'ABHA & EHR Sync',
-        desc: 'Compliant with Ayushman Bharat Health Account (ABHA) to securely push reports to national health lockers.',
-        color: '#0891b2',
-        bg: '#ecfeff',
+        icon: <ShieldCheck size={18} strokeWidth={1.5} aria-hidden="true" />,
+        name: 'ABHA & EHR sync',
+        desc: 'Compliant with Ayushman Bharat Health Account (ABHA) to push verified reports to national health lockers.',
     },
     {
-        icon: <Zap size={22} />,
+        icon: <Zap size={18} strokeWidth={1.5} aria-hidden="true" />,
         name: 'Universal REST API',
-        desc: 'Secure API access for your lab website or custom mobile app to register tests and fetch report status.',
-        color: '#dc2626',
-        bg: '#fef2f2',
+        desc: 'Authenticated API endpoints for lab websites or mobile apps to register orders and check report status.',
     },
 ]
 
 export default function Integrations() {
     return (
-        <section className="integrations-section" style={{ padding: '96px 0', background: '#ffffff', boxSizing: 'border-box', overflow: 'hidden' }}>
-            <div className="container" style={{ maxWidth: 1440, margin: '0 auto', padding: '0 clamp(16px, 3.5vw, 40px)', boxSizing: 'border-box' }}>
+        <section className="section-band-white">
+            <div className="site-container">
+                <SectionHeader
+                    eyebrow="Ecosystem connectivity"
+                    title="Connects your analyzers, gateways, and health records"
+                    subtitle="Direct bridges between laboratory hardware, payment rails, and India's national health network."
+                    maxWidth={640}
+                />
 
-                <div style={{ textAlign: 'center', marginBottom: 56, padding: '0 10px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
-                        <div className="section-badge">
-                            <span className="badge-tag">[ ECOSYSTEM ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">Laboratory Hardware &amp; API Connectivity</span>
-                        </div>
-                    </div>
-
-
-                    <h2 style={{
-                        fontSize: 'clamp(28px, 5.5vw, 42px)',
-                        fontWeight: 800,
-                        color: '#0f172a',
-                        marginBottom: 14,
-                        letterSpacing: '-0.03em',
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        wordBreak: 'break-word',
-                        lineHeight: 1.2,
-                    }}>
-                        Infrastructure that <span style={{
-                            background: 'linear-gradient(135deg, #2563eb, #7c3aed)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                        }}>Seamlessly Integrates</span>
-                    </h2>
-
-                    <p style={{
-                        color: '#64748b',
-                        maxWidth: 560,
-                        margin: '0 auto',
-                        fontSize: 'clamp(14.5px, 2.5vw, 17px)',
-                        lineHeight: 1.65,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif"
-                    }}>
-                        OnePath isn't an island. We build bridges between your diagnostic machines, payment gateways, and the national health ecosystem.
-                    </p>
-                </div>
-
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-                    gap: 20,
-                    width: '100%',
-                }}>
-                    {integrations.map(int => (
-                        <div
-                            key={int.name}
-                            className="integration-card"
-                            style={{
-                                padding: '28px 24px',
-                                background: '#ffffff',
-                                border: '1px solid #e2e8f0',
-                                borderRadius: 20,
-                                display: 'flex',
-                                gap: 18,
-                                alignItems: 'flex-start',
-                                transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                                boxSizing: 'border-box',
-                                width: '100%',
-                            }}
-                        >
-                            <div style={{
-                                width: 48, height: 48,
-                                borderRadius: 12,
-                                background: int.bg,
-                                border: `1px solid ${int.color}25`,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: int.color,
-                                flexShrink: 0,
-                                transition: 'transform 0.3s ease'
-                            }} className="int-icon">
-                                {int.icon}
-                            </div>
-
-                            <div style={{ flex: 1, minWidth: 0 }}>
-                                <h3 style={{
-                                    fontSize: 17,
-                                    fontWeight: 700,
-                                    marginBottom: 6,
-                                    color: '#0f172a',
-                                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                    wordBreak: 'break-word',
-                                    letterSpacing: '-0.02em',
-                                }}>
-                                    {int.name}
-                                </h3>
-                                <p style={{
-                                    fontSize: 13.5,
-                                    color: '#64748b',
-                                    lineHeight: 1.65,
-                                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                    margin: 0,
-                                }}>
-                                    {int.desc}
-                                </p>
+                <div className="integrations-grid">
+                    {integrations.map((item) => (
+                        <div key={item.name} className="integration-item">
+                            <span className="integration-icon">{item.icon}</span>
+                            <div>
+                                <h3 className="integration-title">{item.name}</h3>
+                                <p className="integration-desc">{item.desc}</p>
                             </div>
                         </div>
                     ))}
@@ -156,24 +59,85 @@ export default function Integrations() {
             </div>
 
             <style>{`
-                .integration-card:hover {
-                    transform: translateY(-4px);
-                    border-color: #cbd5e1 !important;
-                    box-shadow: 0 12px 32px -10px rgba(15,23,42,0.08);
+                .integrations-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-sm);
                 }
-                .integration-card:hover .int-icon {
-                    transform: scale(1.06);
+                .integration-item {
+                    padding: 24px;
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 16px;
+                    border-right: 1px solid var(--border-hairline);
+                    border-bottom: 1px solid var(--border-hairline);
                 }
-                
-                @media (max-width: 768px) {
-                    .integrations-section { padding: 56px 16px !important; }
+                .integration-item:nth-child(3n) {
+                    border-right: none;
                 }
-                
-                @media (max-width: 380px) {
-                    .integration-card {
-                        flex-direction: column;
-                        align-items: flex-start;
-                        gap: 12px;
+                .integration-item:nth-child(n + 4) {
+                    border-bottom: none;
+                }
+                .integration-icon {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 8px;
+                    background: var(--bg-raised);
+                    color: var(--brand-navy);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                .integration-title {
+                    font-size: 15.5px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    margin-bottom: 6px;
+                }
+                .integration-desc {
+                    font-size: 13.5px;
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                    margin: 0;
+                }
+                @media (max-width: 960px) {
+                    .integrations-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                    .integration-item {
+                        border-right: 1px solid var(--border-hairline);
+                        border-bottom: 1px solid var(--border-hairline);
+                    }
+                    .integration-item:nth-child(3n) {
+                        border-right: 1px solid var(--border-hairline);
+                    }
+                    .integration-item:nth-child(2n) {
+                        border-right: none;
+                    }
+                    .integration-item:nth-child(n + 4) {
+                        border-bottom: 1px solid var(--border-hairline);
+                    }
+                    .integration-item:nth-child(n + 5) {
+                        border-bottom: none;
+                    }
+                }
+                @media (max-width: 600px) {
+                    .integrations-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .integration-item,
+                    .integration-item:nth-child(3n),
+                    .integration-item:nth-child(2n) {
+                        border-right: none;
+                        border-bottom: 1px solid var(--border-hairline);
+                    }
+                    .integration-item:last-child {
+                        border-bottom: none;
                     }
                 }
             `}</style>

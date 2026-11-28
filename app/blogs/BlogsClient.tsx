@@ -2,263 +2,238 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Clock, Calendar, Search, Loader2, BookOpen } from 'lucide-react'
-
-const gradients = [
-    'linear-gradient(135deg, #e0eaff 0%, #3b82f6 100%)',
-    'linear-gradient(135deg, #fce7f3 0%, #db2777 100%)',
-    'linear-gradient(135deg, #dcfce7 0%, #16a34a 100%)',
-    'linear-gradient(135deg, #fef08a 0%, #eab308 100%)',
-    'linear-gradient(135deg, #e0f2fe 0%, #0284c7 100%)',
-    'linear-gradient(135deg, #fae8ff 0%, #c026d3 100%)'
-]
-
-const resolveImageUrl = (url?: string) => {
-    if (!url) return ''
-    if (url.startsWith('http://') || url.startsWith('https://')) return url
-    const apiOrigin = process.env.NEXT_PUBLIC_API_URL
-        ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/lis\/?$/, "").replace(/\/api\/?$/, "")
-        : "http://127.0.0.1:8000"
-    return `${apiOrigin}${url.startsWith('/') ? '' : '/'}${url}`
-}
+import { ArrowRight, Clock, Calendar, Search, Loader2, BookOpen, X } from 'lucide-react'
+import { BlogPost, getApiOrigin, resolveBlogImageUrl, formatBlogDate } from '../lib/blog-utils'
 
 export default function BlogsClient() {
     const [activeCategory, setActiveCategory] = useState('All')
     const [searchQuery, setSearchQuery] = useState('')
-    const [blogs, setBlogs] = useState<any[]>([])
+    const [blogs, setBlogs] = useState<BlogPost[]>([])
     const [isLoading, setIsLoading] = useState(true)
 
     useEffect(() => {
         let isMounted = true
         const fetchBlogs = async () => {
             try {
-                const apiOrigin = process.env.NEXT_PUBLIC_API_URL
-                    ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/lis\/?$/, "").replace(/\/api\/?$/, "")
-                    : "http://127.0.0.1:8000"
-
+                const apiOrigin = getApiOrigin()
                 const controller = new AbortController()
                 const timeoutId = setTimeout(() => controller.abort(), 4000)
 
                 const response = await fetch(`${apiOrigin}/api/blogs/public`, {
                     method: 'GET',
-                    headers: { 'Accept': 'application/json' },
-                    signal: controller.signal
+                    headers: { Accept: 'application/json' },
+                    signal: controller.signal,
                 })
                 clearTimeout(timeoutId)
 
                 if (response.ok && isMounted) {
                     const data = await response.json()
                     if (Array.isArray(data)) {
-                        setBlogs(data)
+                        setBlogs(data as BlogPost[])
                     } else if (data && Array.isArray(data.data)) {
-                        setBlogs(data.data)
+                        setBlogs(data.data as BlogPost[])
                     }
                 }
             } catch {
-                // Backend is offline or not running locally - silently keep empty list
+                // Backend offline locally — keep empty list gracefully
             } finally {
                 if (isMounted) setIsLoading(false)
             }
         }
         fetchBlogs()
-        return () => { isMounted = false }
+        return () => {
+            isMounted = false
+        }
     }, [])
 
-    const categories = ['All', ...Array.from(new Set(blogs.map(blog => blog.category).filter(Boolean)))]
+    const categories = ['All', ...Array.from(new Set(blogs.map((blog) => blog.category).filter(Boolean) as string[]))]
 
-    const filteredPosts = blogs.filter(post => {
+    const filteredPosts = blogs.filter((post) => {
         const matchesCategory = activeCategory === 'All' || post.category === activeCategory
         const matchesSearch = post.title?.toLowerCase().includes(searchQuery.toLowerCase())
         return matchesCategory && matchesSearch
     })
 
-    const featuredPost = filteredPosts.find(p => Boolean(p.featured) && p.featured !== '0' && p.featured !== 0)
-    const gridPosts = filteredPosts.filter(p => !featuredPost || p !== featuredPost)
-
-    const formatDate = (dateString: string) => {
-        if (!dateString) return 'N/A'
-        const options: Intl.DateTimeFormatOptions = { month: 'long', day: '2-digit', year: 'numeric' }
-        return new Date(dateString).toLocaleDateString('en-US', options)
-    }
+    const featuredPost = filteredPosts.find((p) => Boolean(p.featured) && p.featured !== '0' && p.featured !== 0)
+    const gridPosts = filteredPosts.filter((p) => !featuredPost || p !== featuredPost)
 
     return (
         <>
-            {/* Hero Section */}
-            <section style={{ padding: '160px 20px 80px', background: '#ffffff', borderBottom: '1px solid #e2e8f0', position: 'relative' }}>
-                <div className="container" style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center' }}>
-                    <h1 style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 20, letterSpacing: '-0.02em' }}>
-                        Insights &amp; <span style={{ color: 'var(--blue-primary, #2563eb)' }}>Resources</span>
-                    </h1>
-                    <p style={{ fontSize: 'clamp(16px, 2vw, 18px)', color: '#64748b', lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 48, maxWidth: 600, margin: '0 auto' }}>
-                        Expert clinical advice, industry updates, and operational strategies to help you scale your pathology laboratory.
-                    </p>
-
-                    {/* Search Bar */}
-                    <div className="search-bar" style={{ display: 'flex', alignItems: 'center', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '50px', padding: '10px 24px', maxWidth: 540, margin: '0 auto 40px', transition: 'all 0.3s ease' }}>
-                        <Search size={20} color="#94a3b8" style={{ marginRight: 12 }} />
-                        <input
-                            type="text"
-                            placeholder="Search by topic, analyzer, or pathology guide..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '15px', color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                        />
+            {/* Editorial Header */}
+            <section className="blogs-hero">
+                <div className="site-container">
+                    <div className="eyebrow-row" style={{ marginBottom: 20 }}>
+                        <span className="status-dot" aria-hidden="true" />
+                        <span>Pathology knowledge hub</span>
                     </div>
 
-                    {/* Category Filter Pills */}
-                    <div className="category-scroll-container">
-                        <div className="category-scroll">
-                            {categories.map(category => (
-                                <button
-                                    key={category}
-                                    onClick={() => setActiveCategory(category)}
-                                    style={{
-                                        padding: '10px 20px',
-                                        borderRadius: '30px',
-                                        fontSize: '14px',
-                                        fontWeight: 600,
-                                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                        border: activeCategory === category ? '1px solid var(--blue-primary, #2563eb)' : '1px solid #e2e8f0',
-                                        background: activeCategory === category ? 'var(--blue-primary, #2563eb)' : '#ffffff',
-                                        color: activeCategory === category ? '#ffffff' : '#64748b',
-                                        cursor: 'pointer',
-                                        transition: 'all 0.2s ease',
-                                        whiteSpace: 'nowrap',
-                                        flexShrink: 0
-                                    }}
-                                >
-                                    {category}
-                                </button>
-                            ))}
-                        </div>
+                    <h1 className="blogs-title">Clinical insights &amp; lab guides</h1>
+                    <p className="blogs-subtitle">
+                        Practical articles on analyzer interfacing, NABL ISO 15189 workflows, ABDM compliance, and pathology operations.
+                    </p>
+
+                    <div className="blogs-toolbar">
+                        <search style={{ flex: '1 1 320px' }}>
+                            <label htmlFor="blog-search-input" className="visually-hidden">
+                                Search clinical articles
+                            </label>
+                            <div className="blog-search-box">
+                                <Search size={16} strokeWidth={1.5} className="blog-search-icon" aria-hidden="true" />
+                                <input
+                                    id="blog-search-input"
+                                    type="search"
+                                    placeholder="Search articles"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    className="blog-search-input"
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        aria-label="Clear article search"
+                                        className="blog-search-clear"
+                                    >
+                                        <X size={15} strokeWidth={1.5} aria-hidden="true" />
+                                    </button>
+                                )}
+                            </div>
+                        </search>
+
+                        {categories.length > 1 && (
+                            <div className="category-tabs" role="group" aria-label="Filter articles by category">
+                                {categories.map((category) => {
+                                    const active = activeCategory === category
+                                    return (
+                                        <button
+                                            key={category}
+                                            type="button"
+                                            aria-pressed={active}
+                                            onClick={() => setActiveCategory(category)}
+                                            className={`cat-tab ${active ? 'is-active' : ''}`}
+                                        >
+                                            {category}
+                                        </button>
+                                    )
+                                })}
+                            </div>
+                        )}
                     </div>
                 </div>
             </section>
 
-            {/* Blog Content Section */}
-            <section style={{ padding: '60px 20px 100px', flex: 1 }}>
-                <div className="container" style={{ maxWidth: 1200, margin: '0 auto' }}>
-
+            {/* Articles Grid */}
+            <section className="section-band-white" style={{ flex: 1 }}>
+                <div className="site-container">
                     {isLoading ? (
-                        <div style={{ textAlign: 'center', padding: '100px 20px', color: '#64748b', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
-                            <Loader2 size={40} className="animate-spin" color="var(--blue-primary, #2563eb)" />
-                            <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 16, fontWeight: 500 }}>Loading latest diagnostic articles...</span>
+                        <div className="blogs-state-box">
+                            <Loader2 size={28} strokeWidth={1.5} className="blog-spinner" aria-hidden="true" />
+                            <span>Loading diagnostic articles...</span>
                         </div>
                     ) : (
                         <>
-                            {/* Featured Post */}
                             {featuredPost && activeCategory === 'All' && !searchQuery && (
-                                <Link
-                                    href={`/blogs/${featuredPost.slug || featuredPost.id}`}
-                                    style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-                                >
-                                    <div className="featured-card" style={{ background: '#ffffff', borderRadius: '32px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', marginBottom: 60, transition: 'all 0.3s ease' }}>
+                                <Link href={`/blogs/${featuredPost.slug || featuredPost.id}`} className="featured-link">
+                                    <article className="featured-article">
                                         {featuredPost.image_url ? (
-                                            <div className="featured-image" style={{ width: '50%', minHeight: 320, position: 'relative', overflow: 'hidden' }}>
+                                            <div className="featured-media">
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                                 <img
-                                                    src={resolveImageUrl(featuredPost.image_url)}
+                                                    src={resolveBlogImageUrl(featuredPost.image_url)}
                                                     alt={featuredPost.title}
-                                                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                                                    className="featured-img"
                                                 />
                                             </div>
                                         ) : (
-                                            <div className="featured-image" style={{ width: '50%', background: gradients[0] }} />
+                                            <div className="featured-media is-fallback">
+                                                <span className="font-mono-meta">{featuredPost.category || 'Clinical guide'}</span>
+                                            </div>
                                         )}
-                                        <div className="featured-content" style={{ padding: '56px 48px', width: '50%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                                            <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 24 }}>
-                                                <span style={{ background: '#eff6ff', color: 'var(--blue-primary, #2563eb)', padding: '6px 14px', borderRadius: '8px', fontSize: 13, fontWeight: 700, fontFamily: "'Plus Jakarta Sans', sans-serif", textTransform: 'uppercase' }}>
-                                                    {featuredPost.category}
-                                                </span>
-                                                <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#94a3b8', fontSize: 14, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                                    <Clock size={14} /> {featuredPost.read_time || featuredPost.readTime || '5 min read'}
+
+                                        <div className="featured-body">
+                                            <div className="article-meta-top">
+                                                <span className="cat-chip">{featuredPost.category || 'Clinical'}</span>
+                                                <span className="meta-date tabular-nums">
+                                                    <Clock size={14} strokeWidth={1.5} aria-hidden="true" />
+                                                    <span>{featuredPost.read_time || featuredPost.readTime || '5 min read'}</span>
                                                 </span>
                                             </div>
-                                            <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 20, lineHeight: 1.3 }}>
-                                                {featuredPost.title}
-                                            </h2>
 
-                                            <p className="line-clamp-3" style={{ fontSize: 16, color: '#64748b', lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 32 }}>
-                                                {featuredPost.excerpt}
-                                            </p>
+                                            <h2 className="featured-heading">{featuredPost.title}</h2>
+                                            {featuredPost.excerpt && <p className="featured-excerpt">{featuredPost.excerpt}</p>}
 
-                                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' }}>
-                                                <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#94a3b8', fontSize: 14, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                                    <Calendar size={14} /> {formatDate(featuredPost.created_at)}
+                                            <div className="featured-foot">
+                                                <span className="meta-date tabular-nums">
+                                                    <Calendar size={14} strokeWidth={1.5} aria-hidden="true" />
+                                                    <span>{formatBlogDate(featuredPost.created_at)}</span>
                                                 </span>
-                                                <span className="read-more-link" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--blue-primary, #2563eb)', fontWeight: 700, fontSize: 15, fontFamily: "'Plus Jakarta Sans', sans-serif", transition: 'gap 0.2s' }}>
-                                                    Read Article <ArrowRight size={18} />
+                                                <span className="read-link">
+                                                    <span>Read article</span>
+                                                    <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
                                                 </span>
                                             </div>
                                         </div>
-                                    </div>
+                                    </article>
                                 </Link>
                             )}
 
-                            {/* Standard Grid Posts */}
                             {gridPosts.length > 0 ? (
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 32 }}>
-                                    {gridPosts.map((post, i) => {
-                                        const cardGradient = gradients[(i + 1) % gradients.length];
-                                        return (
-                                            <Link
-                                                key={post.id || i}
-                                                href={`/blogs/${post.slug || post.id}`}
-                                                style={{ textDecoration: 'none', color: 'inherit' }}
-                                            >
-                                                <div className="blog-card" style={{ background: '#ffffff', borderRadius: '24px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%', transition: 'all 0.3s ease' }}>
-                                                    {post.image_url ? (
-                                                        <div style={{ height: 210, position: 'relative', overflow: 'hidden' }}>
-                                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                            <img
-                                                                src={resolveImageUrl(post.image_url)}
-                                                                alt={post.title}
-                                                                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                                                            />
-                                                            <div style={{ position: 'absolute', top: 16, left: 16, background: 'rgba(255,255,255,0.92)', color: '#0f172a', padding: '6px 12px', borderRadius: '8px', fontSize: 12, fontWeight: 700, fontFamily: "'Plus Jakarta Sans', sans-serif", textTransform: 'uppercase' }}>
-                                                                {post.category || 'General'}
-                                                            </div>
-                                                        </div>
-                                                    ) : (
-                                                        <div style={{ height: 200, background: cardGradient, position: 'relative' }}>
-                                                            <div style={{ position: 'absolute', top: 16, left: 16, background: 'rgba(255,255,255,0.9)', color: '#0f172a', padding: '6px 12px', borderRadius: '8px', fontSize: 12, fontWeight: 700, fontFamily: "'Plus Jakarta Sans', sans-serif", textTransform: 'uppercase' }}>
-                                                                {post.category || 'General'}
-                                                            </div>
-                                                        </div>
-                                                    )}
-                                                    <div style={{ padding: '32px 24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                                                        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16, color: '#94a3b8', fontSize: 13, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                                            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Calendar size={14} /> {formatDate(post.created_at)}</span>
-                                                            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Clock size={14} /> {post.read_time || post.readTime || '3 min read'}</span>
-                                                        </div>
-                                                        <h3 className="line-clamp-2" style={{ fontSize: 20, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 12, lineHeight: 1.4 }}>
-                                                            {post.title}
-                                                        </h3>
+                                <div className="blogs-grid">
+                                    {gridPosts.map((post, i) => (
+                                        <Link key={post.id || i} href={`/blogs/${post.slug || post.id}`} className="blog-card-link">
+                                            <article className="blog-card">
+                                                {post.image_url ? (
+                                                    <div className="blog-card-media">
+                                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                        <img
+                                                            src={resolveBlogImageUrl(post.image_url)}
+                                                            alt={post.title}
+                                                            className="blog-card-img"
+                                                        />
+                                                    </div>
+                                                ) : (
+                                                    <div className="blog-card-media is-fallback">
+                                                        <span className="font-mono-meta">{post.category || 'Diagnostics'}</span>
+                                                    </div>
+                                                )}
 
-                                                        <p className="line-clamp-3" style={{ fontSize: 15, color: '#64748b', lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 24, flex: 1 }}>
-                                                            {post.excerpt}
-                                                        </p>
+                                                <div className="blog-card-body">
+                                                    <div className="blog-card-meta tabular-nums">
+                                                        <span className="cat-chip">{post.category || 'General'}</span>
+                                                        <span className="meta-date">
+                                                            <Clock size={13} strokeWidth={1.5} aria-hidden="true" />
+                                                            <span>{post.read_time || post.readTime || '3 min read'}</span>
+                                                        </span>
+                                                    </div>
 
-                                                        <span className="read-more-link" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--blue-primary, #2563eb)', fontWeight: 700, fontSize: 14, fontFamily: "'Plus Jakarta Sans', sans-serif", transition: 'gap 0.2s', marginTop: 'auto' }}>
-                                                            Read Article <ArrowRight size={16} />
+                                                    <h3 className="blog-card-title">{post.title}</h3>
+                                                    {post.excerpt && <p className="blog-card-excerpt">{post.excerpt}</p>}
+
+                                                    <div className="blog-card-foot">
+                                                        <span className="meta-date tabular-nums">{formatBlogDate(post.created_at)}</span>
+                                                        <span className="read-link">
+                                                            <span>Read</span>
+                                                            <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                                                         </span>
                                                     </div>
                                                 </div>
-                                            </Link>
-                                        )
-                                    })}
+                                            </article>
+                                        </Link>
+                                    ))}
                                 </div>
                             ) : (
                                 !featuredPost && (
-                                    <div style={{ textAlign: 'center', padding: '80px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-                                        <div style={{ width: 56, height: 56, borderRadius: 16, background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--blue-primary, #2563eb)', marginBottom: 6 }}>
-                                            <BookOpen size={26} />
-                                        </div>
-                                        <h3 style={{ fontSize: 20, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif", margin: 0 }}>
+                                    <div className="blogs-state-box">
+                                        <span className="empty-icon">
+                                            <BookOpen size={20} strokeWidth={1.5} aria-hidden="true" />
+                                        </span>
+                                        <h2 style={{ fontSize: 18, fontWeight: 500, color: 'var(--text-primary)' }}>
                                             {searchQuery ? `No articles matching "${searchQuery}"` : 'No articles published yet'}
-                                        </h3>
-                                        <p style={{ fontSize: 15, color: '#64748b', lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', sans-serif", margin: 0, maxWidth: 420 }}>
-                                            {searchQuery ? 'Try searching with different keywords.' : 'Articles published from the admin portal will appear here in real time.'}
+                                        </h2>
+                                        <p style={{ fontSize: 14, color: 'var(--text-secondary)', maxWidth: 420, margin: 0 }}>
+                                            {searchQuery
+                                                ? 'Try a different keyword such as ABDM, Sysmex, or NABL.'
+                                                : 'Articles published from the OnePath editorial console will appear here automatically.'}
                                         </p>
                                     </div>
                                 )
@@ -268,36 +243,313 @@ export default function BlogsClient() {
                 </div>
             </section>
 
-            <style dangerouslySetInnerHTML={{
-                __html: `
-                .search-bar:focus-within { border-color: #2563eb !important; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.1) !important; }
-                .featured-card:hover { transform: translateY(-4px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1) !important; border-color: #cbd5e1 !important; }
-                .featured-card:hover .read-more-link { gap: 12px !important; }
-                .blog-card:hover { transform: translateY(-6px); box-shadow: 0 15px 35px -10px rgba(0,0,0,0.08) !important; border-color: #cbd5e1 !important; }
-                .blog-card:hover .read-more-link { gap: 10px !important; }
-                
-                @keyframes spin { 100% { transform: rotate(360deg); } }
-                .animate-spin { animation: spin 1s linear infinite; }
-
-                /* CSS Truncation */
-                .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-                .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-
-                /* Category Scroll */
-                .category-scroll-container { width: 100%; max-width: 100%; overflow-x: hidden; }
-                .category-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 4px 20px 12px; justify-content: flex-start; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-                .category-scroll::-webkit-scrollbar { display: none; }
-
-                @media (min-width: 768px) {
-                    .category-scroll-container { width: auto; }
-                    .category-scroll { justify-content: center; padding: 4px 0; }
+            <style>{`
+                .blogs-hero {
+                    padding: 108px 0 48px;
+                    background: var(--bg-page);
                 }
-                @media (max-width: 850px) {
-                    .featured-card { flex-direction: column !important; }
-                    .featured-image { width: 100% !important; min-height: 250px !important; }
-                    .featured-content { width: 100% !important; padding: 32px 24px !important; }
+                .blogs-title {
+                    font-size: clamp(32px, 4.4vw, 48px);
+                    font-weight: 500;
+                    letter-spacing: -0.025em;
+                    line-height: 1.08;
+                    color: var(--text-primary);
+                    margin-bottom: 14px;
                 }
-            `}} />
+                .blogs-subtitle {
+                    font-size: 16.5px;
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                    max-width: 36rem;
+                    margin: 0 0 28px;
+                }
+                .blogs-toolbar {
+                    display: flex;
+                    align-items: center;
+                    gap: 16px;
+                    flex-wrap: wrap;
+                }
+                .blog-search-box {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    height: 44px;
+                    padding: 0 14px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 8px;
+                }
+                .blog-search-box:focus-within {
+                    border-color: var(--accent);
+                }
+                .blog-search-icon {
+                    color: var(--text-muted);
+                    flex-shrink: 0;
+                }
+                .blog-search-input {
+                    width: 100%;
+                    border: none;
+                    background: transparent;
+                    font-size: 14px;
+                    color: var(--text-primary);
+                    outline: none;
+                }
+                .blog-search-clear {
+                    border: none;
+                    background: transparent;
+                    color: var(--text-muted);
+                    cursor: pointer;
+                    display: inline-flex;
+                    padding: 4px;
+                }
+                .category-tabs {
+                    display: flex;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                }
+                .cat-tab {
+                    height: 36px;
+                    padding: 0 14px;
+                    border-radius: 8px;
+                    border: 1px solid var(--border-hairline);
+                    background: var(--bg-surface);
+                    color: var(--text-secondary);
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+                }
+                .cat-tab:hover {
+                    border-color: var(--border-strong);
+                    color: var(--text-primary);
+                }
+                .cat-tab.is-active {
+                    background: var(--brand-navy);
+                    border-color: var(--brand-navy);
+                    color: #ffffff;
+                }
+                .featured-link {
+                    text-decoration: none;
+                    color: inherit;
+                    display: block;
+                    margin-bottom: 32px;
+                }
+                .featured-article {
+                    display: grid;
+                    grid-template-columns: 1fr 1.1fr;
+                    background: var(--bg-page);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 16px;
+                    overflow: hidden;
+                    transition: border-color 160ms var(--ease-out);
+                }
+                .featured-article:hover {
+                    border-color: var(--border-strong);
+                }
+                .featured-media {
+                    min-height: 280px;
+                    background: var(--bg-ink);
+                    overflow: hidden;
+                }
+                .featured-media.is-fallback {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--text-on-ink-secondary);
+                    font-size: 14px;
+                }
+                .featured-img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+                .featured-body {
+                    padding: 32px;
+                    display: flex;
+                    flex-direction: column;
+                }
+                .article-meta-top {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    margin-bottom: 16px;
+                }
+                .cat-chip {
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: var(--accent-ink);
+                    background: var(--accent-tint);
+                    padding: 3px 10px;
+                    border-radius: 6px;
+                }
+                .meta-date {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 12.5px;
+                    color: var(--text-muted);
+                }
+                .featured-heading {
+                    font-size: clamp(22px, 2.5vw, 28px);
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    line-height: 1.25;
+                    margin-bottom: 12px;
+                }
+                .featured-excerpt {
+                    font-size: 14.5px;
+                    line-height: 1.65;
+                    color: var(--text-secondary);
+                    margin: 0 0 24px;
+                    flex: 1;
+                }
+                .featured-foot {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-top: 16px;
+                    border-top: 1px solid var(--border-hairline);
+                }
+                .read-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    color: var(--accent-ink);
+                }
+                .blogs-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 20px;
+                }
+                .blog-card-link {
+                    text-decoration: none;
+                    color: inherit;
+                    display: block;
+                }
+                .blog-card {
+                    height: 100%;
+                    background: var(--bg-page);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                    transition: border-color 160ms var(--ease-out);
+                }
+                .blog-card:hover {
+                    border-color: var(--border-strong);
+                }
+                .blog-card-media {
+                    height: 180px;
+                    background: var(--bg-ink);
+                    overflow: hidden;
+                }
+                .blog-card-media.is-fallback {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--text-on-ink-secondary);
+                    font-size: 13px;
+                }
+                .blog-card-img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+                .blog-card-body {
+                    padding: 20px;
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1;
+                }
+                .blog-card-meta {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 8px;
+                    margin-bottom: 12px;
+                }
+                .blog-card-title {
+                    font-size: 17px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    line-height: 1.35;
+                    margin-bottom: 8px;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .blog-card-excerpt {
+                    font-size: 13.5px;
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                    margin: 0 0 18px;
+                    flex: 1;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .blog-card-foot {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-top: 12px;
+                    border-top: 1px solid var(--border-hairline);
+                }
+                .blogs-state-box {
+                    padding: 64px 24px;
+                    text-align: center;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 12px;
+                    color: var(--text-secondary);
+                    background: var(--bg-page);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                }
+                .empty-icon {
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 10px;
+                    background: var(--bg-raised);
+                    color: var(--brand-navy);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .blog-spinner {
+                    color: var(--accent-ink);
+                    animation: spin 1s linear infinite;
+                }
+                @keyframes spin {
+                    100% {
+                        transform: rotate(360deg);
+                    }
+                }
+                @media (max-width: 960px) {
+                    .featured-article {
+                        grid-template-columns: 1fr;
+                    }
+                    .blogs-grid {
+                        grid-template-columns: 1fr 1fr;
+                    }
+                }
+                @media (max-width: 600px) {
+                    .blogs-hero {
+                        padding: 88px 0 36px;
+                    }
+                    .blogs-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            `}</style>
         </>
     )
 }

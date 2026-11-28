@@ -1,12 +1,29 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import LisStats from './LisStats'
+import { PageHero, SectionHeader, BottomCtaBand } from '../components/PagePrimitives'
 import {
-    ArrowRight, CheckCircle, Shield, Users,
-    BarChart3, Smartphone, Lock, Server, Clock, FileText,
-    Microscope, GitBranch, CreditCard, MessageSquare,
-    TrendingUp, Database, Cpu, FlaskConical, AlertCircle, Check, X
+    ArrowRight,
+    Shield,
+    Users,
+    BarChart3,
+    Smartphone,
+    Lock,
+    Server,
+    Clock,
+    Microscope,
+    GitBranch,
+    CreditCard,
+    MessageSquare,
+    TrendingUp,
+    Database,
+    Cpu,
+    FlaskConical,
+    AlertCircle,
+    Check,
+    Minus,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -30,472 +47,496 @@ export const metadata: Metadata = {
     },
 }
 
-/* ── Data ── */
 const coreFeatures = [
-    { icon: <Cpu size={22} />, color: '#7c3aed', bg: '#f5f3ff', title: 'Smart Rules Engine', desc: 'Automated calculations for derived parameters, delta checks against patient history, and automatic red-flagging of critical values based on age and gender.' },
-    { icon: <Microscope size={22} />, color: '#2563eb', bg: '#eff6ff', title: 'Machine Interfacing', desc: 'Bi-directional integration with 200+ analyzer models (Sysmex, Roche, Abbott, Mindray, Beckman). Results flow straight to the report — zero manual entry.' },
-    { icon: <Users size={22} />, color: '#4f46e5', bg: '#eef2ff', title: 'Front-Desk Reception Portal', desc: 'Fast patient intake terminal with barcode tube printing, instant cash/UPI billing, queue management, and strict doctor-only report editing locks.' },
-    { icon: <FlaskConical size={22} />, color: '#dc2626', bg: '#fef2f2', title: 'Reagents & Stock Management', desc: 'Admin control for lab consumables, real-time stock valuation, 2-8°C cold chain storage logs, batch tracking, low-stock warnings, and automated expiry alerts.' },
-    { icon: <MessageSquare size={22} />, color: '#059669', bg: '#ecfdf5', title: 'WhatsApp Automation', desc: 'Reports delivered to patients and referring doctors via WhatsApp, SMS, and email within seconds of digital signature approval.' },
-    { icon: <GitBranch size={22} />, color: '#d97706', bg: '#fffbeb', title: 'Multi-Branch Management', desc: 'Manage unlimited lab branches from a single dashboard. Each center has independent queues, billing, and reporting — with centralized MIS analytics.' },
-    { icon: <CreditCard size={22} />, color: '#0891b2', bg: '#ecfeff', title: 'Integrated Billing & Finance', desc: 'GST-compliant invoicing, corporate B2B billing, credit management, doctor commissions, and daily financial reconciliation reports.' },
-    { icon: <BarChart3 size={22} />, color: '#2563eb', bg: '#eff6ff', title: 'Real-Time Analytics', desc: 'Live dashboards for TAT tracking, test volume trends, revenue analytics, referral performance, and dynamic inventory consumption.' },
-    { icon: <Smartphone size={22} />, color: '#7c3aed', bg: '#f5f3ff', title: 'Mobile-Ready Portals', desc: 'Dedicated web portals for phlebotomists (home collection), referring doctors, and patients. Full lab workflow accessible securely on any device.' },
+    { icon: <Cpu size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Smart rules engine', desc: 'Automated calculations for derived parameters, delta checks against patient history, and age- and gender-calibrated flagging.' },
+    { icon: <Microscope size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Machine interfacing', desc: 'Bi-directional integration with 200+ analyzer models (Sysmex, Roche, Abbott, Mindray, Beckman). Results flow directly into reports.' },
+    { icon: <Users size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Front-desk reception portal', desc: 'Patient intake terminal with barcode tube printing, cash and UPI billing, token queue display, and doctor-only edit locks.' },
+    { icon: <FlaskConical size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Reagents & stock management', desc: 'Consumable inventory control with real-time valuation, 2–8°C cold-chain logs, batch tracking, and expiry alerts.' },
+    { icon: <MessageSquare size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'WhatsApp automation', desc: 'Reports dispatched to patients and referring doctors via WhatsApp, SMS, and email within seconds of digital authorization.' },
+    { icon: <GitBranch size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Multi-branch management', desc: 'Manage multiple lab branches from one console. Each center maintains independent queues and billing with central MIS.' },
+    { icon: <CreditCard size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Integrated billing & finance', desc: 'GST-compliant invoicing, corporate B2B billing, credit limits, doctor commissions, and daily counter closing tallies.' },
+    { icon: <BarChart3 size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Real-time analytics', desc: 'Dashboards for turnaround time (TAT), test volume trends, revenue ledgers, referral metrics, and reagent consumption.' },
+    { icon: <Smartphone size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Mobile-ready portals', desc: 'Web portals for phlebotomists (home collection), referring doctors, and patients accessible on any device.' },
 ]
 
 const securityFeatures = [
-    { icon: <Lock size={20} />, title: 'AES-256 Encryption', desc: 'All patient data encrypted at rest using AES-256. In transit, TLS 1.3 — same standard used by major banks.' },
-    { icon: <Server size={20} />, title: 'AWS Cloud Infrastructure', desc: 'Enterprise cloud hosting powered by AWS Mumbai (ap-south-1). Automated backups every 4 hours with 30-day retention.' },
-    { icon: <Shield size={20} />, title: 'DPDP Act 2023 Compliant', desc: 'Fully aligned with India\'s Digital Personal Data Protection Act. Explicit consent flows, data minimization, and subject rights honored.' },
-    { icon: <Database size={20} />, title: 'Multi-Tenant Isolation', desc: 'Every lab\'s data lives in a completely isolated namespace. Lab A can never access Lab B\'s data — enforced at the database level, not just UI.' },
-    { icon: <Users size={20} />, title: 'Role-Based Access Control', desc: 'Granular permissions for Admin, Pathologist, Technician, Receptionist, Accountant, and Doctor roles. Each role sees only what it needs.' },
-    { icon: <AlertCircle size={20} />, title: '24×7 Threat Monitoring', desc: 'Real-time intrusion detection, automated anomaly alerts, and a dedicated security response team. 99.9% uptime SLA guaranteed.' },
+    { icon: <Lock size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'AES-256 encryption', desc: 'Patient records encrypted at rest with AES-256 and in transit over TLS 1.3.' },
+    { icon: <Server size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'AWS Mumbai infrastructure', desc: 'Hosted in AWS Asia Pacific (ap-south-1) with automated backups every 4 hours and 30-day retention.' },
+    { icon: <Shield size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'DPDP Act 2023 aligned', desc: 'Explicit consent architecture, purpose limitation, and data export compliance under Indian privacy law.' },
+    { icon: <Database size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Multi-tenant isolation', desc: 'Every laboratory operates in an isolated tenant namespace enforced at the database layer.' },
+    { icon: <Users size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Role-based access control', desc: 'Separate permissions for Admin, Pathologist, Technician, Receptionist, Accountant, and Doctor roles.' },
+    { icon: <AlertCircle size={18} strokeWidth={1.5} aria-hidden="true" />, title: '24/7 monitoring', desc: 'Automated anomaly alerts and continuous uptime monitoring backing a 99.9% availability SLA.' },
 ]
 
 const multiTenancyPoints = [
-    { title: 'Complete Data Isolation', desc: 'Each lab\'s records, reports, staff, and configuration are stored in completely separate database schemas. No shared tables between labs. Even if 10,000 labs run on the same server, Lab A\'s data is cryptographically inaccessible to Lab B.' },
-    { title: 'Independent Customization', desc: 'Every lab can configure its own test masters, reference ranges, report templates, letterhead, logo, fee schedule, and branch structure — without affecting any other lab on the platform.' },
-    { title: 'Separate Audit Trails', desc: 'Every action by every user in every lab is logged in an isolated, tamper-proof audit trail. Perfect for NABL audits. You can see who accessed what, when, and from which device.' },
-    { title: 'Independent Backup & Recovery', desc: 'Backups are per-lab, not shared. If a restore is needed, only your lab\'s backup is restored — instantly, without impacting any other customer on the platform.' },
-    { title: 'Scaling Without Interference', desc: 'A sudden spike in patients at one lab does not affect the performance of other labs. Each tenant gets dedicated compute resources during peak load.' },
+    { title: 'Complete data isolation', desc: 'Records, reports, staff, and configurations are scoped strictly by tenant ID so no lab can access another lab’s records.' },
+    { title: 'Independent customization', desc: 'Configure test masters, reference ranges, report templates, letterheads, and fee schedules without affecting other tenants.' },
+    { title: 'Separate audit trails', desc: 'Every creation, edit, and sign-off is logged in an immutable per-lab audit history formatted for NABL inspections.' },
+    { title: 'Per-lab backup & recovery', desc: 'Snapshots remain isolated per laboratory so a point-in-time restore affects only your facility.' },
+    { title: 'Predictable peak performance', desc: 'Morning collection spikes at one center do not degrade reporting latency across neighboring laboratories.' },
 ]
 
-const comparisonData = [
-    { feature: 'Cloud-Based Access Anywhere', onepath: true, offline: false, saas: true },
-    { feature: 'Bi-directional Machine Interfacing', onepath: true, offline: false, saas: false },
-    { feature: 'Front-Desk Receptionist Portal & Queue', onepath: true, offline: false, saas: false },
-    { feature: 'Reagents & Stock Expiry Tracking', onepath: true, offline: false, saas: false },
-    { feature: 'Auto-Calculations & Delta Checks', onepath: true, offline: false, saas: false },
-    { feature: 'WhatsApp Report Delivery', onepath: true, offline: false, saas: true },
-    { feature: 'Multi-Branch Management', onepath: true, offline: false, saas: false },
-    { feature: 'NABL QC Module (ISO 15189)', onepath: true, offline: false, saas: false },
-    { feature: 'Patient & Doctor Portals', onepath: true, offline: false, saas: false },
-    { feature: 'B2B Corporate Billing', onepath: true, offline: false, saas: false },
-    { feature: 'Real-Time MIS Analytics', onepath: true, offline: false, saas: true },
-    { feature: 'ABHA / ABDM Integration', onepath: true, offline: false, saas: false },
-    { feature: 'Free Data Migration', onepath: true, offline: 'NA', saas: false },
-    { feature: 'Enterprise Cloud Infrastructure (AWS)', onepath: true, offline: false, saas: false },
-    { feature: 'Per-Lab Data Isolation', onepath: true, offline: true, saas: false },
-    { feature: 'Automatic Software Updates', onepath: true, offline: false, saas: true },
-    { feature: 'Starting Price', onepath: '₹3,999 / 6 months', offline: '₹25,000 one-time', saas: '₹5,999 / year' },
+const comparisonData: Array<{ feature: string; onepath: boolean | string; offline: boolean | string; saas: boolean | string }> = [
+    { feature: 'Cloud-based access anywhere', onepath: true, offline: false, saas: true },
+    { feature: 'Bi-directional machine interfacing', onepath: true, offline: false, saas: false },
+    { feature: 'Front-desk receptionist portal & queue', onepath: true, offline: false, saas: false },
+    { feature: 'Reagents & stock expiry tracking', onepath: true, offline: false, saas: false },
+    { feature: 'Auto-calculations & delta checks', onepath: true, offline: false, saas: false },
+    { feature: 'WhatsApp report delivery', onepath: true, offline: false, saas: true },
+    { feature: 'Multi-branch management', onepath: true, offline: false, saas: false },
+    { feature: 'NABL QC module (ISO 15189)', onepath: true, offline: false, saas: false },
+    { feature: 'Patient & doctor portals', onepath: true, offline: false, saas: false },
+    { feature: 'B2B corporate billing', onepath: true, offline: false, saas: false },
+    { feature: 'Real-time MIS analytics', onepath: true, offline: false, saas: true },
+    { feature: 'ABHA / ABDM integration', onepath: true, offline: false, saas: false },
+    { feature: 'Free data migration', onepath: true, offline: 'N/A', saas: false },
+    { feature: 'AWS Mumbai cloud infrastructure', onepath: true, offline: false, saas: false },
+    { feature: 'Per-lab data isolation', onepath: true, offline: true, saas: false },
+    { feature: 'Automatic software updates', onepath: true, offline: false, saas: true },
+    { feature: 'Starting price', onepath: '₹3,999 / 6 mo', offline: '₹25,000 upfront', saas: '₹5,999 / yr' },
+]
+
+const pipelineSteps = [
+    { step: '01', time: '< 60 sec', title: 'Patient registration', desc: 'Receptionist registers patient with barcode generation, links referring doctor or corporate rate tier, and sends SMS confirmation.' },
+    { step: '02', time: '< 2 min', title: 'Sample collection & accession', desc: 'Barcode scanned at collection with tube color and storage hints suggested automatically; phlebotomist home pickups sync live.' },
+    { step: '03', time: 'Automated', title: 'Machine analysis', desc: 'Results stream from the analyzer via HL7 or ASTM interfacing while rules flag critical values and derived ratios compute automatically.' },
+    { step: '04', time: '< 30 sec', title: 'Clinical validation', desc: 'Technician verifies fetched values against biological intervals and historical delta comparisons.' },
+    { step: '05', time: '< 2 min', title: 'Pathologist approval', desc: 'Doctor reviews the draft report on desktop or mobile and applies a digital signature, locking the record against edits.' },
+    { step: '06', time: '< 10 sec', title: 'Report delivery', desc: 'NABL-format PDF with verification QR dispatches automatically via WhatsApp, SMS, email, and the doctor portal.' },
 ]
 
 const integrations = [
-    { name: 'PayU India', desc: 'Automate B2B wallet & counter payments', color: '#00bfa5' },
-    { name: 'WhatsApp API', desc: 'Official report & bill delivery', color: '#25d366' },
-    { name: 'ABHA / ABDM', desc: 'Health ID & Ayushman Bharat sync', color: '#0891b2' },
-    { name: 'Sysmex', desc: 'Cell counter auto-interfacing', color: '#dc2626' },
-    { name: 'Roche Cobas', desc: 'Biochemistry bi-directional sync', color: '#d97706' },
-    { name: 'Mindray', desc: 'Hematology analyzer integration', color: '#2563eb' },
-    { name: 'Abbott', desc: 'Immunoassay middleware sync', color: '#7c3aed' },
-    { name: 'EkaCare', desc: 'Doctor prescription & PHR sync', color: '#059669' },
+    { name: 'PayU India', desc: 'B2B wallet & UPI counter reconciliation' },
+    { name: 'WhatsApp API', desc: 'Official Meta report & receipt delivery' },
+    { name: 'ABHA / ABDM', desc: 'Health ID & National Health Locker sync' },
+    { name: 'Sysmex', desc: 'Hematology analyzer bi-directional bridge' },
+    { name: 'Roche Cobas', desc: 'Biochemistry & immunoassay sync' },
+    { name: 'Mindray', desc: 'BC and BS series direct interfacing' },
+    { name: 'Abbott', desc: 'Immunoassay middleware integration' },
+    { name: 'EkaCare', desc: 'Prescription & PHR interoperability' },
 ]
 
 function CompCell({ val }: { val: boolean | string }) {
-    if (val === 'NA') return <span style={{ fontSize: 13, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>N/A</span>
-    if (typeof val === 'string') return <span style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{val}</span>
-    return val
-        ? <span style={{ width: 26, height: 26, borderRadius: '50%', background: '#dcfce7', border: '1px solid #bbf7d0', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><Check size={13} color="#16a34a" /></span>
-        : <span style={{ width: 26, height: 26, borderRadius: '50%', background: '#fee2e2', border: '1px solid #fecaca', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><X size={13} color="#dc2626" /></span>
+    if (typeof val === 'string') {
+        return <span className="tabular-nums" style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text-primary)' }}>{val}</span>
+    }
+    if (val) {
+        return (
+            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 6, background: 'var(--positive-bg)', color: 'var(--positive)' }} aria-label="Included">
+                <Check size={15} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+        )
+    }
+    return (
+        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, color: 'var(--text-muted)' }} aria-label="Not included">
+            <Minus size={15} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+    )
 }
 
 export default function LISSoftware() {
     return (
         <>
             <Navbar />
-            <main style={{ background: '#ffffff', minHeight: '100vh', display: 'flex', flexDirection: 'column', overflowX: 'hidden' }}>
+            <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+                <PageHero
+                    eyebrow="Cloud Laboratory Information System"
+                    title="Complete cloud LIS software for Indian diagnostic labs"
+                    subtitle="Automate patient intake, bi-directional analyzer interfacing, clinical delta checks, NABL audit trails, and instant WhatsApp delivery from one cloud workspace."
+                    actions={
+                        <>
+                            <a href="https://lis.onepathlab.com" target="_blank" rel="noreferrer" className="btn-primary">
+                                <span>Open LIS portal</span>
+                                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+                            </a>
+                            <Link href="/trial" className="btn-secondary">
+                                Start 7-day free trial
+                            </Link>
+                        </>
+                    }
+                    badges={['NABL ISO 15189 ready', 'DPDP Act 2023 aligned', 'AWS Mumbai (ap-south-1)', 'ABDM M1 certified']}
+                />
 
-            {/* ══════════════════════════════════════════
-                HERO
-            ══════════════════════════════════════════ */}
-            <section style={{
-                position: 'relative',
-                padding: '160px 20px 100px',
-                background: 'linear-gradient(160deg, #ffffff 0%, #eff6ff 55%, #e0eaff 100%)',
-                overflow: 'hidden',
-                textAlign: 'center',
-            }}>
-                <div style={{ position: 'absolute', width: 700, height: 700, borderRadius: '50%', background: 'radial-gradient(circle, rgba(219,234,254,0.65) 0%, transparent 70%)', top: -200, right: -200, pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(224,234,255,0.5) 0%, transparent 70%)', bottom: -100, left: -100, pointerEvents: 'none' }} />
+                <LisStats />
 
-                <div style={{ maxWidth: 880, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-                    <div className="section-badge">
-                        <span style={{ width: 6, height: 6, borderRadius: 2, background: '#22c55e', display: 'inline-block', flexShrink: 0 }} />
-                        <span className="badge-tag">[ ENTERPRISE LIS ]</span>
-                        <span className="badge-dot" />
-                        <span className="badge-desc">India&apos;s Most Reliable Lab Information System</span>
-                    </div>
+                {/* Core Capabilities */}
+                <section className="section-band-white">
+                    <div className="site-container">
+                        <SectionHeader
+                            eyebrow="Core capabilities"
+                            title="One platform across reception, lab bench, and accounts"
+                            subtitle="Built for single-center pathology labs and multi-branch diagnostic chains."
+                        />
 
-                    <h1 style={{ fontSize: 'clamp(40px, 6.5vw, 76px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 24, letterSpacing: '-0.03em', lineHeight: 1.08 }}>
-                        The Complete
-                        <span style={{ display: 'block', background: 'linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                            Cloud LIS Software
-                        </span>
-                        for Modern Labs
-                    </h1>
-
-                    <p style={{ fontSize: 'clamp(16px, 2vw, 20px)', color: '#475569', lineHeight: 1.75, fontFamily: "'Plus Jakarta Sans',sans-serif", maxWidth: 640, margin: '0 auto 44px' }}>
-                        Automate every step — from patient registration to WhatsApp report delivery. NABL-compliant, machine-integrated, and built for Indian diagnostic labs of every size.
-                    </p>
-
-                    <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 56 }}>
-                        <a
-                            href="https://lis.onepathlab.com"
-                            target="_blank"
-                            rel="noreferrer"
-                            style={{
-                                display: 'inline-flex', alignItems: 'center', gap: 10,
-                                background: '#2563eb', color: '#ffffff',
-                                textDecoration: 'none', fontWeight: 700, fontSize: 16,
-                                padding: '16px 36px', borderRadius: 8,
-                                fontFamily: "'Plus Jakarta Sans',sans-serif",
-                                boxShadow: '0 8px 28px rgba(37,99,235,0.4)',
-                                transition: 'all 0.2s ease',
-                            }}
-                        >
-                            <Server size={18} />
-                            Open LIS Software
-                            <ArrowRight size={16} />
-                        </a>
-
-                        <a href="/trial" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#ffffff', color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: 16, padding: '15px 32px', borderRadius: 8, fontFamily: "'Plus Jakarta Sans',sans-serif", border: '1.5px solid #cbd5e1', boxShadow: '0 1px 3px rgba(15,23,42,0.04)', transition: 'all 0.2s ease' }}>
-                            Start 7-Day Free Trial
-                        </a>
-                    </div>
-
-                    <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-                        {['NABL ISO 15189 Compliant', 'DPDP Act 2023 Aligned', 'AWS Cloud India', 'ABHA Integrated'].map(b => (
-                            <div key={b} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: 6, padding: '6px 14px', fontSize: 12, fontWeight: 700, color: '#475569', fontFamily: "'Plus Jakarta Sans',sans-serif", boxShadow: '0 1px 3px rgba(15,23,42,0.04)' }}>
-                                <CheckCircle size={13} color="#16a34a" /> {b}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ══════════════════════════════════════════
-                STATS (Animated Client Component)
-            ══════════════════════════════════════════ */}
-            <LisStats />
-
-            {/* ══════════════════════════════════════════
-                CORE FEATURES
-            ══════════════════════════════════════════ */}
-            <section style={{ padding: '96px 20px', background: '#ffffff' }}>
-                <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-                    <div style={{ textAlign: 'center', marginBottom: 60 }}>
-                        <div className="section-badge" style={{ borderLeftColor: '#2563eb' }}>
-                            <span className="badge-tag">[ CORE FEATURES ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">Everything Your Lab Needs</span>
-                        </div>
-                        <h2 style={{ fontSize: 'clamp(28px,4vw,46px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", letterSpacing: '-0.02em', marginBottom: 14 }}>
-                            Everything Your Lab Needs — In One Platform
-                        </h2>
-                        <p style={{ color: '#64748b', maxWidth: 520, margin: '0 auto', fontSize: 17, lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                            Built specifically for Indian diagnostic labs — from single-center pathology labs to large multi-branch diagnostic chains.
-                        </p>
-                    </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px,1fr))', gap: 18 }}>
-                        {coreFeatures.map((f, i) => (
-                            <div key={i}
-                                style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 18, padding: '28px', transition: 'all 0.25s ease' }}
-                            >
-                                <div style={{ width: 48, height: 48, borderRadius: 13, background: f.bg, color: f.color, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 18 }}>{f.icon}</div>
-                                <h3 style={{ fontSize: 17, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 10 }}>{f.title}</h3>
-                                <p style={{ fontSize: 14, color: '#64748b', lineHeight: 1.75, fontFamily: "'Plus Jakarta Sans',sans-serif", margin: 0 }}>{f.desc}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ══════════════════════════════════════════
-                MULTI-TENANCY & DATA SAFETY
-            ══════════════════════════════════════════ */}
-            <section style={{ padding: '96px 20px', background: '#f8fafc' }}>
-                <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center' }} className="split-grid">
-
-                        {/* Left — Multi-tenancy */}
-                        <div>
-                            <div className="section-badge" style={{ borderLeftColor: '#7c3aed' }}>
-                                <span className="badge-tag">[ MULTI-TENANCY ]</span>
-                                <span className="badge-dot" />
-                                <span className="badge-desc">Zero Cross-Lab Data Leakage</span>
-                            </div>
-                            <h2 style={{ fontSize: 'clamp(26px,3.5vw,40px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 16, letterSpacing: '-0.02em', lineHeight: 1.15 }}>
-                                Every Lab Gets Its Own
-                                <span style={{ color: '#7c3aed' }}> Isolated Universe</span>
-                            </h2>
-                            <p style={{ fontSize: 15.5, color: '#64748b', lineHeight: 1.8, fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 28 }}>
-                                200+ labs run on the same OnePath infrastructure — yet no lab can ever see, touch, or affect another lab&apos;s data. This is enforced at the database level, not just the UI.
-                            </p>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                                {multiTenancyPoints.map((p, i) => (
-                                    <div key={i} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                                        <div style={{ width: 28, height: 28, borderRadius: 8, background: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
-                                            <Check size={14} />
-                                        </div>
-                                        <div>
-                                            <div style={{ fontSize: 14.5, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 3 }}>{p.title}</div>
-                                            <div style={{ fontSize: 13.5, color: '#64748b', lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{p.desc}</div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Right — Visual */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                            <div style={{ background: '#ffffff', borderRadius: 20, border: '1px solid #e2e8f0', padding: '28px', boxShadow: '0 8px 32px -8px rgba(0,0,0,0.08)' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-                                    <Database size={20} color="#7c3aed" />
-                                    <span style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Database Architecture</span>
-                                </div>
-                                {['Lab A: Sharma Diagnostics', 'Lab B: Apex Path Labs', 'Lab C: HealthFirst Center', 'Lab D: Metro Diagnostics'].map((lab, i) => (
-                                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: i === 0 ? '#eff6ff' : '#f8fafc', borderRadius: 10, marginBottom: 8, border: `1px solid ${i === 0 ? '#dbeafe' : '#f1f5f9'}` }}>
-                                        <div style={{ width: 8, height: 8, borderRadius: '50%', background: ['#2563eb', '#7c3aed', '#059669', '#d97706'][i], flexShrink: 0 }} />
-                                        <span style={{ fontSize: 13.5, fontWeight: 600, color: '#334155', fontFamily: "'Plus Jakarta Sans',sans-serif", flex: 1 }}>{lab}</span>
-                                        <span style={{ fontSize: 11, background: '#dcfce7', color: '#15803d', padding: '2px 8px', borderRadius: 4, fontWeight: 700, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Isolated</span>
-                                    </div>
-                                ))}
-                                <div style={{ marginTop: 16, padding: '12px 14px', background: '#fef2f2', borderRadius: 10, border: '1px solid #fecaca', display: 'flex', alignItems: 'center', gap: 8 }}>
-                                    <Shield size={14} color="#dc2626" />
-                                    <span style={{ fontSize: 12.5, color: '#991b1b', fontWeight: 600, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Cross-lab data access: Blocked at DB level</span>
-                                </div>
-                            </div>
-
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                                {[
-                                    { label: 'Uptime', value: '99.9%', icon: <TrendingUp size={16} />, color: '#059669', bg: '#ecfdf5' },
-                                    { label: 'Backup Freq.', value: 'Every 4h', icon: <Clock size={16} />, color: '#2563eb', bg: '#eff6ff' },
-                                    { label: 'Encryption', value: 'AES-256', icon: <Lock size={16} />, color: '#7c3aed', bg: '#f5f3ff' },
-                                    { label: 'Data Region', value: 'India Only', icon: <Server size={16} />, color: '#d97706', bg: '#fffbeb' },
-                                ].map((stat, i) => (
-                                    <div key={i} style={{ background: '#ffffff', borderRadius: 14, padding: '18px', border: '1px solid #e2e8f0', display: 'flex', gap: 10, alignItems: 'center' }}>
-                                        <div style={{ width: 36, height: 36, borderRadius: 10, background: stat.bg, color: stat.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{stat.icon}</div>
-                                        <div>
-                                            <div style={{ fontSize: 15, fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{stat.value}</div>
-                                            <div style={{ fontSize: 11.5, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{stat.label}</div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ══════════════════════════════════════════
-                DATA SAFETY & SECURITY
-            ══════════════════════════════════════════ */}
-            <section style={{ padding: '96px 20px', background: '#ffffff' }}>
-                <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-                    <div style={{ textAlign: 'center', marginBottom: 56 }}>
-                        <div className="section-badge" style={{ borderLeftColor: '#16a34a' }}>
-                            <span className="badge-tag">[ ENTERPRISE SECURITY ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">Data Safety &amp; Compliance</span>
-                        </div>
-                        <h2 style={{ fontSize: 'clamp(28px,4vw,44px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", letterSpacing: '-0.02em', marginBottom: 14 }}>
-                            Your Patient Data is Sacred to Us
-                        </h2>
-                        <p style={{ color: '#64748b', maxWidth: 520, margin: '0 auto', fontSize: 17, lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                            We treat every patient record with the same security measures used by Indian banks and government health systems.
-                        </p>
-                    </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px,1fr))', gap: 18 }}>
-                        {securityFeatures.map((f, i) => (
-                            <div key={i} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 18, padding: '28px', display: 'flex', gap: 18, alignItems: 'flex-start', transition: 'all 0.2s ease' }}>
-                                <div style={{ width: 44, height: 44, borderRadius: 12, background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{f.icon}</div>
-                                <div>
-                                    <h3 style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 7 }}>{f.title}</h3>
-                                    <p style={{ fontSize: 13.5, color: '#64748b', lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans',sans-serif", margin: 0 }}>{f.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Compliance strip */}
-                    <div style={{ marginTop: 40, background: 'linear-gradient(135deg, #1e40af 0%, #2563eb 100%)', borderRadius: 20, padding: '32px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20 }}>
-                        <div>
-                            <div style={{ fontSize: 20, fontWeight: 800, color: '#ffffff', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 6 }}>Compliance &amp; Certifications</div>
-                            <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.75)', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>OnePath Lab meets or exceeds all Indian healthcare data regulations</div>
-                        </div>
-                        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                            {['NABL ISO 15189', 'DPDP Act 2023', 'ISO 27001', 'HIPAA Aligned', 'ABDM / ABHA'].map(cert => (
-                                <div key={cert} style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: 6, padding: '6px 16px', fontSize: 13, fontWeight: 600, color: '#ffffff', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{cert}</div>
+                        <div className="lis-card-grid">
+                            {coreFeatures.map((f) => (
+                                <article key={f.title} className="surface-card">
+                                    <span className="lis-icon-box">{f.icon}</span>
+                                    <h3 style={{ fontSize: 16.5, fontWeight: 500, color: 'var(--text-primary)', margin: '14px 0 8px' }}>
+                                        {f.title}
+                                    </h3>
+                                    <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--text-secondary)', margin: 0 }}>
+                                        {f.desc}
+                                    </p>
+                                </article>
                             ))}
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ══════════════════════════════════════════
-                COMPARISON TABLE
-            ══════════════════════════════════════════ */}
-            <section style={{ padding: '96px 20px', background: '#f8fafc' }}>
-                <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-                    <div style={{ textAlign: 'center', marginBottom: 56 }}>
-                        <div className="section-badge" style={{ borderLeftColor: '#2563eb' }}>
-                            <span className="badge-tag">[ BENCHMARK COMPARISON ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">Why Labs Choose OnePath</span>
-                        </div>
-                        <h2 style={{ fontSize: 'clamp(28px,4vw,44px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", letterSpacing: '-0.02em', marginBottom: 14 }}>
-                            Why Labs Choose OnePath Over Alternatives
-                        </h2>
-                    </div>
+                {/* Multi-tenancy & Architecture */}
+                <section className="section-band">
+                    <div className="site-container">
+                        <div className="lis-split-grid">
+                            <div>
+                                <SectionHeader
+                                    eyebrow="Multi-tenant isolation"
+                                    title="Every laboratory runs in an isolated database namespace"
+                                    subtitle="More than 200 labs run on OnePath infrastructure with strict tenant isolation enforced at the database layer."
+                                    maxWidth={560}
+                                />
 
-                    <div style={{ background: '#ffffff', borderRadius: 20, border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 8px 40px -12px rgba(0,0,0,0.1)' }}>
-                        <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', width: '100%' }}>
-                            <div style={{ minWidth: 620 }}>
-                                <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', padding: '16px 24px', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-                                    <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Feature</div>
-                                    <div style={{ textAlign: 'center', fontSize: 14, fontWeight: 800, color: '#2563eb', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>✦ OnePath</div>
-                                    <div style={{ textAlign: 'center', fontSize: 13, fontWeight: 600, color: '#64748b', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Offline LIS</div>
-                                    <div style={{ textAlign: 'center', fontSize: 13, fontWeight: 600, color: '#64748b', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Other SaaS</div>
+                                <ul className="tenant-points-list">
+                                    {multiTenancyPoints.map((p) => (
+                                        <li key={p.title} className="tenant-point-row">
+                                            <span className="tenant-check">
+                                                <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+                                            </span>
+                                            <div>
+                                                <div style={{ fontSize: 14.5, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 4 }}>
+                                                    {p.title}
+                                                </div>
+                                                <div style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                                                    {p.desc}
+                                                </div>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                                <div className="surface-card">
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 14.5, fontWeight: 500, color: 'var(--text-primary)' }}>
+                                            <Database size={16} strokeWidth={1.5} aria-hidden="true" />
+                                            Tenant isolation ledger
+                                        </span>
+                                        <span className="font-mono-meta" style={{ fontSize: 12, color: 'var(--accent-ink)' }}>
+                                            lab_id scoped
+                                        </span>
+                                    </div>
+
+                                    {['Lab A · Sharma Diagnostics', 'Lab B · Apex Path Labs', 'Lab C · HealthFirst Center', 'Lab D · Metro Diagnostics'].map((lab, i) => (
+                                        <div key={lab} style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            padding: '10px 12px',
+                                            borderRadius: 8,
+                                            background: i === 0 ? 'var(--accent-tint)' : 'var(--bg-page)',
+                                            border: '1px solid var(--border-hairline)',
+                                            marginBottom: 8,
+                                            gap: 12,
+                                        }}>
+                                            <span style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text-primary)' }}>{lab}</span>
+                                            <span className="font-mono-meta" style={{ fontSize: 11.5, color: 'var(--positive)' }}>Isolated</span>
+                                        </div>
+                                    ))}
+
+                                    <div style={{
+                                        marginTop: 12,
+                                        padding: '10px 12px',
+                                        borderRadius: 8,
+                                        background: 'var(--negative-bg)',
+                                        border: '1px solid rgba(185, 28, 28, 0.2)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 8,
+                                        fontSize: 12.5,
+                                        fontWeight: 500,
+                                        color: 'var(--negative)',
+                                    }}>
+                                        <Shield size={15} strokeWidth={1.5} aria-hidden="true" />
+                                        <span>Cross-tenant queries blocked at ORM &amp; DB level</span>
+                                    </div>
                                 </div>
 
-                                {comparisonData.map((row, i) => (
-                                    <div key={i} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', padding: '13px 24px', borderBottom: i < comparisonData.length - 1 ? '1px solid #f8fafc' : 'none', background: i % 2 === 0 ? '#ffffff' : '#fafbff', alignItems: 'center' }}>
-                                        <div style={{ fontSize: 13.5, color: '#334155', fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 500 }}>{row.feature}</div>
-                                        <div style={{ textAlign: 'center' }}><CompCell val={row.onepath} /></div>
-                                        <div style={{ textAlign: 'center' }}><CompCell val={row.offline} /></div>
-                                        <div style={{ textAlign: 'center' }}><CompCell val={row.saas} /></div>
+                                <div className="lis-mini-stats">
+                                    {[
+                                        { label: 'Uptime SLA', value: '99.9%', icon: <TrendingUp size={16} strokeWidth={1.5} aria-hidden="true" /> },
+                                        { label: 'Backup interval', value: 'Every 4h', icon: <Clock size={16} strokeWidth={1.5} aria-hidden="true" /> },
+                                        { label: 'Encryption', value: 'AES-256', icon: <Lock size={16} strokeWidth={1.5} aria-hidden="true" /> },
+                                        { label: 'Data residency', value: 'India only', icon: <Server size={16} strokeWidth={1.5} aria-hidden="true" /> },
+                                    ].map((st) => (
+                                        <div key={st.label} className="surface-card" style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
+                                            <span className="lis-icon-box" style={{ width: 32, height: 32 }}>{st.icon}</span>
+                                            <div>
+                                                <div className="tabular-nums" style={{ fontSize: 15, fontWeight: 500, color: 'var(--text-primary)' }}>{st.value}</div>
+                                                <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{st.label}</div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Security & Compliance */}
+                <section className="section-band-white">
+                    <div className="site-container">
+                        <SectionHeader
+                            eyebrow="Security & compliance"
+                            title="Safeguards for patient clinical records"
+                            subtitle="Patient demographics and diagnostic findings stay encrypted in Indian data centers."
+                        />
+
+                        <div className="lis-card-grid">
+                            {securityFeatures.map((f) => (
+                                <div key={f.title} className="surface-card" style={{ background: 'var(--bg-page)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+                                    <span className="lis-icon-box" style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)' }}>{f.icon}</span>
+                                    <div>
+                                        <h3 style={{ fontSize: 15.5, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 6 }}>{f.title}</h3>
+                                        <p style={{ fontSize: 13.5, lineHeight: 1.6, color: 'var(--text-secondary)', margin: 0 }}>{f.desc}</p>
                                     </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="compliance-strip">
+                            <div>
+                                <div style={{ fontSize: 18, fontWeight: 500, color: 'var(--text-on-ink)', marginBottom: 4 }}>
+                                    Compliance standards
+                                </div>
+                                <div style={{ fontSize: 13.5, color: 'var(--text-on-ink-secondary)' }}>
+                                    Built around Indian healthcare diagnostic and data protection mandates
+                                </div>
+                            </div>
+                            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                                {['NABL ISO 15189', 'DPDP Act 2023', 'ISO 27001', 'HIPAA aligned', 'ABDM / ABHA'].map((cert) => (
+                                    <span key={cert} className="font-mono-meta" style={{
+                                        padding: '6px 12px',
+                                        borderRadius: 6,
+                                        background: 'rgba(255, 255, 255, 0.08)',
+                                        border: '1px solid var(--border-ink)',
+                                        color: 'var(--text-on-ink)',
+                                        fontSize: 12.5,
+                                    }}>
+                                        {cert}
+                                    </span>
                                 ))}
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ══════════════════════════════════════════
-                WORKFLOW PIPELINE
-            ══════════════════════════════════════════ */}
-            <section style={{ padding: '96px 20px', background: '#ffffff' }}>
-                <div style={{ maxWidth: 900, margin: '0 auto' }}>
-                    <div style={{ textAlign: 'center', marginBottom: 60 }}>
-                        <div className="section-badge" style={{ borderLeftColor: '#2563eb' }}>
-                            <span className="badge-tag">[ 4-MINUTE PIPELINE ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">Automated Laboratory Workflow</span>
+                {/* Comparison Matrix */}
+                <section className="section-band">
+                    <div className="site-container">
+                        <SectionHeader
+                            eyebrow="Benchmark comparison"
+                            title="OnePath Cloud vs offline software and legacy SaaS"
+                        />
+
+                        <div className="table-scroll" role="region" aria-labelledby="lis-comp-caption" tabIndex={0}>
+                            <table className="data-table">
+                                <caption id="lis-comp-caption" className="visually-hidden">
+                                    Feature comparison between OnePath Cloud LIS, offline LIS, and other SaaS alternatives
+                                </caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col" style={{ width: '46%' }}>Feature</th>
+                                        <th scope="col" style={{ width: '18%', textAlign: 'center', color: 'var(--brand-navy)', fontWeight: 600 }}>OnePath</th>
+                                        <th scope="col" style={{ width: '18%', textAlign: 'center' }}>Offline LIS</th>
+                                        <th scope="col" style={{ width: '18%', textAlign: 'center' }}>Other SaaS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {comparisonData.map((row) => (
+                                        <tr key={row.feature}>
+                                            <th scope="row">{row.feature}</th>
+                                            <td style={{ textAlign: 'center' }}><CompCell val={row.onepath} /></td>
+                                            <td style={{ textAlign: 'center' }}><CompCell val={row.offline} /></td>
+                                            <td style={{ textAlign: 'center' }}><CompCell val={row.saas} /></td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
                         </div>
-                        <h2 style={{ fontSize: 'clamp(28px,4vw,44px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", letterSpacing: '-0.02em', marginBottom: 14 }}>
-                            From Registration to Delivery in 4 Minutes
-                        </h2>
-                        <p style={{ color: '#64748b', maxWidth: 480, margin: '0 auto', fontSize: 16, lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                            A fully automated pipeline that eliminates manual steps at every stage.
-                        </p>
                     </div>
+                </section>
 
-                    <div style={{ position: 'relative', paddingLeft: 48 }}>
-                        <div style={{ position: 'absolute', left: 19, top: 8, bottom: 8, width: 2, background: 'linear-gradient(to bottom, #2563eb, #93c5fd)', borderRadius: 2 }} />
-                        {[
-                            { step: '01', icon: <Users size={18} />, title: 'Patient Registration', time: '< 60 seconds', desc: 'Receptionist registers patient with barcode generation. Referring doctor and corporate account auto-linked. SMS confirmation sent to patient instantly.', color: '#2563eb' },
-                            { step: '02', icon: <FlaskConical size={18} />, title: 'Sample Collection & Accession', time: '< 2 minutes', desc: 'Barcode scanned at collection. Sample type, tube color, storage condition auto-suggested. Phlebotomist app tracks home collection in real-time.', color: '#7c3aed' },
-                            { step: '03', icon: <Microscope size={18} />, title: 'Machine Analysis (Auto)', time: 'Automated', desc: 'Results flow directly from analyzer to software via HL7/ASTM interfacing. No manual typing. Rules engine flags critical values and abnormal patterns instantly.', color: '#059669' },
-                            { step: '04', icon: <AlertCircle size={18} />, title: 'Clinical Validation', time: '< 30 seconds', desc: 'Technician reviews fetched results. System highlights criticals in red. Derived parameters are auto-calculated without manual math.', color: '#d97706' },
-                            { step: '05', icon: <FileText size={18} />, title: 'Pathologist Digital Approval', time: '< 2 minutes', desc: 'Doctor reviews draft report on mobile or desktop. Digital signature applied. Report locked — no edits possible post-approval.', color: '#0891b2' },
-                            { step: '06', icon: <MessageSquare size={18} />, title: 'Instant Report Delivery', time: '< 10 seconds', desc: 'Branded PDF automatically sent via WhatsApp + SMS + Email. Patient portal updated. Referring doctor\'s portal updated. Corporate client API notified.', color: '#dc2626' },
-                        ].map((w, i) => (
-                            <div key={i} style={{ position: 'relative', display: 'flex', gap: 24 }}>
-                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0, marginLeft: -48 }}>
-                                    <div style={{ width: 40, height: 40, borderRadius: '50%', background: w.color, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '3px solid #ffffff', boxShadow: `0 0 0 3px ${w.color}30`, zIndex: 1, flexShrink: 0 }}>
-                                        {w.icon}
+                {/* 4-Minute Pipeline */}
+                <section className="section-band-white">
+                    <div className="site-container">
+                        <SectionHeader
+                            eyebrow="4-minute pipeline"
+                            title="From patient registration to WhatsApp delivery"
+                            subtitle="Six logged stages replacing manual transcription across your lab."
+                        />
+
+                        <div className="lis-pipeline-grid">
+                            {pipelineSteps.map((w) => (
+                                <div key={w.step} className="surface-card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                                            <span className="font-mono-meta" style={{
+                                                padding: '3px 8px',
+                                                borderRadius: 6,
+                                                background: 'var(--bg-raised)',
+                                                color: 'var(--brand-navy)',
+                                                fontSize: 12,
+                                                fontWeight: 500,
+                                            }}>
+                                                Step {w.step}
+                                            </span>
+                                            <h3 style={{ fontSize: 16, fontWeight: 500, color: 'var(--text-primary)' }}>{w.title}</h3>
+                                        </div>
+                                        <span className="font-mono-meta" style={{
+                                            fontSize: 12,
+                                            color: 'var(--positive)',
+                                            background: 'var(--positive-bg)',
+                                            padding: '3px 8px',
+                                            borderRadius: 6,
+                                        }}>
+                                            {w.time}
+                                        </span>
                                     </div>
-                                    {i < 5 && <div style={{ width: 2, height: 40, background: `linear-gradient(to bottom, ${w.color}60, transparent)` }} />}
+                                    <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                                        {w.desc}
+                                    </p>
                                 </div>
-                                <div style={{ background: '#ffffff', borderRadius: 16, padding: '22px 26px', border: '1px solid #e2e8f0', flex: 1, marginLeft: 8, marginBottom: 16, boxShadow: '0 2px 12px -4px rgba(0,0,0,0.06)' }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
-                                        <span style={{ fontSize: 11, fontWeight: 800, color: w.color, background: w.color + '15', padding: '2px 10px', borderRadius: 4, fontFamily: "'Plus Jakarta Sans',sans-serif", letterSpacing: '0.06em' }}>STEP {w.step}</span>
-                                        <span style={{ fontSize: 17, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{w.title}</span>
-                                        <span style={{ marginLeft: 'auto', fontSize: 12, fontWeight: 700, color: '#15803d', background: '#dcfce7', padding: '3px 10px', borderRadius: 4, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{w.time}</span>
-                                    </div>
-                                    <p style={{ fontSize: 14, color: '#64748b', lineHeight: 1.75, fontFamily: "'Plus Jakarta Sans',sans-serif", margin: 0 }}>{w.desc}</p>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* Integrations Grid */}
+                <section className="section-band">
+                    <div className="site-container">
+                        <SectionHeader
+                            eyebrow="Hardware & APIs"
+                            title="Works with analyzers and gateways you already run"
+                        />
+
+                        <div className="lis-int-grid">
+                            {integrations.map((item) => (
+                                <div key={item.name} className="surface-card" style={{ padding: 20 }}>
+                                    <div style={{ fontSize: 15, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 4 }}>{item.name}</div>
+                                    <div style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{item.desc}</div>
                                 </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ══════════════════════════════════════════
-                INTEGRATIONS
-            ══════════════════════════════════════════ */}
-            <section style={{ padding: '80px 20px', background: '#f8fafc' }}>
-                <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-                    <div style={{ textAlign: 'center', marginBottom: 48 }}>
-                        <h2 style={{ fontSize: 'clamp(24px,3.5vw,38px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", letterSpacing: '-0.02em', marginBottom: 12 }}>Works With Tools You Already Use</h2>
-                        <p style={{ color: '#64748b', fontSize: 15.5, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Plug-and-play integrations — no technical setup needed on your end.</p>
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 16 }}>
-                        {integrations.map((int, i) => (
-                            <div key={i} style={{ background: '#ffffff', borderRadius: 16, padding: '22px 20px', border: '1px solid #e2e8f0', display: 'flex', gap: 14, alignItems: 'center', transition: 'all 0.2s ease' }}>
-                                <div style={{ width: 40, height: 40, borderRadius: 10, background: int.color + '18', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                    <div style={{ width: 16, height: 16, borderRadius: 4, background: int.color }} />
-                                </div>
-                                <div>
-                                    <div style={{ fontSize: 14.5, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{int.name}</div>
-                                    <div style={{ fontSize: 12.5, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{int.desc}</div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ══════════════════════════════════════════
-                FINAL CTA
-            ══════════════════════════════════════════ */}
-            <section style={{ padding: '96px 20px', background: 'linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #3b82f6 100%)', position: 'relative', overflow: 'hidden' }}>
-                <div style={{ position: 'absolute', width: 600, height: 600, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%)', top: -200, right: -100 }} />
-                <div style={{ position: 'absolute', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%)', bottom: -100, left: -50 }} />
-
-                <div style={{ maxWidth: 740, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-                    <div className="section-badge" style={{ borderLeftColor: '#4ade80', background: 'rgba(255,255,255,0.15)', borderColor: 'rgba(255,255,255,0.25)', color: '#ffffff' }}>
-                        <span className="badge-tag" style={{ color: '#4ade80' }}>7-DAY FREE TRIAL</span>
-                        <span className="badge-dot" />
-                        <span className="badge-desc" style={{ color: '#ffffff' }}>No credit card · Cancel anytime</span>
-                    </div>
-
-                    <h2 style={{ fontSize: 'clamp(32px,5vw,56px)', fontWeight: 800, color: '#ffffff', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 16, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-                        Ready to Modernize
-                        <br />Your Lab?
-                    </h2>
-                    <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.8)', lineHeight: 1.7, fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 44, maxWidth: 520, margin: '0 auto 44px' }}>
-                        Join 200+ labs already running on OnePath. Get set up in 24 hours with full migration support — completely free.
-                    </p>
-
-                    <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <a href="https://lis.onepathlab.com" target="_blank" rel="noreferrer"
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#ffffff', color: '#1d4ed8', textDecoration: 'none', fontWeight: 800, fontSize: 16, padding: '16px 36px', borderRadius: 8, fontFamily: "'Plus Jakarta Sans',sans-serif", boxShadow: '0 8px 32px rgba(0,0,0,0.2)', transition: 'all 0.2s ease' }}
-                        >
-                            <Server size={18} />
-                            Open LIS Software
-                            <ArrowRight size={16} />
-                        </a>
-                        <a href="/trial"
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,0.15)', color: '#ffffff', textDecoration: 'none', fontWeight: 600, fontSize: 16, padding: '15px 32px', borderRadius: 8, fontFamily: "'Plus Jakarta Sans',sans-serif", border: '1.5px solid rgba(255,255,255,0.3)', transition: 'all 0.2s ease' }}
-                        >
-                            Start 7-Day Free Trial
-                        </a>
-                    </div>
-                </div>
-            </section>
-
+                <BottomCtaBand
+                    title="Start running your lab on OnePath Cloud"
+                    subtitle="Test every feature free for 7 days with full onboarding and historical record migration."
+                    primaryLabel="Start 7-day free trial"
+                    primaryHref="/trial"
+                    secondaryType="link"
+                    secondaryLabel="Open LIS portal"
+                    secondaryHref="https://lis.onepathlab.com"
+                />
+            </main>
             <Footer />
 
             <style>{`
-                @media (max-width: 768px) {
-                    .split-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+                .lis-card-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 16px;
+                }
+                .lis-icon-box {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 8px;
+                    background: var(--bg-raised);
+                    color: var(--brand-navy);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                .lis-split-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 40px;
+                    align-items: start;
+                }
+                .tenant-points-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                }
+                .tenant-point-row {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 12px;
+                }
+                .tenant-check {
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 6px;
+                    background: var(--accent-tint);
+                    color: var(--accent-ink);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    margin-top: 2px;
+                }
+                .lis-mini-stats {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 12px;
+                }
+                .compliance-strip {
+                    margin-top: 24px;
+                    background: var(--bg-ink);
+                    border-radius: 14px;
+                    padding: 28px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                }
+                .lis-int-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 16px;
+                }
+                .lis-pipeline-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 14px;
+                }
+                @media (max-width: 960px) {
+                    .lis-card-grid {
+                        grid-template-columns: 1fr 1fr;
+                    }
+                    .lis-split-grid,
+                    .lis-pipeline-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .lis-int-grid {
+                        grid-template-columns: 1fr 1fr;
+                    }
+                }
+                @media (max-width: 600px) {
+                    .lis-card-grid,
+                    .lis-mini-stats,
+                    .lis-int-grid {
+                        grid-template-columns: 1fr;
+                    }
                 }
             `}</style>
-            </main>
         </>
     )
 }

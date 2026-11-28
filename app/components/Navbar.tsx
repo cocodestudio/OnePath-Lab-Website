@@ -1,59 +1,140 @@
 'use client'
+
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { X, ChevronDown, Activity, ShieldCheck, Cpu, MessageSquare, Building2, Info, Phone, Sparkles } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import {
+    X,
+    Menu,
+    ChevronDown,
+    Activity,
+    ShieldCheck,
+    Cpu,
+    MessageSquare,
+    Building2,
+    Layers,
+    Info,
+    Phone,
+    MessageCircle,
+    ArrowRight,
+} from 'lucide-react'
 
 interface SubItem {
-    label: string;
-    href: string;
-    icon: React.ReactNode;
-    desc: string;
+    label: string
+    href: string
+    icon: React.ReactNode
+    desc: string
 }
 
 interface NavLink {
-    label: string;
-    href: string;
-    dropdown: boolean;
-    subItems?: SubItem[];
+    id: string
+    label: string
+    href: string
+    dropdown: boolean
+    subItems?: SubItem[]
 }
 
 const navLinks: NavLink[] = [
     {
+        id: 'features',
         label: 'Features',
         href: '/lis-software',
         dropdown: true,
         subItems: [
-            { label: 'Machine Interfacing', href: '/machine-interfacing', icon: <Activity size={15} />, desc: 'Bi-directional sync with 200+ analyzers' },
-            { label: 'Govt. ABDM / ABHA M1', href: '/abdm-abha', icon: <ShieldCheck size={15} />, desc: 'National Health Locker & DHIS incentives' },
-            { label: 'Dual AI Clinical Copilot', href: '/ai-clinical-copilot', icon: <Cpu size={15} />, desc: 'Auto-impressions & delta check alerts' },
-            { label: 'WhatsApp Reports & QR', href: '/whatsapp-reports', icon: <MessageSquare size={15} />, desc: 'Digital signatures & instant dispatch' },
-            { label: 'B2B Franchise & Wallet', href: '/b2b-franchise', icon: <Building2 size={15} />, desc: 'Multi-branch & deduct-and-print system' },
-            { label: 'Complete LIS Suite', href: '/lis-software', icon: <Sparkles size={15} />, desc: 'Master architecture overview' },
+            {
+                label: 'Machine interfacing',
+                href: '/machine-interfacing',
+                icon: <Activity size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Bi-directional sync with 200+ analyzers',
+            },
+            {
+                label: 'Govt. ABDM / ABHA M1',
+                href: '/abdm-abha',
+                icon: <ShieldCheck size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Health locker sync & DHIS incentives',
+            },
+            {
+                label: 'Dual AI clinical copilot',
+                href: '/ai-clinical-copilot',
+                icon: <Cpu size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Impressions & historical delta checks',
+            },
+            {
+                label: 'WhatsApp reports & QR',
+                href: '/whatsapp-reports',
+                icon: <MessageSquare size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Signed PDF delivery with verification QR',
+            },
+            {
+                label: 'B2B franchise & wallet',
+                href: '/b2b-franchise',
+                icon: <Building2 size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Multi-branch & deduct-and-print rules',
+            },
+            {
+                label: 'Complete LIS suite',
+                href: '/lis-software',
+                icon: <Layers size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Full laboratory workflow overview',
+            },
         ],
     },
-    { label: 'Why OnePath', href: '/why-onepath', dropdown: false },
-    { label: 'Pricing & Plans', href: '/pricing', dropdown: false },
-    { label: 'Blogs', href: '/blogs', dropdown: false },
+    { id: 'why', label: 'Why OnePath', href: '/why-onepath', dropdown: false },
+    { id: 'pricing', label: 'Pricing', href: '/pricing', dropdown: false },
+    { id: 'blogs', label: 'Blogs', href: '/blogs', dropdown: false },
     {
+        id: 'company',
         label: 'Company',
-        href: '#',
+        href: '/about',
         dropdown: true,
         subItems: [
-            { label: 'About Us', href: '/about', icon: <Info size={15} />, desc: 'Our mission & vision' },
-            { label: 'Contact Support', href: '/contact', icon: <Phone size={15} />, desc: '24/7 dedicated assistance' },
+            {
+                label: 'About us',
+                href: '/about',
+                icon: <Info size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Team, clinical story & timeline',
+            },
+            {
+                label: 'Contact support',
+                href: '/contact',
+                icon: <Phone size={16} strokeWidth={1.5} aria-hidden="true" />,
+                desc: 'Sales desk & 24/7 engineering line',
+            },
         ],
     },
 ]
 
-
 export default function Navbar() {
+    const pathname = usePathname()
     const [scrolled, setScrolled] = useState(false)
-    const [menuOpen, setMenuOpen] = useState(false)
-    const menuRef = useRef<HTMLDivElement>(null)
+    const [menuState, setMenuState] = useState<{ path: string; open: boolean }>({ path: pathname, open: false })
+    const [dropdownState, setDropdownState] = useState<{ path: string; id: string | null }>({ path: pathname, id: null })
+    const headerRef = useRef<HTMLElement>(null)
+    const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+    const menuOpen = menuState.path === pathname && menuState.open
+    const openDropdown = dropdownState.path === pathname ? dropdownState.id : null
+
+    const setMenuOpen = (val: boolean | ((prev: boolean) => boolean)) => {
+        setMenuState((prev) => {
+            const currentOpen = prev.path === pathname && prev.open
+            const nextOpen = typeof val === 'function' ? val(currentOpen) : val
+            return { path: pathname, open: nextOpen }
+        })
+    }
+
+    const setOpenDropdown = (val: string | null | ((prev: string | null) => string | null)) => {
+        setDropdownState((prev) => {
+            const currentId = prev.path === pathname ? prev.id : null
+            const nextId = typeof val === 'function' ? val(currentId) : val
+            return { path: pathname, id: nextId }
+        })
+    }
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 12)
+        const onScroll = () => setScrolled(window.scrollY > 8)
+        onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
@@ -64,537 +145,677 @@ export default function Navbar() {
         } else {
             document.body.style.overflow = ''
         }
-        return () => { document.body.style.overflow = '' }
+        return () => {
+            document.body.style.overflow = ''
+        }
     }, [menuOpen])
+
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setDropdownState((prev) => ({ ...prev, id: null }))
+                setMenuState((prev) => ({ ...prev, open: false }))
+            }
+        }
+        const onPointerDown = (e: MouseEvent) => {
+            if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+                setDropdownState((prev) => ({ ...prev, id: null }))
+            }
+        }
+        document.addEventListener('keydown', onKeyDown)
+        document.addEventListener('mousedown', onPointerDown)
+        return () => {
+            document.removeEventListener('keydown', onKeyDown)
+            document.removeEventListener('mousedown', onPointerDown)
+        }
+    }, [])
+
+    const openMenuImmediate = (id: string) => {
+        if (closeTimerRef.current) {
+            clearTimeout(closeTimerRef.current)
+            closeTimerRef.current = null
+        }
+        setOpenDropdown(id)
+    }
+
+    const scheduleMenuClose = () => {
+        if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+        closeTimerRef.current = setTimeout(() => {
+            setOpenDropdown(null)
+        }, 120)
+    }
+
+    const isRouteActive = (link: NavLink) => {
+        if (!link.dropdown) {
+            return pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href + '/'))
+        }
+        return link.subItems?.some((sub) => pathname === sub.href) ?? false
+    }
 
     return (
         <>
-            {/* ── Enterprise Full-Width Header Bar ── */}
-            <header className="nav-wrapper" style={{
-                position: 'fixed', top: 0, left: 0, right: 0,
-                zIndex: 1000,
-                width: '100%',
-                background: scrolled
-                    ? 'rgba(255, 255, 255, 0.97)'
-                    : 'rgba(255, 255, 255, 0.92)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                borderBottom: scrolled
-                    ? '1px solid rgba(226, 232, 240, 0.95)'
-                    : '1px solid rgba(226, 232, 240, 0.6)',
-                boxShadow: scrolled
-                    ? '0 4px 20px -4px rgba(15,23,42,0.08)'
-                    : 'none',
-                transition: 'all 0.25s ease',
-            }}>
-                <nav className="nav-bar" style={{
-                    width: '100%', maxWidth: 1440,
-                    margin: '0 auto',
-                    padding: '0 clamp(16px, 3.5vw, 40px)',
-                    height: 68,
-                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    boxSizing: 'border-box',
-                }}>
-
-                    {/* ── Brand / Logo ── */}
-                    <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', flexShrink: 0 }}>
-                        <Image src="/logo.png" alt="OnePath Lab Logo" width={32} height={32} style={{ width: 'auto', height: 'auto', objectFit: 'contain' }} priority />
-
-                        <span style={{ display: 'flex', alignItems: 'baseline', userSelect: 'none' }}>
-                            <span style={{
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                fontSize: 'clamp(18px, 4vw, 21px)',
-                                fontWeight: 800,
-                                background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)',
-                                WebkitBackgroundClip: 'text',
-                                WebkitTextFillColor: 'transparent',
-                                backgroundClip: 'text',
-                                letterSpacing: '-0.03em',
-                                lineHeight: 1,
-                            }}>OnePath</span>
-                            <span style={{
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                fontSize: 'clamp(18px, 4vw, 21px)',
-                                fontWeight: 800,
-                                color: '#0f172a',
-                                letterSpacing: '-0.03em',
-                                marginLeft: 3,
-                            }}>Lab</span>
-                        </span>
+            <header
+                ref={headerRef}
+                className={`site-header ${scrolled ? 'is-scrolled' : ''}`}
+            >
+                <div className="site-container nav-inner">
+                    {/* Brand */}
+                    <Link href="/" className="brand-link" aria-current={pathname === '/' ? 'page' : undefined}>
+                        <Image
+                            src="/logo.png"
+                            alt=""
+                            width={30}
+                            height={26}
+                            style={{ width: 30, height: 26, objectFit: 'contain', flexShrink: 0 }}
+                            priority
+                        />
+                        <span className="brand-wordmark">OnePath Lab</span>
                     </Link>
 
-                    {/* ── Center nav (Desktop) ── */}
-                    <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                        {navLinks.map((link, i) => (
-                            <div key={i} className="nav-item" style={{ position: 'relative', padding: '18px 0' }}>
-                                <Link
-                                    href={link.href}
-                                    className="nav-link-text"
-                                    style={{
-                                        display: 'flex', alignItems: 'center', gap: 5,
-                                        color: '#334155', textDecoration: 'none',
-                                        fontSize: 14, fontWeight: 600,
-                                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                        padding: '8px 14px',
-                                        borderRadius: 8,
-                                        transition: 'all 0.18s ease',
-                                    }}
-                                >
-                                    {link.label}
-                                    {link.dropdown && (
-                                        <ChevronDown size={13} className="dd-icon" strokeWidth={2.5}
-                                            style={{ transition: 'transform 0.25s ease', opacity: 0.6 }} />
-                                    )}
-                                </Link>
+                    {/* Desktop Primary Nav */}
+                    <nav className="desktop-nav" aria-label="Primary">
+                        <ul className="desktop-nav-list">
+                            {navLinks.map((link) => {
+                                const active = isRouteActive(link)
+                                const isOpen = openDropdown === link.id
+                                const menuId = `nav-submenu-${link.id}`
 
-                                {link.dropdown && (
-                                    <div className="nav-dropdown">
-                                        <div className="dropdown-inner">
-                                            {link.subItems?.map((sub, j) => (
-                                                <Link key={j} href={sub.href} className="dropdown-link">
-                                                    <span className="dd-icon-wrap">{sub.icon}</span>
-                                                    <span className="dd-text">
-                                                        <span className="dd-label">{sub.label}</span>
-                                                        {sub.desc && <span className="dd-desc">{sub.desc}</span>}
-                                                    </span>
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        ))}
-                    </div>
+                                if (!link.dropdown) {
+                                    return (
+                                        <li key={link.id}>
+                                            <Link
+                                                href={link.href}
+                                                className={`nav-link-item ${active ? 'is-active' : ''}`}
+                                                aria-current={pathname === link.href ? 'page' : undefined}
+                                            >
+                                                {link.label}
+                                            </Link>
+                                        </li>
+                                    )
+                                }
 
-                    {/* ── Right CTAs (Desktop) ── */}
-                    <div className="nav-cta" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <a href="https://lis.onepathlab.com/login" className="cta-login-btn">
-                            Log In
+                                return (
+                                    <li
+                                        key={link.id}
+                                        className="nav-dropdown-wrap"
+                                        onMouseEnter={() => openMenuImmediate(link.id)}
+                                        onMouseLeave={scheduleMenuClose}
+                                        onBlur={(e) => {
+                                            if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                                                setOpenDropdown(null)
+                                            }
+                                        }}
+                                    >
+                                        <button
+                                            type="button"
+                                            className={`nav-link-item ${active ? 'is-active' : ''}`}
+                                            aria-expanded={isOpen}
+                                            aria-controls={menuId}
+                                            onClick={() => setOpenDropdown((prev) => (prev === link.id ? null : link.id))}
+                                        >
+                                            <span>{link.label}</span>
+                                            <ChevronDown
+                                                size={14}
+                                                strokeWidth={1.5}
+                                                aria-hidden="true"
+                                                className={`nav-chevron ${isOpen ? 'is-open' : ''}`}
+                                            />
+                                        </button>
+
+                                        {isOpen && (
+                                            <div id={menuId} className="nav-dropdown-panel">
+                                                <ul className="nav-dropdown-list">
+                                                    {link.subItems?.map((sub) => {
+                                                        const subActive = pathname === sub.href
+                                                        return (
+                                                            <li key={sub.href}>
+                                                                <Link
+                                                                    href={sub.href}
+                                                                    className={`dropdown-item-link ${subActive ? 'is-active' : ''}`}
+                                                                    aria-current={subActive ? 'page' : undefined}
+                                                                    onClick={() => setOpenDropdown(null)}
+                                                                >
+                                                                    <span className="dropdown-icon-box">{sub.icon}</span>
+                                                                    <span className="dropdown-text-wrap">
+                                                                        <span className="dropdown-item-title">{sub.label}</span>
+                                                                        <span className="dropdown-item-desc">{sub.desc}</span>
+                                                                    </span>
+                                                                </Link>
+                                                            </li>
+                                                        )
+                                                    })}
+                                                </ul>
+                                            </div>
+                                        )}
+                                    </li>
+                                )
+                            })}
+                        </ul>
+                    </nav>
+
+                    {/* Desktop Right Actions: Quiet Log In link + 1 Primary Button */}
+                    <div className="desktop-actions">
+                        <a href="https://lis.onepathlab.com/login" className="nav-login-link">
+                            Log in
                         </a>
-                        <Link href="/trial" className="cta-trial-btn">
-                            Start Free Trial
+                        <Link href="/trial" className="nav-trial-btn">
+                            Start free trial
                         </Link>
                     </div>
 
-                    {/* ── Mobile Hamburger ── */}
+                    {/* Mobile Menu Trigger */}
                     <button
-                        onClick={() => setMenuOpen(v => !v)}
-                        className="nav-hamburger"
-                        aria-label="Toggle menu"
-                        style={{
-                            display: 'none', alignItems: 'center', justifyContent: 'center',
-                            width: 38, height: 38,
-                            background: '#f8fafc', border: '1px solid #e2e8f0',
-                            color: '#0f172a', cursor: 'pointer',
-                            borderRadius: 10,
-                            transition: 'all 0.2s ease',
-                            padding: 0,
-                        }}
+                        type="button"
+                        onClick={() => setMenuOpen((v) => !v)}
+                        className="mobile-menu-trigger"
+                        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={menuOpen}
+                        aria-controls="mobile-nav-drawer"
                     >
-                        <span className={`hamburger-icon ${menuOpen ? 'open' : ''}`}>
-                            <span /><span /><span />
-                        </span>
+                        {menuOpen ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={18} strokeWidth={1.5} aria-hidden="true" />}
                     </button>
-                </nav>
+                </div>
             </header>
 
-            {/* ── Mobile overlay backdrop ── */}
-            <div
-                className={`mobile-backdrop ${menuOpen ? 'visible' : ''}`}
-                onClick={() => setMenuOpen(false)}
-            />
+            {/* Mobile Drawer Backdrop */}
+            {menuOpen && (
+                <div
+                    className="mobile-backdrop"
+                    onClick={() => setMenuOpen(false)}
+                    aria-hidden="true"
+                />
+            )}
 
-            {/* ── Mobile slide-in drawer ── */}
+            {/* Mobile Slide-in Navigation */}
             <div
-                ref={menuRef}
-                className={`mobile-drawer ${menuOpen ? 'open' : ''}`}
+                id="mobile-nav-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Site navigation"
+                className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}
+                hidden={!menuOpen}
             >
-                {/* Drawer header */}
-                <div style={{
-                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    padding: '18px 20px',
-                    borderBottom: '1px solid #f1f5f9',
-                    background: '#ffffff',
-                }}>
-                    <Link href="/" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
-                        <Image src="/logo.png" alt="Logo" width={28} height={28} style={{ width: 'auto', height: 'auto', objectFit: 'contain' }} />
-                        <span style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 18, fontWeight: 800, letterSpacing: '-0.03em' }}>
-                            <span style={{ background: 'linear-gradient(135deg, #2563eb, #4f46e5)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>OnePath</span>
-                            <span style={{ color: '#0f172a', marginLeft: 3 }}>Lab</span>
-                        </span>
+                <div className="mobile-drawer-header">
+                    <Link href="/" onClick={() => setMenuOpen(false)} className="brand-link">
+                        <Image
+                            src="/logo.png"
+                            alt=""
+                            width={28}
+                            height={24}
+                            style={{ width: 28, height: 24, objectFit: 'contain', flexShrink: 0 }}
+                        />
+                        <span className="brand-wordmark" style={{ fontSize: 16 }}>OnePath Lab</span>
                     </Link>
                     <button
+                        type="button"
                         onClick={() => setMenuOpen(false)}
-                        aria-label="Close menu"
-                        style={{
-                            background: '#f1f5f9', border: '1px solid #e2e8f0',
-                            borderRadius: 8, width: 34, height: 34,
-                            cursor: 'pointer', color: '#475569',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            transition: 'background 0.2s',
-                        }}
+                        aria-label="Close navigation menu"
+                        className="mobile-close-btn"
                     >
-                        <X size={17} />
+                        <X size={18} strokeWidth={1.5} aria-hidden="true" />
                     </button>
                 </div>
 
-                {/* Drawer Quick Action: Start Trial */}
-                <div style={{ padding: '14px 14px 4px', background: '#ffffff' }}>
-                    <Link
-                        href="/trial"
-                        onClick={() => setMenuOpen(false)}
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '12px 14px',
-                            borderRadius: 14,
-                            background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-                            border: '1px solid #bfdbfe',
-                            textDecoration: 'none',
-                            boxShadow: '0 2px 10px rgba(37,99,235,0.08)',
-                            transition: 'all 0.2s',
-                        }}
-                    >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <div style={{
-                                width: 34, height: 34, borderRadius: 10,
-                                background: '#2563eb', color: '#ffffff',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                flexShrink: 0,
-                                boxShadow: '0 2px 6px rgba(37,99,235,0.3)',
-                            }}>
-                                <Sparkles size={17} />
-                            </div>
-                            <div>
-                                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#1e3a8a', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                    Start 7-Day Free Trial
-                                </div>
-                                <div style={{ fontSize: 11, color: '#2563eb', fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600 }}>
-                                    Instant full LIS access · Zero setup fee
-                                </div>
-                            </div>
-                        </div>
-                        <span style={{ fontSize: 16, color: '#2563eb', fontWeight: 800 }}>→</span>
-                    </Link>
-                </div>
-
-                {/* Drawer nav items */}
-                <div style={{ padding: '12px 14px', overflowY: 'auto', flex: 1 }}>
-                    {navLinks.map((link, i) => (
-                        <MobileNavItem key={i} link={link} onClose={() => setMenuOpen(false)} />
+                <nav className="mobile-drawer-body" aria-label="Mobile">
+                    {navLinks.map((link) => (
+                        <MobileNavItem
+                            key={link.id}
+                            link={link}
+                            pathname={pathname}
+                            onClose={() => setMenuOpen(false)}
+                        />
                     ))}
 
-                    {/* Quick direct contact links inside drawer */}
-                    <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid #f1f5f9' }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8, paddingLeft: 8 }}>
-                            Need Help?
-                        </div>
+                    <div className="mobile-help-block">
+                        <div className="mobile-help-title">Support</div>
                         <a
                             href="https://api.whatsapp.com/send?phone=9045757272&text=Hello, I need assistance with OnePath Lab."
                             target="_blank"
                             rel="noreferrer"
-                            className="drawer-contact-row"
                             onClick={() => setMenuOpen(false)}
-                            style={{
-                                display: 'flex', alignItems: 'center', gap: 10,
-                                padding: '10px 12px', borderRadius: 10, textDecoration: 'none',
-                                color: '#059669', background: '#f0fdf4', fontSize: 13, fontWeight: 600,
-                                marginBottom: 6,
-                            }}
+                            className="mobile-support-link"
                         >
-                            <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                💬
-                            </span>
-                            Chat on WhatsApp (+91 9045757272)
+                            <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+                            <span>WhatsApp (+91 9045757272)</span>
                         </a>
                         <a
                             href="tel:+919045757272"
-                            className="drawer-contact-row"
                             onClick={() => setMenuOpen(false)}
-                            style={{
-                                display: 'flex', alignItems: 'center', gap: 10,
-                                padding: '10px 12px', borderRadius: 10, textDecoration: 'none',
-                                color: '#2563eb', background: '#eff6ff', fontSize: 13, fontWeight: 600,
-                            }}
+                            className="mobile-support-link"
                         >
-                            <Phone size={14} color="#2563eb" />
-                            Call Sales: +91 9045757272
+                            <Phone size={16} strokeWidth={1.5} aria-hidden="true" />
+                            <span>Call sales: +91 9045757272</span>
                         </a>
                     </div>
-                </div>
+                </nav>
 
-                {/* Drawer footer CTAs */}
-                <div style={{
-                    padding: '16px 16px 24px',
-                    borderTop: '1px solid #f1f5f9',
-                    background: '#ffffff',
-                    display: 'flex', flexDirection: 'column', gap: 10,
-                }}>
-                    <a href="https://lis.onepathlab.com/login" onClick={() => setMenuOpen(false)} className="drawer-login-btn">
-                        Log In to Portal
+                <div className="mobile-drawer-footer">
+                    <a
+                        href="https://lis.onepathlab.com/login"
+                        onClick={() => setMenuOpen(false)}
+                        className="btn-secondary"
+                        style={{ width: '100%' }}
+                    >
+                        Log in to LIS portal
                     </a>
-                    <Link href="/trial" onClick={() => setMenuOpen(false)} className="drawer-trial-btn">
-                        Start 7-Day Free Trial →
+                    <Link
+                        href="/trial"
+                        onClick={() => setMenuOpen(false)}
+                        className="btn-primary"
+                        style={{ width: '100%' }}
+                    >
+                        <span>Start 7-day free trial</span>
+                        <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
                     </Link>
                 </div>
             </div>
 
-            {/* ── CSS Styles ── */}
-            <style dangerouslySetInnerHTML={{
-                __html: `
-                .nav-wrapper {
-                  padding: 0;
+            <style>{`
+                .site-header {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    z-index: 1000;
+                    background: rgba(246, 248, 250, 0.92);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+                    border-bottom: 1px solid var(--border-hairline);
+                    transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
                 }
-                .nav-bar {
-                  height: 68px;
-                  padding: 0 clamp(16px, 3.5vw, 40px);
+                .site-header.is-scrolled {
+                    background: rgba(255, 255, 255, 0.96);
+                    border-bottom-color: rgba(15, 29, 46, 0.12);
                 }
-
-                .nav-link-text:hover {
-                  background: #f1f5f9 !important;
-                  color: #2563eb !important;
+                .nav-inner {
+                    height: 60px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 16px;
                 }
-                .nav-item:hover .nav-link-text {
-                  color: #2563eb !important;
-                }
-                .nav-item:hover .dd-icon {
-                  transform: rotate(180deg);
-                  opacity: 1 !important;
-                  color: #2563eb;
-                }
-         
-                .nav-dropdown {
-                  position: absolute;
-                  top: 100%; left: 50%;
-                  transform: translateX(-50%) translateY(8px) scale(0.97);
-                  opacity: 0; visibility: hidden;
-                  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-                  pointer-events: none;
-                  z-index: 200;
-                  padding-top: 4px;
-                }
-                .dropdown-inner {
-                  background: rgba(255,255,255,0.98);
-                  backdrop-filter: blur(20px);
-                  -webkit-backdrop-filter: blur(20px);
-                  border: 1px solid #e2e8f0;
-                  border-radius: 16px;
-                  padding: 8px;
-                  min-width: 250px;
-                  box-shadow: 0 16px 36px -6px rgba(15,23,42,0.12), 0 4px 8px -2px rgba(0,0,0,0.04);
-                }
-                .nav-item:hover .nav-dropdown {
-                  opacity: 1; visibility: visible;
-                  transform: translateX(-50%) translateY(0) scale(1);
-                  pointer-events: auto;
-                }
-                .dropdown-link {
-                  display: flex; align-items: center; gap: 12px;
-                  padding: 10px 12px;
-                  border-radius: 10px;
-                  text-decoration: none;
-                  transition: all 0.18s ease;
-                }
-                .dropdown-link:hover {
-                  background: #eff6ff;
-                  transform: translateX(2px);
-                }
-                .dropdown-link:hover .dd-label { color: #2563eb; }
-                .dd-icon-wrap {
-                  width: 32px; height: 32px; border-radius: 8px;
-                  background: #f1f5f9;
-                  display: flex; align-items: center; justify-content: center;
-                  color: #2563eb; flex-shrink: 0;
-                  transition: background 0.18s;
-                }
-                .dropdown-link:hover .dd-icon-wrap { background: #dbeafe; }
-                .dd-text { display: flex; flex-direction: column; gap: 1px; }
-                .dd-label {
-                  font-size: 13.5px; font-weight: 700;
-                  color: #1e293b; font-family: 'Plus Jakarta Sans', sans-serif;
-                  transition: color 0.18s;
-                }
-                .dd-desc {
-                  font-size: 11.5px; color: #64748b;
-                  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400;
-                }
-         
-                .hamburger-icon {
-                  width: 18px; height: 13px;
-                  display: flex; flex-direction: column;
-                  justify-content: space-between;
-                  position: relative;
-                }
-                .hamburger-icon span {
-                  display: block; height: 2px;
-                  background: #1e293b; border-radius: 2px;
-                  transform-origin: center;
-                  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-                }
-                .hamburger-icon.open span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
-                .hamburger-icon.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-                .hamburger-icon.open span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
-         
-                .mobile-backdrop {
-                  position: fixed; inset: 0; z-index: 1010;
-                  background: rgba(15, 23, 42, 0.45);
-                  backdrop-filter: blur(4px);
-                  -webkit-backdrop-filter: blur(4px);
-                  opacity: 0; visibility: hidden;
-                  transition: all 0.25s ease;
-                }
-                .mobile-backdrop.visible { opacity: 1; visibility: visible; }
-         
-                .mobile-drawer {
-                  position: fixed; top: 0; right: 0; bottom: 0;
-                  width: min(320px, 86vw); z-index: 1020;
-                  background: #ffffff;
-                  box-shadow: -8px 0 32px rgba(15, 23, 42, 0.15);
-                  display: flex; flex-direction: column;
-                  transform: translateX(100%);
-                  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-                  border-radius: 20px 0 0 20px;
-                  overflow: hidden;
-                }
-                .mobile-drawer.open { transform: translateX(0); }
-
-                .cta-login-btn {
-                    padding: 8px 18px; font-size: 13.5px; font-weight: 600; color: #334155;
-                    border: 1px solid #cbd5e1; border-radius: 8px; text-decoration: none;
-                    font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s ease; background: transparent;
-                }
-                .cta-login-btn:hover { background: #f8fafc; border-color: #94a3b8; color: #0f172a; }
-
-                .cta-trial-btn {
-                    display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px;
-                    font-size: 13.5px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #2563eb, #4f46e5);
-                    border-radius: 8px; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif;
-                    box-shadow: 0 4px 14px rgba(37,99,235,0.35); transition: all 0.2s ease; white-space: nowrap;
-                }
-                .cta-trial-btn:hover { background: linear-gradient(135deg, #1d4ed8, #4338ca); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.45); }
-
-                .mobile-menu-btn {
-                    width: 100%; display: flex; align-items: center; justify-content: space-between;
-                    padding: 11px 12px; background: transparent; border: none;
-                    border-radius: 8px; cursor: pointer; transition: background 0.15s; color: #0f172a;
-                    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 700;
+                .brand-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
                     text-decoration: none;
-                    box-sizing: border-box;
+                    flex-shrink: 0;
+                    border-radius: 6px;
+                    padding: 4px 2px;
                 }
-                .mobile-menu-btn:hover, .mobile-menu-btn:active { background: #f1f5f9; }
-
-                .mobile-sub-link {
-                    display: flex; align-items: center; gap: 10px; padding: 9px 10px;
-                    border-radius: 8px; text-decoration: none; transition: background 0.15s;
+                .brand-wordmark {
+                    font-size: 17px;
+                    font-weight: 600;
+                    letter-spacing: -0.02em;
+                    color: var(--text-primary);
+                    line-height: 1;
+                    white-space: nowrap;
                 }
-                .mobile-sub-link:hover, .mobile-sub-link:active { background: #eff6ff; }
-
-                .drawer-login-btn {
-                    display: block; text-align: center; padding: 11px; font-size: 14px; font-weight: 600;
-                    color: #0f172a; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none;
-                    font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s; background: #ffffff;
+                .desktop-nav {
+                    display: flex;
+                    align-items: center;
                 }
-                .drawer-login-btn:hover, .drawer-login-btn:active { background: #f8fafc; }
-
-                .drawer-trial-btn {
-                    display: block; text-align: center; padding: 12px; font-size: 14px; font-weight: 700;
-                    color: #fff; background: linear-gradient(135deg, #2563eb, #4f46e5); border-radius: 8px; text-decoration: none;
-                    font-family: 'Plus Jakarta Sans', sans-serif; box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+                .desktop-nav-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
                 }
-         
-                @media (max-width: 900px) {
-                  .nav-wrapper { padding: 0 !important; }
-                  .nav-bar     { height: 60px !important; padding: 0 16px !important; }
-                  .nav-links   { display: none !important; }
-                  .nav-cta     { display: none !important; }
-                  .nav-hamburger { display: flex !important; }
+                .nav-dropdown-wrap {
+                    position: relative;
                 }
-                @media (max-width: 480px) {
-                  .nav-wrapper { padding: 0 !important; }
-                  .nav-bar     { height: 60px !important; padding: 0 14px !important; }
+                .nav-link-item {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    height: 36px;
+                    padding: 0 12px;
+                    border-radius: 8px;
+                    border: none;
+                    background: transparent;
+                    color: var(--text-secondary);
+                    font-size: 14px;
+                    font-weight: 500;
+                    text-decoration: none;
+                    cursor: pointer;
+                    white-space: nowrap;
+                    transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
                 }
-                @media (max-width: 360px) {
-                  .nav-wrapper { padding: 0 !important; }
-                  .nav-bar     { padding: 0 12px !important; }
+                .nav-link-item:hover {
+                    color: var(--text-primary);
+                    background: rgba(15, 29, 46, 0.05);
                 }
-                @media (min-width: 901px) {
-                  .mobile-drawer   { display: none !important; }
-                  .mobile-backdrop { display: none !important; }
+                .nav-link-item.is-active {
+                    color: var(--brand-navy);
+                    background: rgba(15, 53, 87, 0.07);
                 }
-            `}} />
+                .nav-chevron {
+                    opacity: 0.65;
+                    transition: transform 160ms var(--ease-out);
+                }
+                .nav-chevron.is-open {
+                    transform: rotate(180deg);
+                }
+                .nav-dropdown-panel {
+                    position: absolute;
+                    top: calc(100% + 8px);
+                    left: 0;
+                    min-width: 288px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 12px;
+                    padding: 8px;
+                    box-shadow: var(--shadow-md);
+                    z-index: 1200;
+                }
+                .nav-dropdown-panel::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 100%;
+                    height: 10px;
+                }
+                .nav-dropdown-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                }
+                .dropdown-item-link {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 10px;
+                    padding: 10px;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    transition: background-color 140ms var(--ease-out);
+                }
+                .dropdown-item-link:hover,
+                .dropdown-item-link.is-active {
+                    background: var(--bg-page);
+                }
+                .dropdown-icon-box {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 6px;
+                    background: var(--bg-raised);
+                    color: var(--brand-navy);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                .dropdown-text-wrap {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                }
+                .dropdown-item-title {
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    line-height: 1.3;
+                }
+                .dropdown-item-desc {
+                    font-size: 12px;
+                    color: var(--text-muted);
+                    line-height: 1.35;
+                }
+                .desktop-actions {
+                    display: flex;
+                    align-items: center;
+                    gap: 16px;
+                    flex-shrink: 0;
+                }
+                .nav-login-link {
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: var(--text-secondary);
+                    text-decoration: none;
+                    padding: 6px 8px;
+                    border-radius: 6px;
+                    white-space: nowrap;
+                    transition: color 150ms var(--ease-out);
+                }
+                .nav-login-link:hover {
+                    color: var(--text-primary);
+                }
+                .nav-trial-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 36px;
+                    padding: 0 16px;
+                    border-radius: 8px;
+                    background: var(--brand-navy);
+                    color: #ffffff;
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    text-decoration: none;
+                    white-space: nowrap;
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                    transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+                }
+                .nav-trial-btn:hover {
+                    background: var(--brand-navy-hover);
+                }
+                .nav-trial-btn:active {
+                    transform: scale(0.98);
+                }
+                .mobile-menu-trigger {
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 8px;
+                    border: 1px solid var(--border-hairline);
+                    background: var(--bg-surface);
+                    color: var(--text-primary);
+                    cursor: pointer;
+                    flex-shrink: 0;
+                }
+                .mobile-backdrop {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 1010;
+                    background: rgba(11, 21, 34, 0.42);
+                }
+                .mobile-drawer {
+                    position: fixed;
+                    top: 0;
+                    right: 0;
+                    bottom: 0;
+                    width: min(320px, 88vw);
+                    z-index: 1020;
+                    background: var(--bg-surface);
+                    border-left: 1px solid var(--border-hairline);
+                    display: flex;
+                    flex-direction: column;
+                }
+                .mobile-drawer-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 12px 16px;
+                    border-bottom: 1px solid var(--border-hairline);
+                }
+                .mobile-close-btn {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 8px;
+                    border: 1px solid var(--border-hairline);
+                    background: var(--bg-page);
+                    color: var(--text-primary);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                }
+                .mobile-drawer-body {
+                    flex: 1;
+                    overflow-y: auto;
+                    padding: 16px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+                .mobile-help-block {
+                    margin-top: 16px;
+                    padding-top: 16px;
+                    border-top: 1px solid var(--border-hairline);
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                }
+                .mobile-help-title {
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: var(--text-muted);
+                    padding-inline: 8px;
+                }
+                .mobile-support-link {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 10px 12px;
+                    border-radius: 8px;
+                    background: var(--bg-page);
+                    border: 1px solid var(--border-hairline);
+                    color: var(--text-primary);
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    text-decoration: none;
+                }
+                .mobile-drawer-footer {
+                    padding: 16px;
+                    border-top: 1px solid var(--border-hairline);
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                }
+                @media (max-width: 920px) {
+                    .nav-inner {
+                        height: 56px;
+                    }
+                    .desktop-nav,
+                    .desktop-actions {
+                        display: none;
+                    }
+                    .mobile-menu-trigger {
+                        display: inline-flex;
+                    }
+                }
+            `}</style>
         </>
     )
 }
 
-function MobileNavItem({ link, onClose }: { link: NavLink; onClose: () => void }) {
+function MobileNavItem({
+    link,
+    pathname,
+    onClose,
+}: {
+    link: NavLink
+    pathname: string | null
+    onClose: () => void
+}) {
     const [open, setOpen] = useState(false)
 
     if (!link.dropdown) {
         return (
-            <div style={{ marginBottom: 2 }}>
-                <Link
-                    href={link.href}
-                    onClick={onClose}
-                    className="mobile-menu-btn"
-                >
-                    <span>{link.label}</span>
-                </Link>
-            </div>
+            <Link
+                href={link.href}
+                onClick={onClose}
+                aria-current={pathname === link.href ? 'page' : undefined}
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    minHeight: 40,
+                    padding: '8px 12px',
+                    borderRadius: 8,
+                    fontSize: 15,
+                    fontWeight: 500,
+                    color: pathname === link.href ? 'var(--brand-navy)' : 'var(--text-primary)',
+                    background: pathname === link.href ? 'var(--bg-page)' : 'transparent',
+                    textDecoration: 'none',
+                }}
+            >
+                {link.label}
+            </Link>
         )
     }
 
     return (
-        <div style={{ marginBottom: 2 }}>
+        <div>
             <button
-                onClick={() => setOpen(v => !v)}
-                className="mobile-menu-btn"
                 type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-expanded={open}
+                style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    minHeight: 40,
+                    padding: '8px 12px',
+                    borderRadius: 8,
+                    border: 'none',
+                    background: 'transparent',
+                    fontSize: 15,
+                    fontWeight: 500,
+                    color: 'var(--text-primary)',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                }}
             >
                 <span>{link.label}</span>
-                <ChevronDown size={15} strokeWidth={2.5} style={{
-                    color: '#94a3b8',
-                    transform: open ? 'rotate(180deg)' : 'rotate(0)',
-                    transition: 'transform 0.25s ease',
-                }} />
+                <ChevronDown
+                    size={16}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    style={{
+                        color: 'var(--text-muted)',
+                        transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 160ms var(--ease-out)',
+                    }}
+                />
             </button>
 
-            {/* Sub items accordion */}
-            <div style={{
-                overflow: 'hidden',
-                maxHeight: open ? '400px' : '0',
-                transition: 'max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}>
-                <div style={{ paddingLeft: 4, paddingBottom: 4 }}>
-                    {link.subItems?.map((sub: SubItem, i: number) => (
+            {open && (
+                <div style={{ paddingLeft: 8, paddingBottom: 8, display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    {link.subItems?.map((sub) => (
                         <Link
-                            key={i}
+                            key={sub.href}
                             href={sub.href}
                             onClick={onClose}
-                            className="mobile-sub-link"
+                            aria-current={pathname === sub.href ? 'page' : undefined}
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 10,
+                                padding: '8px 10px',
+                                borderRadius: 8,
+                                textDecoration: 'none',
+                                background: pathname === sub.href ? 'var(--bg-page)' : 'transparent',
+                                color: 'var(--text-primary)',
+                                fontSize: 14,
+                                fontWeight: 500,
+                            }}
                         >
-                            <span style={{
-                                width: 28, height: 28, borderRadius: 6,
-                                background: '#f1f5f9',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                color: '#2563eb', flexShrink: 0,
-                            }}>
+                            <span style={{ color: 'var(--text-secondary)', display: 'flex', flexShrink: 0 }}>
                                 {sub.icon}
                             </span>
-                            <span style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                                <span style={{ fontSize: 13, fontWeight: 600, color: '#1e293b', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                    {sub.label}
-                                </span>
-                                {sub.desc && (
-                                    <span style={{ fontSize: 11, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                        {sub.desc}
-                                    </span>
-                                )}
-                            </span>
+                            <span>{sub.label}</span>
                         </Link>
                     ))}
                 </div>
-            </div>
+            )}
         </div>
     )
 }

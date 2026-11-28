@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react'
 import { ChevronDown, Search, ArrowRight, X } from 'lucide-react'
 import Link from 'next/link'
 import { faqsData } from '../../data/faqs'
+import { SectionHeader } from './PagePrimitives'
 
 export default function FAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0)
@@ -12,240 +13,269 @@ export default function FAQ() {
     const filteredFaqs = useMemo(() => {
         const q = searchQuery.trim().toLowerCase()
         if (!q) return faqsData
-        return faqsData.filter(item =>
-            item.question.toLowerCase().includes(q) ||
-            item.answer.toLowerCase().includes(q)
+        return faqsData.filter(
+            (item) =>
+                item.question.toLowerCase().includes(q) ||
+                item.answer.toLowerCase().includes(q)
         )
     }, [searchQuery])
 
     const toggle = (i: number) => {
-        setOpenIndex(prev => (prev === i ? null : i))
+        setOpenIndex((prev) => (prev === i ? null : i))
     }
 
     return (
-        <section id="faq" style={{ padding: '96px 0', background: '#ffffff', boxSizing: 'border-box', overflow: 'hidden' }}>
-            <div style={{ maxWidth: 1140, margin: '0 auto', padding: '0 clamp(16px, 3.5vw, 40px)', boxSizing: 'border-box' }}>
-                <div style={{ textAlign: 'center', marginBottom: 40, padding: '0 10px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
-                        <div className="section-badge">
-                            <span className="badge-tag">[ KNOWLEDGE BASE ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">Frequently Asked Questions</span>
+        <section id="faq" className="section-band">
+            <div className="site-container">
+                <div className="faq-layout">
+                    <div className="faq-side">
+                        <SectionHeader
+                            eyebrow="Questions & documentation"
+                            title="Answers on machine sync, ABDM, and billing"
+                            subtitle="Clear technical and pricing details for lab owners, pathologists, and technicians."
+                            maxWidth={540}
+                        />
+
+                        {/* Semantic Search Landmark */}
+                        <search style={{ marginBottom: 20 }}>
+                            <label htmlFor="faq-filter-input" className="visually-hidden">
+                                Search frequently asked questions
+                            </label>
+                            <div className="faq-search-box">
+                                <Search size={16} strokeWidth={1.5} className="faq-search-icon" aria-hidden="true" />
+                                <input
+                                    id="faq-filter-input"
+                                    type="search"
+                                    placeholder="Search questions"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    className="faq-search-input"
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        aria-label="Clear search"
+                                        className="faq-clear-btn"
+                                    >
+                                        <X size={16} strokeWidth={1.5} aria-hidden="true" />
+                                    </button>
+                                )}
+                            </div>
+                        </search>
+
+                        <div className="faq-footer-bar">
+                            <span>Have a specific machine or multi-branch question?</span>
+                            <Link href="/contact" className="faq-contact-link">
+                                <span>Contact support</span>
+                                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                            </Link>
                         </div>
                     </div>
 
-                    <h2 style={{
-                        fontSize: 'clamp(28px, 5.2vw, 42px)',
-                        fontWeight: 800,
-                        color: '#0f172a',
-                        marginBottom: 14,
-                        letterSpacing: '-0.03em',
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        lineHeight: 1.2,
-                    }}>
-                        Everything You Need to Know About{' '}
-                        <span style={{
-                            background: 'linear-gradient(135deg, #2563eb, #7c3aed)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                        }}>
-                            OnePath Cloud LIS
-                        </span>
-                    </h2>
-
-                    <p style={{
-                        color: '#64748b',
-                        maxWidth: 580,
-                        margin: '0 auto 28px',
-                        fontSize: 'clamp(14.5px, 2.5vw, 17px)',
-                        lineHeight: 1.65,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif"
-                    }}>
-                        Have questions about hardware interfacing, ABDM sync, or pricing? Find clear answers below.
-                    </p>
-
-                    {/* Instant Search Bar */}
-                    <div style={{
-                        maxWidth: 480,
-                        margin: '0 auto',
-                        position: 'relative',
-                        display: 'flex',
-                        alignItems: 'center',
-                        background: '#f8fafc',
-                        border: '1.5px solid #cbd5e1',
-                        borderRadius: 50,
-                        padding: '8px 18px',
-                        transition: 'all 0.2s',
-                    }} className="faq-search-wrapper">
-                        <Search size={18} color="#94a3b8" style={{ flexShrink: 0, marginRight: 10 }} />
-                        <input
-                            type="text"
-                            placeholder="Filter questions (e.g. machine, NABL, price, WhatsApp)..."
-                            value={searchQuery}
-                            onChange={e => setSearchQuery(e.target.value)}
-                            style={{
-                                width: '100%',
-                                border: 'none',
-                                background: 'transparent',
-                                outline: 'none',
-                                fontSize: 14,
-                                color: '#0f172a',
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            }}
-                        />
-                        {searchQuery && (
-                            <button
-                                onClick={() => setSearchQuery('')}
-                                style={{
-                                    background: 'transparent',
-                                    border: 'none',
-                                    cursor: 'pointer',
-                                    padding: 2,
-                                    display: 'flex',
-                                    color: '#94a3b8',
-                                }}
-                                aria-label="Clear search"
-                            >
-                                <X size={16} />
-                            </button>
+                    <div className="faq-main">
+                        {filteredFaqs.length > 0 ? (
+                            <div className="faq-accordion">
+                                {filteredFaqs.map((faq, i) => {
+                                    const isOpen = searchQuery ? true : openIndex === i
+                                    const panelId = `home-faq-panel-${i}`
+                                    return (
+                                        <div key={faq.question} className={`faq-card ${isOpen ? 'is-open' : ''}`}>
+                                            <h3 className="faq-heading">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => toggle(i)}
+                                                    aria-expanded={isOpen}
+                                                    aria-controls={panelId}
+                                                    className="faq-trigger"
+                                                >
+                                                    <span>{faq.question}</span>
+                                                    <ChevronDown
+                                                        size={18}
+                                                        strokeWidth={1.5}
+                                                        aria-hidden="true"
+                                                        className={`faq-chevron ${isOpen ? 'is-open' : ''}`}
+                                                    />
+                                                </button>
+                                            </h3>
+                                            <div id={panelId} hidden={!isOpen} className="faq-panel">
+                                                <p>{faq.answer}</p>
+                                            </div>
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        ) : (
+                            <div className="faq-empty">
+                                <div className="faq-empty-title">No questions matching &ldquo;{searchQuery}&rdquo;</div>
+                                <p className="faq-empty-sub">
+                                    Speak with our clinical integration engineers directly on WhatsApp for machine compatibility or setup questions.
+                                </p>
+                                <a
+                                    href={`https://wa.me/919045757272?text=Hi%2C%20I%20have%20a%20question%20about%20OnePath%20Lab%3A%20${encodeURIComponent(searchQuery)}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn-secondary"
+                                >
+                                    <span>Ask on WhatsApp</span>
+                                    <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                                </a>
+                            </div>
                         )}
                     </div>
-                </div>
-
-                {filteredFaqs.length > 0 ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                        {filteredFaqs.map((faq, i) => {
-                            const isOpen = searchQuery ? true : openIndex === i
-                            return (
-                                <div
-                                    key={i}
-                                    style={{
-                                        border: isOpen ? '1px solid #93c5fd' : '1px solid #e2e8f0',
-                                        borderRadius: 16,
-                                        background: isOpen ? '#f8faff' : '#ffffff',
-                                        boxShadow: isOpen ? '0 8px 24px -8px rgba(37,99,235,0.1)' : '0 1px 3px rgba(0,0,0,0.02)',
-                                        transition: 'all 0.25s ease',
-                                        overflow: 'hidden',
-                                    }}
-                                >
-                                    <button
-                                        onClick={() => toggle(i)}
-                                        aria-expanded={isOpen}
-                                        style={{
-                                            width: '100%',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                            gap: 16,
-                                            padding: '20px 24px',
-                                            background: 'transparent',
-                                            border: 'none',
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                        }}
-                                    >
-                                        <span style={{
-                                            fontSize: 'clamp(15px, 2.5vw, 17px)',
-                                            fontWeight: 700,
-                                            color: isOpen ? '#1d4ed8' : '#0f172a',
-                                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                            letterSpacing: '-0.01em',
-                                        }}>
-                                            {faq.question}
-                                        </span>
-                                        <ChevronDown
-                                            size={20}
-                                            color={isOpen ? '#2563eb' : '#64748b'}
-                                            style={{
-                                                transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                                                transition: 'transform 0.25s ease',
-                                                flexShrink: 0,
-                                            }}
-                                        />
-                                    </button>
-
-                                    {isOpen && (
-                                        <div style={{
-                                            padding: '0 24px 22px',
-                                            color: '#475569',
-                                            fontSize: 'clamp(14px, 2vw, 15.5px)',
-                                            lineHeight: 1.7,
-                                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                        }}>
-                                            {faq.answer}
-                                        </div>
-                                    )}
-                                </div>
-                            )
-                        })}
-                    </div>
-                ) : (
-                    <div style={{
-                        textAlign: 'center',
-                        padding: '48px 24px',
-                        background: '#f8fafc',
-                        borderRadius: 16,
-                        border: '1px solid #e2e8f0',
-                    }}>
-                        <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 6 }}>
-                            No questions matching &ldquo;{searchQuery}&rdquo;
-                        </div>
-                        <p style={{ fontSize: 14, color: '#64748b', fontFamily: "'Plus Jakarta Sans', sans-serif", margin: '0 auto 16px', maxWidth: 440 }}>
-                            Feel free to speak directly with our clinical integration engineers on WhatsApp for instant assistance.
-                        </p>
-                        <a
-                            href={`https://wa.me/919045757272?text=Hi%2C%20I%20have%20a%20question%20about%20OnePath%20Lab%3A%20${encodeURIComponent(searchQuery)}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 8,
-                                background: '#22c55e',
-                                color: '#ffffff',
-                                textDecoration: 'none',
-                                fontWeight: 700,
-                                fontSize: 14,
-                                padding: '10px 20px',
-                                borderRadius: 8,
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            }}
-                        >
-                            Ask on WhatsApp &rarr;
-                        </a>
-                    </div>
-                )}
-
-                <div style={{
-                    marginTop: 44,
-                    textAlign: 'center',
-                    padding: '24px',
-                    borderRadius: 16,
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                }}>
-                    <span style={{ fontSize: 15, color: '#475569', fontFamily: "'Plus Jakarta Sans', sans-serif", marginRight: 12 }}>
-                        Still have questions? Speak directly with our laboratory integration team.
-                    </span>
-                    <Link href="/contact" style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        color: '#2563eb',
-                        fontWeight: 700,
-                        textDecoration: 'none',
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    }}>
-                        Contact Support <ArrowRight size={15} />
-                    </Link>
                 </div>
             </div>
 
             <style>{`
-                .faq-search-wrapper:focus-within {
-                    border-color: #2563eb !important;
-                    box-shadow: 0 4px 16px rgba(37,99,235,0.12) !important;
-                    background: #ffffff !important;
+                .faq-layout {
+                    display: grid;
+                    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.38fr);
+                    gap: 48px;
+                    align-items: start;
+                }
+                .faq-side {
+                    position: sticky;
+                    top: 88px;
+                }
+                @media (max-width: 960px) {
+                    .faq-layout {
+                        grid-template-columns: 1fr;
+                        gap: 24px;
+                    }
+                    .faq-side {
+                        position: static;
+                    }
+                }
+                .faq-search-box {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    height: 44px;
+                    padding: 0 14px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 8px;
+                    transition: border-color 150ms var(--ease-out);
+                }
+                .faq-search-box:focus-within {
+                    border-color: var(--accent);
+                }
+                .faq-search-icon {
+                    color: var(--text-muted);
+                    flex-shrink: 0;
+                }
+                .faq-search-input {
+                    width: 100%;
+                    border: none;
+                    background: transparent;
+                    font-size: 14.5px;
+                    color: var(--text-primary);
+                    outline: none;
+                }
+                .faq-clear-btn {
+                    background: transparent;
+                    border: none;
+                    color: var(--text-muted);
+                    cursor: pointer;
+                    padding: 4px;
+                    display: inline-flex;
+                    border-radius: 4px;
+                }
+                .faq-accordion {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                }
+                .faq-card {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 12px;
+                    transition: border-color 150ms var(--ease-out);
+                }
+                .faq-card.is-open {
+                    border-color: rgba(14, 138, 126, 0.35);
+                }
+                .faq-heading {
+                    margin: 0;
+                }
+                .faq-trigger {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 16px;
+                    padding: 18px 20px;
+                    background: transparent;
+                    border: none;
+                    text-align: left;
+                    font-size: 15.5px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    cursor: pointer;
+                    border-radius: 12px;
+                }
+                .faq-chevron {
+                    color: var(--text-muted);
+                    flex-shrink: 0;
+                    transition: transform 180ms var(--ease-out);
+                }
+                .faq-chevron.is-open {
+                    transform: rotate(180deg);
+                    color: var(--accent-ink);
+                }
+                .faq-panel {
+                    padding: 0 20px 20px;
+                }
+                .faq-panel p {
+                    margin: 0;
+                    font-size: 14.5px;
+                    line-height: 1.65;
+                    color: var(--text-secondary);
+                }
+                .faq-empty {
+                    text-align: center;
+                    padding: 40px 24px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 12px;
+                }
+                .faq-empty-title {
+                    font-size: 16px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    margin-bottom: 8px;
+                }
+                .faq-empty-sub {
+                    font-size: 14px;
+                    color: var(--text-secondary);
+                    max-width: 440px;
+                    margin: 0 auto 20px;
+                    line-height: 1.6;
+                }
+                .faq-footer-bar {
+                    margin-top: 24px;
+                    padding: 18px 20px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 16px;
+                    flex-wrap: wrap;
+                    font-size: 14px;
+                    color: var(--text-secondary);
+                }
+                .faq-contact-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    color: var(--accent-ink);
+                    font-weight: 500;
+                    text-decoration: none;
+                }
+                .faq-contact-link:hover {
+                    color: var(--brand-navy);
                 }
             `}</style>
         </section>

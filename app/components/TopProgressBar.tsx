@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState, Suspense } from 'react'
+import React, { useEffect, useRef, useState, Suspense } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 
 function ProgressBarContent() {
@@ -8,15 +8,19 @@ function ProgressBarContent() {
   const searchParams = useSearchParams()
   const [progress, setProgress] = useState(0)
   const [visible, setVisible] = useState(false)
+  const navigatingRef = useRef(false)
 
   useEffect(() => {
-    if (visible) {
-      setProgress(100)
-      const timer = setTimeout(() => {
-        setVisible(false)
-        setProgress(0)
-      }, 350)
-      return () => clearTimeout(timer)
+    if (!navigatingRef.current) return
+    navigatingRef.current = false
+    const frame = requestAnimationFrame(() => setProgress(100))
+    const timer = setTimeout(() => {
+      setVisible(false)
+      setProgress(0)
+    }, 280)
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(timer)
     }
   }, [pathname, searchParams])
 
@@ -31,18 +35,9 @@ function ProgressBarContent() {
       const isSamePath = href === window.location.pathname + window.location.search
 
       if (href && !isExternal && !isAnchor && !isSamePath && href.startsWith('/')) {
+        navigatingRef.current = true
         setVisible(true)
-        setProgress(25)
-
-        const t1 = setTimeout(() => setProgress(55), 100)
-        const t2 = setTimeout(() => setProgress(80), 300)
-        const t3 = setTimeout(() => setProgress(92), 700)
-
-        return () => {
-          clearTimeout(t1)
-          clearTimeout(t2)
-          clearTimeout(t3)
-        }
+        setProgress(35)
       }
     }
 
@@ -54,6 +49,7 @@ function ProgressBarContent() {
 
   return (
     <div
+      aria-hidden="true"
       style={{
         position: 'fixed',
         top: 0,
@@ -61,17 +57,16 @@ function ProgressBarContent() {
         right: 0,
         zIndex: 999999,
         pointerEvents: 'none',
-        transition: 'opacity 0.3s ease',
-        opacity: visible ? 1 : 0
+        transition: 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+        opacity: visible ? 1 : 0,
       }}
     >
       <div
         style={{
-          height: 3.5,
+          height: 2,
           width: `${progress}%`,
-          background: 'linear-gradient(90deg, #059669 0%, #10b981 40%, #06b6d4 100%)',
-          boxShadow: '0 0 14px rgba(5, 150, 105, 0.9), 0 0 6px rgba(6, 182, 212, 0.7)',
-          transition: 'all 0.3s ease-out'
+          backgroundColor: 'var(--accent)',
+          transition: 'width 240ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       />
     </div>

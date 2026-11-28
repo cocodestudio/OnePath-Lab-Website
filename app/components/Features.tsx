@@ -1,225 +1,320 @@
 import Link from 'next/link'
-import { Activity, ScanBarcode, FileText, MessageCircle, Network, Users, Boxes, ShieldCheck, Cpu, Wallet, ArrowRight } from 'lucide-react'
+import {
+    Activity,
+    ShieldCheck,
+    Cpu,
+    MessageSquare,
+    Wallet,
+    ScanBarcode,
+    Users,
+    Boxes,
+    FileText,
+    ArrowRight,
+} from 'lucide-react'
+import { SectionHeader } from './PagePrimitives'
 
-const labFeatures = [
+const leadCapabilities = [
     {
-        icon: <Activity size={22} />,
-        title: 'Bi-directional Machine Interfacing',
-        desc: 'Direct bridge integration with 200+ analyzers (Sysmex, Mindray, Erba, Roche, Abbott). Results flow directly to reports — zero manual typing.',
-        color: '#2563eb',
-        bg: '#eff6ff',
-        link: '/machine-interfacing',
+        icon: <Activity size={18} strokeWidth={1.5} aria-hidden="true" />,
+        protocol: 'ASTM E1394 · HL7 · RS232 / LAN',
+        title: 'Bi-directional machine interfacing',
+        desc: 'Direct local bridge connection with 200+ hematology, biochemistry, and immunoassay analyzers including Sysmex, Mindray, Erba, Roche, and Abbott. Readings flow directly into reports with zero manual typing.',
+        href: '/machine-interfacing',
+        linkText: 'Explore analyzer drivers',
     },
     {
-        icon: <ShieldCheck size={22} />,
-        title: 'Govt. ABDM / ABHA M1 & HFR Ready',
-        desc: 'Certified Ayushman Bharat Digital Mission integration. Create ABHA IDs, push to National Health Locker, and claim Govt. DHIS cash incentives.',
-        color: '#059669',
-        bg: '#ecfdf5',
-        link: '/abdm-abha',
+        icon: <ShieldCheck size={18} strokeWidth={1.5} aria-hidden="true" />,
+        protocol: 'ABDM M1 · HFR · HL7 FHIR',
+        title: 'Ayushman Bharat ABDM & DHIS rewards',
+        desc: 'Create 14-digit ABHA IDs via Aadhaar or mobile OTP, push signed diagnostic records to National Health Lockers, and compile monthly Government DHIS cash incentive claim sheets automatically.',
+        href: '/abdm-abha',
+        linkText: 'Explore ABDM compliance',
+    },
+]
+
+const coreCapabilities = [
+    {
+        icon: <Cpu size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Dual AI clinical copilot',
+        desc: 'Dual Gemini and Groq engine drafts clinical impressions, checks historical deltas against prior visits, and triggers panic alerts.',
+        href: '/ai-clinical-copilot',
     },
     {
-        icon: <Cpu size={22} />,
-        title: 'Dual AI Clinical Copilot',
-        desc: 'Dual Gemini + Groq engine generates automatic clinical impressions, performs historical delta checks, and triggers panic alert warnings.',
-        color: '#7c3aed',
-        bg: '#f5f3ff',
-        link: '/ai-clinical-copilot',
+        icon: <MessageSquare size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'WhatsApp & dynamic QR reports',
+        desc: 'Dispatches doctor-signed PDF reports with cryptographic QR verification links via official Meta WhatsApp Business API.',
+        href: '/whatsapp-reports',
     },
     {
-        icon: <MessageCircle size={22} />,
-        title: 'Automated WhatsApp & QR Reports',
-        desc: 'Delivers PDF reports with doctor digital signatures and dynamic authenticity QR codes instantly to patient and doctor WhatsApp.',
-        color: '#2563eb',
-        bg: '#eff6ff',
-        link: '/whatsapp-reports',
+        icon: <Wallet size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'B2B franchise & prepaid wallet',
+        desc: 'Manage satellite collection centers with UPI wallet recharges, custom rate tiers, and automated deduct-and-print gating.',
+        href: '/b2b-franchise',
+    },
+]
+
+const operationalCapabilities = [
+    {
+        icon: <ScanBarcode size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Smart barcode accessioning',
+        desc: 'Instant tube barcodes for EDTA, serum, and fluoride vials from intake to disposal.',
+        href: '/lis-software',
     },
     {
-        icon: <Wallet size={22} />,
-        title: 'B2B Franchise & Prepaid Wallet',
-        desc: 'Seamlessly manage collection centers with prepaid wallet balances, online UPI recharges, and automated deduct-and-print report rules.',
-        color: '#d97706',
-        bg: '#fffbeb',
-        link: '/b2b-franchise',
+        icon: <Users size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Front-desk reception portal',
+        desc: '30-second intake, cash/UPI billing, token queues, and strict doctor-only report locks.',
+        href: '/lis-software',
     },
     {
-        icon: <ScanBarcode size={22} />,
-        title: 'Smart Barcode Accessioning',
-        desc: 'Instant barcode printing for EDTA, Serum, and Fluoride tubes. Guarantees 100% sample traceability from intake to disposal.',
-        color: '#0891b2',
-        bg: '#ecfeff',
-        link: '/lis-software',
+        icon: <Boxes size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Reagents & cold-chain stock',
+        desc: 'Batch tracking, 2–8°C storage logs, low-stock warnings, and expiry alerts.',
+        href: '/lis-software',
     },
     {
-        icon: <Users size={22} />,
-        title: 'Front-Desk Receptionist Portal',
-        desc: 'Dedicated intake workstation for receptionists: 30-sec patient registration, barcode token printing, bill collection, and queue management with doctor-only edit locks.',
-        color: '#4f46e5',
-        bg: '#eef2ff',
-        link: '/lis-software',
-    },
-    {
-        icon: <Boxes size={22} />,
-        title: 'Reagents & Lab Inventory Management',
-        desc: 'Admin stock control for lab consumables: batch numbers, 2-8°C cold chain tracking, real-time stock valuation, low-stock warnings, and expiry alerts before testing.',
-        color: '#dc2626',
-        bg: '#fef2f2',
-        link: '/lis-software',
-    },
-    {
-        icon: <FileText size={22} />,
-        title: 'NABL & ISO 15189 Audit Trail',
-        desc: 'Tamper-proof digital records, technician verification stages, pathologist sign-off workflows, and strict role-based access security.',
-        color: '#059669',
-        bg: '#ecfdf5',
-        link: '/why-onepath',
+        icon: <FileText size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'NABL ISO 15189 audit trail',
+        desc: 'Immutable user logs, QC sign-offs, and role-based access control.',
+        href: '/why-onepath',
     },
 ]
 
 export default function Features() {
     return (
-        <section className="features-section" style={{ padding: '96px 0', background: '#ffffff', boxSizing: 'border-box', width: '100%', overflow: 'hidden' }}>
-            <div className="container" style={{ maxWidth: 1440, margin: '0 auto', padding: '0 clamp(16px, 3.5vw, 40px)', boxSizing: 'border-box' }}>
+        <section className="section-band">
+            <div className="site-container">
+                <SectionHeader
+                    eyebrow="Laboratory architecture"
+                    title="Built for clinical accuracy at every bench"
+                    subtitle="Every operational layer from sample accession and machine sync to pathologist authorization and patient dispatch runs in one cloud system."
+                    maxWidth={680}
+                />
 
-                <div style={{ textAlign: 'center', marginBottom: 56, padding: '0 10px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
-                        <div className="section-badge">
-                            <span className="badge-tag">[ ARCHITECTURE ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">Enterprise Laboratory Capabilities</span>
-                        </div>
-                    </div>
-
-                    <h2 style={{
-                        fontSize: 'clamp(28px, 5.5vw, 44px)',
-                        fontWeight: 800,
-                        color: '#0f172a',
-                        marginBottom: 14,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        letterSpacing: '-0.03em',
-                        wordBreak: 'break-word',
-                        lineHeight: 1.2,
-                    }}>
-                        Everything your lab needs to <br className="mobile-break" />
-                        <span style={{
-                            background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                        }}>
-                            Scale Faster &amp; Error-Free
-                        </span>
-                    </h2>
-
-                    <p style={{
-                        color: '#64748b',
-                        maxWidth: 640,
-                        margin: '0 auto',
-                        fontSize: 'clamp(14.5px, 2.5vw, 17px)',
-                        lineHeight: 1.65,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif"
-                    }}>
-                        Powerful automation tools designed specifically for modern diagnostic centers to eliminate bottlenecks, cut costs, and boost patient satisfaction.
-                    </p>
+                {/* Tier 1: Two Lead Pillars (Asymmetric Focus) */}
+                <div className="features-lead-grid">
+                    {leadCapabilities.map((item) => (
+                        <article key={item.title} className="lead-card">
+                            <div className="lead-card-top">
+                                <span className="icon-frame">{item.icon}</span>
+                                <span className="font-mono-meta lead-protocol">{item.protocol}</span>
+                            </div>
+                            <h3 className="lead-title">{item.title}</h3>
+                            <p className="lead-desc">{item.desc}</p>
+                            <Link href={item.href} className="feature-link">
+                                <span>{item.linkText}</span>
+                                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                            </Link>
+                        </article>
+                    ))}
                 </div>
 
-                <div className="features-grid" style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                    gap: 22,
-                    width: '100%',
-                }}>
-
-                    {labFeatures.map((feat, index) => (
-                        <div
-                            key={index}
-                            className="feature-card"
-                            style={{
-                                padding: '28px 24px',
-                                background: '#ffffff',
-                                border: '1px solid #e2e8f0',
-                                borderRadius: 20,
-                                transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                                position: 'relative',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                boxSizing: 'border-box',
-                                width: '100%',
-                            }}
-                        >
-                            <div style={{
-                                marginBottom: 18,
-                                width: 46,
-                                height: 46,
-                                borderRadius: 12,
-                                background: feat.bg,
-                                border: `1px solid ${feat.color}25`,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: feat.color,
-                                transition: 'all 0.3s ease'
-                            }} className="icon-box">
-                                {feat.icon}
-                            </div>
-                            <h3 style={{
-                                fontSize: 18,
-                                fontWeight: 700,
-                                marginBottom: 8,
-                                color: '#0f172a',
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                wordBreak: 'break-word',
-                                letterSpacing: '-0.02em',
-                            }}>
-                                {feat.title}
-                            </h3>
-                            <p style={{
-                                color: '#64748b',
-                                fontSize: 14,
-                                lineHeight: 1.65,
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                margin: '0 0 16px',
-                                flex: 1,
-                            }}>
-                                {feat.desc}
-                            </p>
-                            <Link
-                                href={feat.link}
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: 6,
-                                    fontSize: 13,
-                                    fontWeight: 700,
-                                    color: feat.color,
-                                    textDecoration: 'none',
-                                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                    marginTop: 'auto',
-                                    transition: 'gap 0.2s ease',
-                                }}
-                            >
-                                Explore Details <ArrowRight size={14} />
+                {/* Tier 2: Core Clinical Modules */}
+                <div className="features-mid-grid">
+                    {coreCapabilities.map((item) => (
+                        <article key={item.title} className="mid-card">
+                            <span className="icon-frame">{item.icon}</span>
+                            <h3 className="mid-title">{item.title}</h3>
+                            <p className="mid-desc">{item.desc}</p>
+                            <Link href={item.href} className="feature-link">
+                                <span>Learn more</span>
+                                <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                             </Link>
-                        </div>
+                        </article>
+                    ))}
+                </div>
+
+                {/* Tier 3: Operational Controls Strip */}
+                <div className="features-ops-grid">
+                    {operationalCapabilities.map((item) => (
+                        <Link key={item.title} href={item.href} className="ops-card">
+                            <div className="ops-head">
+                                <span className="ops-icon">{item.icon}</span>
+                                <h3 className="ops-title">{item.title}</h3>
+                            </div>
+                            <p className="ops-desc">{item.desc}</p>
+                        </Link>
                     ))}
                 </div>
             </div>
 
             <style>{`
-                .feature-card:hover {
-                    border-color: #cbd5e1 !important;
-                    box-shadow: 0 12px 32px -10px rgba(37,99,235,0.12);
-                    transform: translateY(-3px);
+                .features-lead-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 16px;
+                    margin-bottom: 16px;
                 }
-                .feature-card:hover .icon-box {
-                    transform: scale(1.06);
+                .lead-card {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                    padding: 28px;
+                    display: flex;
+                    flex-direction: column;
+                    box-shadow: var(--shadow-sm);
+                    transition: border-color 160ms var(--ease-out);
                 }
-                .mobile-break { display: none; }
-                
-                @media (max-width: 768px) {
-                    .features-section { padding: 56px 16px !important; }
-                    .features-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
-                    .features-section .feature-card { padding: 22px 18px !important; border-radius: 16px !important; }
-                    .mobile-break { display: block; }
+                .lead-card:hover {
+                    border-color: var(--border-strong);
+                }
+                .lead-card-top {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+                    margin-bottom: 20px;
+                    flex-wrap: wrap;
+                }
+                .icon-frame {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 8px;
+                    background: var(--bg-raised);
+                    color: var(--brand-navy);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                .lead-protocol {
+                    font-size: 12px;
+                    color: var(--text-muted);
+                }
+                .lead-title {
+                    font-size: 20px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    margin-bottom: 10px;
+                    line-height: 1.25;
+                }
+                .lead-desc {
+                    font-size: 14.5px;
+                    line-height: 1.65;
+                    color: var(--text-secondary);
+                    margin: 0 0 20px;
+                    flex: 1;
+                }
+                .feature-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    color: var(--accent-ink);
+                    text-decoration: none;
+                    width: fit-content;
+                    transition: color 150ms var(--ease-out);
+                }
+                .feature-link:hover {
+                    color: var(--brand-navy);
+                }
+                .features-mid-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 16px;
+                    margin-bottom: 16px;
+                }
+                .mid-card {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                    padding: 24px;
+                    display: flex;
+                    flex-direction: column;
+                    box-shadow: var(--shadow-sm);
+                    transition: border-color 160ms var(--ease-out);
+                }
+                .mid-card:hover {
+                    border-color: var(--border-strong);
+                }
+                .mid-title {
+                    font-size: 17px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    margin: 16px 0 8px;
+                }
+                .mid-desc {
+                    font-size: 14px;
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                    margin: 0 0 16px;
+                    flex: 1;
+                }
+                .features-ops-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-sm);
+                }
+                .ops-card {
+                    padding: 20px;
+                    border-right: 1px solid var(--border-hairline);
+                    text-decoration: none;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    transition: background-color 150ms var(--ease-out);
+                }
+                .ops-card:last-child {
+                    border-right: none;
+                }
+                .ops-card:hover {
+                    background: var(--bg-page);
+                }
+                .ops-head {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+                .ops-icon {
+                    color: var(--brand-navy);
+                    display: inline-flex;
+                    flex-shrink: 0;
+                }
+                .ops-title {
+                    font-size: 14.5px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                }
+                .ops-desc {
+                    font-size: 13px;
+                    line-height: 1.55;
+                    color: var(--text-secondary);
+                    margin: 0;
+                }
+                @media (max-width: 960px) {
+                    .features-lead-grid,
+                    .features-mid-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .features-ops-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                    .ops-card {
+                        border-bottom: 1px solid var(--border-hairline);
+                    }
+                    .ops-card:nth-child(2n) {
+                        border-right: none;
+                    }
+                    .ops-card:nth-child(n + 3) {
+                        border-bottom: none;
+                    }
+                }
+                @media (max-width: 560px) {
+                    .features-ops-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .ops-card {
+                        border-right: none;
+                        border-bottom: 1px solid var(--border-hairline);
+                    }
+                    .ops-card:last-child {
+                        border-bottom: none;
+                    }
                 }
             `}</style>
         </section>

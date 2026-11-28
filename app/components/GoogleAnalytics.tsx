@@ -45,8 +45,13 @@ export default function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
  * Example usage:
  * sendGAEvent('conversion', { event_category: 'Lead', event_label: 'Free Trial Signup' })
  */
-export const sendGAEvent = (eventName: string, params?: Record<string, any>) => {
-  if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
-    ;(window as any).gtag('event', eventName, params)
+type GtagFn = (command: 'event', eventName: string, params?: Record<string, unknown>) => void
+
+export const sendGAEvent = (eventName: string, params?: Record<string, unknown>) => {
+  if (typeof window !== 'undefined') {
+    const win = window as Window & { gtag?: GtagFn }
+    if (typeof win.gtag === 'function') {
+      win.gtag('event', eventName, params)
+    }
   }
 }

@@ -90,7 +90,14 @@ export interface ToastCallable {
   sileo: typeof sileo;
 }
 
-export interface ToastContextValue extends ToastCallable {}
+export type ToastContextValue = ToastCallable;
+
+interface RawToastObject extends Partial<SileoOptions> {
+  text?: string;
+  message?: string;
+  desc?: string;
+  variant?: ToastVariant;
+}
 
 const ToastContext = React.createContext<ToastContextValue | null>(null);
 
@@ -168,7 +175,7 @@ export function normalizeToastOptions(
   }
 
   if (typeof input === "object" && input !== null) {
-    const raw = input as any;
+    const raw = input as RawToastObject;
     const title = raw.title || raw.text || raw.message || "";
     const description = raw.description || raw.desc;
     const duration = typeof raw.duration === "number" ? raw.duration : undefined;
@@ -225,7 +232,7 @@ function createToastHandler(): ToastContextValue {
     const opts = normalizeToastOptions(input, descriptionOrOptions);
     const variant =
       typeof input === "object" && input !== null
-        ? (input as any).variant || (input as any).type || opts.type || "info"
+        ? (input as RawToastObject).variant || (input as RawToastObject).type || opts.type || "info"
         : "info";
 
     switch (variant) {
@@ -290,9 +297,9 @@ function createToastHandler(): ToastContextValue {
     description?: string | Partial<SileoOptions>
   ): string => {
     const opts = normalizeToastOptions(title, description);
-    return sileo.show({
+    return (sileo.show as (options: SileoOptions & { type?: string }) => string)({
       ...opts,
-      type: "loading" as any,
+      type: "loading",
       duration: null,
     });
   };
@@ -362,7 +369,7 @@ export const showToast = (
   const opts = normalizeToastOptions(input);
   const finalVariant =
     typeof input === "object" && input !== null
-      ? (input as any).variant || (input as any).type || opts.type || variant
+      ? (input as RawToastObject).variant || (input as RawToastObject).type || opts.type || variant
       : variant;
 
   switch (finalVariant) {

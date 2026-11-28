@@ -1,64 +1,93 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-
-function useCounter(end: number, duration: number = 2000, start: boolean = false) {
-    const [count, setCount] = useState(0)
-    useEffect(() => {
-        if (!start) return
-        let startTime: number
-        const step = (timestamp: number) => {
-            if (!startTime) startTime = timestamp
-            const progress = Math.min((timestamp - startTime) / duration, 1)
-            setCount(Math.floor(progress * end))
-            if (progress < 1) requestAnimationFrame(step)
-        }
-        requestAnimationFrame(step)
-    }, [end, duration, start])
-    return count
-}
-
-function useInView(threshold = 0.15) {
-    const ref = useRef<HTMLDivElement>(null)
-    const [inView, setInView] = useState(false)
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => { if (entry.isIntersecting) setInView(true) },
-            { threshold }
-        )
-        if (ref.current) observer.observe(ref.current)
-        return () => observer.disconnect()
-    }, [threshold])
-    return { ref, inView }
-}
-
 export default function LisStats() {
-    const statsRef = useInView()
-    const c1 = useCounter(200, 1600, statsRef.inView)
-    const c2 = useCounter(10, 1800, statsRef.inView)
-    const c3 = useCounter(99, 1600, statsRef.inView)
-    const c4 = useCounter(200, 1400, statsRef.inView)
-
     const stats = [
-        { value: c1, suffix: '+', label: 'Labs Onboarded', sub: 'Across India & abroad', color: '#2563eb' },
-        { value: c2, suffix: '0K+', label: 'Reports / Month', sub: 'Processed seamlessly', color: '#7c3aed' },
-        { value: c3, suffix: '.9%', label: 'Uptime SLA', sub: 'Enterprise reliability', color: '#059669' },
-        { value: c4, suffix: '+', label: 'Analyzer Models', sub: 'Machine interfacing', color: '#d97706' },
+        { value: '200+', label: 'Labs onboarded', sub: 'Across India' },
+        { value: '100K+', label: 'Reports / month', sub: 'Processed automatically' },
+        { value: '99.9%', label: 'Uptime SLA', sub: 'AWS Mumbai cluster' },
+        { value: '200+', label: 'Analyzer models', sub: 'ASTM & HL7 sync' },
     ]
 
     return (
-        <section style={{ padding: '0 20px', marginTop: '-36px', position: 'relative', zIndex: 10 }}>
-            <div ref={statsRef.ref} style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px,1fr))', background: '#ffffff', borderRadius: 20, border: '1px solid #e2e8f0', boxShadow: '0 20px 60px -15px rgba(0,0,0,0.1)', overflow: 'hidden' }}>
-                {stats.map((s, i) => (
-                    <div key={i} style={{ padding: '32px 20px', textAlign: 'center', borderRight: i < 3 ? '1px solid #f1f5f9' : 'none' }}>
-                        <div style={{ fontSize: 40, fontWeight: 800, color: s.color, fontFamily: "'Plus Jakarta Sans',sans-serif", letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 6 }}>
-                            {s.value}{s.suffix}
+        <section className="lis-stats-band" aria-label="OnePath LIS platform statistics">
+            <div className="site-container">
+                <div className="lis-stats-grid">
+                    {stats.map((s) => (
+                        <div key={s.label} className="lis-stat-cell">
+                            <div className="lis-stat-val tabular-nums">{s.value}</div>
+                            <div className="lis-stat-label">{s.label}</div>
+                            <div className="lis-stat-sub">{s.sub}</div>
                         </div>
-                        <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 3 }}>{s.label}</div>
-                        <div style={{ fontSize: 12, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{s.sub}</div>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
+
+            <style>{`
+                .lis-stats-band {
+                    background: var(--bg-page);
+                    padding-bottom: 48px;
+                }
+                .lis-stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 14px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-sm);
+                }
+                .lis-stat-cell {
+                    padding: 24px;
+                    border-right: 1px solid var(--border-hairline);
+                }
+                .lis-stat-cell:last-child {
+                    border-right: none;
+                }
+                .lis-stat-val {
+                    font-size: 30px;
+                    font-weight: 500;
+                    color: var(--brand-navy);
+                    letter-spacing: -0.02em;
+                    line-height: 1.1;
+                    margin-bottom: 6px;
+                }
+                .lis-stat-label {
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                    margin-bottom: 2px;
+                }
+                .lis-stat-sub {
+                    font-size: 12.5px;
+                    color: var(--text-muted);
+                }
+                @media (max-width: 900px) {
+                    .lis-stats-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                    .lis-stat-cell {
+                        border-bottom: 1px solid var(--border-hairline);
+                    }
+                    .lis-stat-cell:nth-child(2n) {
+                        border-right: none;
+                    }
+                    .lis-stat-cell:nth-child(n + 3) {
+                        border-bottom: none;
+                    }
+                }
+                @media (max-width: 520px) {
+                    .lis-stats-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .lis-stat-cell {
+                        border-right: none;
+                        border-bottom: 1px solid var(--border-hairline);
+                    }
+                    .lis-stat-cell:last-child {
+                        border-bottom: none;
+                    }
+                }
+            `}</style>
         </section>
     )
 }

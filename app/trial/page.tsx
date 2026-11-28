@@ -58,9 +58,10 @@ export default function SignUpPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(trialJsonLd) }}
       />
       <Navbar />
-      <main style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', flexDirection: 'column' }}>
+      <main id="main-content" tabIndex={-1} style={{ minHeight: '100vh', background: 'var(--bg-page)', display: 'flex', flexDirection: 'column', paddingTop: 'var(--nav-height)' }}>
         <TrialForm />
       </main>
+      <Footer />
     </>
   )
 }

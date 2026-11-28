@@ -15,35 +15,37 @@ import Footer from './components/Footer'
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  'mainEntity': faqsData.map(item => ({
+  mainEntity: faqsData.map((item) => ({
     '@type': 'Question',
-    'name': item.question,
-    'acceptedAnswer': {
+    name: item.question,
+    acceptedAnswer: {
       '@type': 'Answer',
-      'text': item.answer
-    }
-  }))
+      text: item.answer,
+    },
+  })),
 }
 
 export default function Home() {
   return (
-    <main style={{ background: '#ffffff', minHeight: '100vh' }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+    <>
       <Navbar />
-      <Hero />
-      <TrustedBy />
-      <Features />
-      <HorizontalShowcase />
-      <Workflow />
-      <Testimonials />
-      <Comparison />
-      <Integrations />
-      <FAQ />
-      <CTA />
+      <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+        <Hero />
+        <TrustedBy />
+        <Features />
+        <HorizontalShowcase />
+        <Workflow />
+        <Testimonials />
+        <Comparison />
+        <Integrations />
+        <FAQ />
+        <CTA />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

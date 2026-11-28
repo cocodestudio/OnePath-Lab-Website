@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ContactFaq from './ContactFaq'
-import { Mail, Phone, MapPin, MessageCircle, Clock, CheckCircle, Headphones, Settings, UserCog } from 'lucide-react'
+import { PageHero, SectionHeader } from '../components/PagePrimitives'
+import { Mail, Phone, MapPin, MessageCircle, Clock, Check, Headphones, Settings, UserCog } from 'lucide-react'
 
 export const metadata: Metadata = {
     title: 'Contact Sales & 24/7 Technical Support | OnePath Lab LIS',
@@ -27,222 +28,282 @@ export const metadata: Metadata = {
 
 const contactCards = [
     {
-        icon: <Phone size={22} />, title: 'Sales Enquiry', sub: 'Talk to our sales team', color: '#2563eb', bg: '#eff6ff',
-        lines: ['+91 9045757272', '+91 9045757272'],
+        icon: <Phone size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Sales enquiry',
+        sub: 'Speak with onboarding specialists',
+        lines: [{ text: '+91 9045757272', href: 'tel:+919045757272' }],
         note: 'Mon–Sat, 8 AM to 9 PM IST',
     },
     {
-        icon: <Mail size={22} />, title: 'Email Us', sub: 'We reply within 2 hours', color: '#7c3aed', bg: '#f5f3ff',
-        lines: ['support@onepathlab.com'],
-        note: 'For billing queries: support@onepathlab.com',
+        icon: <Mail size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Email support',
+        sub: 'Replies within 2 hours',
+        lines: [{ text: 'support@onepathlab.com', href: 'mailto:support@onepathlab.com' }],
+        note: 'Billing, onboarding & machine queries',
     },
     {
-        icon: <MapPin size={22} />, title: 'Visit Us', sub: 'Head office', color: '#059669', bg: '#ecfdf5',
-        lines: ['Street No 04, Tibba Road', 'Mayapuri Chowk, Ludhiana Punjab 141007'],
-        note: 'By appointment only',
+        icon: <MapPin size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Head office',
+        sub: 'Ludhiana, Punjab',
+        lines: [{ text: 'Street No 04, Tibba Road, Mayapuri Chowk, Ludhiana 141007' }],
+        note: 'By appointment',
     },
     {
-        icon: <Clock size={22} />, title: 'Support Hours', sub: 'Technical support', color: '#d97706', bg: '#fffbeb',
-        lines: ['Mon–Sat: 8 AM – 9 PM', 'Sunday: 10 AM – 6 PM'],
-        note: 'Emergency line: 24×7 for active clients',
+        icon: <Clock size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Support hours',
+        sub: 'Engineering coverage',
+        lines: [{ text: 'Mon–Sat: 8 AM – 9 PM · Sun: 10 AM – 6 PM' }],
+        note: '24×7 emergency line for active labs',
     },
 ]
 
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    'name': 'OnePath Lab Contact & Support',
-    'url': 'https://onepathlab.com/contact',
-    'mainEntity': {
+    name: 'OnePath Lab Contact & Support',
+    url: 'https://onepathlab.com/contact',
+    mainEntity: {
         '@type': 'Organization',
-        'name': 'OnePath Lab',
-        'url': 'https://onepathlab.com',
-        'contactPoint': [
+        name: 'OnePath Lab',
+        url: 'https://onepathlab.com',
+        contactPoint: [
             {
                 '@type': 'ContactPoint',
-                'telephone': '+91-9045757272',
-                'contactType': 'sales',
-                'areaServed': 'IN',
-                'availableLanguage': ['English', 'Hindi']
+                telephone: '+91-9045757272',
+                contactType: 'sales',
+                areaServed: 'IN',
+                availableLanguage: ['English', 'Hindi'],
             },
             {
                 '@type': 'ContactPoint',
-                'telephone': '+91-9045757272',
-                'contactType': 'technical support',
-                'areaServed': 'IN',
-                'availableLanguage': ['English', 'Hindi']
-            }
-        ]
-    }
+                telephone: '+91-9045757272',
+                contactType: 'technical support',
+                areaServed: 'IN',
+                availableLanguage: ['English', 'Hindi'],
+            },
+        ],
+    },
 }
 
 export default function ContactSupport() {
     return (
-        <main style={{ background: '#ffffff', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Navbar />
+            <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+                <PageHero
+                    eyebrow="Sales & clinical support"
+                    title="Direct help from LIS and interfacing engineers"
+                    subtitle="Whether you need a live demo, database migration from legacy software, or remote analyzer bridging, our team responds directly."
+                />
 
-            {/* ── Hero ── */}
-            <section style={{
-                padding: 'clamp(115px, 15vw, 160px) 16px 60px',
-                background: 'linear-gradient(160deg,#ffffff 0%,#eff6ff 60%,#e0eaff 100%)',
-                textAlign: 'center', position: 'relative', overflow: 'hidden',
-            }}>
-                <div style={{ position: 'absolute', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle,rgba(219,234,254,0.5) 0%,transparent 70%)', top: -100, right: -100, pointerEvents: 'none' }} />
-                <div style={{ maxWidth: 760, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 100, padding: '6px 18px', fontSize: 13, fontWeight: 600, color: '#2563eb', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 28, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e', display: 'inline-block' }} />
-                        Sales &amp; Support Infrastructure
-                    </div>
-                    <h1 style={{ fontSize: 'clamp(32px,6vw,62px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 20, letterSpacing: '-0.03em', lineHeight: 1.15 }}>
-                        We&apos;re Here to<br /><span style={{ color: '#2563eb' }}>Help You Scale</span>
-                    </h1>
-                    <p style={{ fontSize: 'clamp(15px,2vw,18px)', color: '#475569', lineHeight: 1.75, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                        Whether you need a personalized product demo, data migration assistance, or immediate technical support — our certified LIS experts are just a call or message away.
-                    </p>
-                </div>
-            </section>
+                {/* Contact Cards */}
+                <section style={{ paddingBottom: 64 }}>
+                    <div className="site-container">
+                        <div className="contact-cards-grid">
+                            {contactCards.map((c) => (
+                                <div key={c.title} className="surface-card">
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+                                        <span style={{
+                                            width: 36,
+                                            height: 36,
+                                            borderRadius: 8,
+                                            background: 'var(--bg-raised)',
+                                            color: 'var(--brand-navy)',
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            flexShrink: 0,
+                                        }}>
+                                            {c.icon}
+                                        </span>
+                                        <div>
+                                            <div style={{ fontSize: 15, fontWeight: 500, color: 'var(--text-primary)' }}>{c.title}</div>
+                                            <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>{c.sub}</div>
+                                        </div>
+                                    </div>
 
-            {/* ── Contact Cards ── */}
-            <section style={{ padding: '0 16px', marginTop: '-32px', position: 'relative', zIndex: 10 }}>
-                <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%, 230px),1fr))', gap: 16 }}>
-                    {contactCards.map((c, i) => (
-                        <div key={i} style={{ background: '#ffffff', borderRadius: 20, padding: '24px 20px', border: '1px solid #e2e8f0', boxShadow: '0 8px 32px -8px rgba(0,0,0,0.09)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 4 }}>
-                                <div style={{ width: 46, height: 46, borderRadius: 13, background: c.bg, color: c.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{c.icon}</div>
-                                <div>
-                                    <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{c.title}</div>
-                                    <div style={{ fontSize: 12, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{c.sub}</div>
-                                </div>
-                            </div>
-                            {c.lines.map((l, j) => (
-                                <div key={j} style={{ fontSize: 14.5, fontWeight: 600, color: '#1e293b', fontFamily: "'Plus Jakarta Sans',sans-serif", wordBreak: 'break-word' }}>{l}</div>
-                            ))}
-                            <div style={{ fontSize: 12, color: '#94a3b8', fontFamily: "'Plus Jakarta Sans',sans-serif", marginTop: 4 }}>{c.note}</div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* ── WhatsApp + Support Architecture ── */}
-            <section style={{ padding: '60px 16px 80px' }}>
-                <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 48, alignItems: 'start' }} className="contact-grid">
-
-                    {/* Left: Quick Chat & Trust Points */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-                        <div>
-                            <h2 style={{ fontSize: 'clamp(24px, 4vw, 30px)', fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 12, letterSpacing: '-0.02em' }}>
-                                Need Immediate Help?
-                            </h2>
-                            <p style={{ fontSize: 15, color: '#64748b', lineHeight: 1.75, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                                For immediate queries, migration planning, or software demonstrations, drop us a message on our official WhatsApp channel.
-                            </p>
-                        </div>
-
-                        <a href="https://wa.me/919045757272?text=Hi%2C%20I%20want%20to%20know%20more%20about%20OnePath%20Lab%20software" target="_blank" rel="noreferrer"
-                            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, background: '#22c55e', color: '#ffffff', textDecoration: 'none', fontWeight: 700, fontSize: 16, padding: '16px 20px', borderRadius: 16, fontFamily: "'Plus Jakarta Sans',sans-serif", boxShadow: '0 8px 28px rgba(34,197,94,0.35)', transition: 'all 0.2s', textAlign: 'center' }}>
-                            <MessageCircle size={22} style={{ flexShrink: 0 }} />
-                            Chat with Sales / Support
-                        </a>
-
-                        {/* Trust points */}
-                        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 16, padding: '20px' }}>
-                            <div style={{ fontSize: 13, fontWeight: 700, color: '#94a3b8', letterSpacing: '0.08em', textTransform: 'uppercase', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 16 }}>Our Service Commitment</div>
-                            {[
-                                'Free onboarding & zero-loss data migration',
-                                'Dedicated account manager for first 3 months',
-                                'No long-term contracts — cancel anytime',
-                                'Response SLA: Under 15 mins on active channels',
-                                'Unlimited training sessions for your staff',
-                            ].map((pt, i) => (
-                                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, color: '#334155', fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 500, marginBottom: 12 }}>
-                                    <CheckCircle size={16} color="#22c55e" style={{ flexShrink: 0, marginTop: 2 }} />
-                                    {pt}
+                                    {c.lines.map((line) =>
+                                        'href' in line && line.href ? (
+                                            <a
+                                                key={line.text}
+                                                href={line.href}
+                                                className="tabular-nums"
+                                                style={{
+                                                    display: 'block',
+                                                    fontSize: 14.5,
+                                                    fontWeight: 500,
+                                                    color: 'var(--accent-ink)',
+                                                    textDecoration: 'none',
+                                                    marginBottom: 6,
+                                                    wordBreak: 'break-word',
+                                                }}
+                                            >
+                                                {line.text}
+                                            </a>
+                                        ) : (
+                                            <div
+                                                key={line.text}
+                                                style={{
+                                                    fontSize: 14,
+                                                    fontWeight: 500,
+                                                    color: 'var(--text-primary)',
+                                                    marginBottom: 6,
+                                                    lineHeight: 1.5,
+                                                }}
+                                            >
+                                                {line.text}
+                                            </div>
+                                        )
+                                    )}
+                                    <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>{c.note}</div>
                                 </div>
                             ))}
                         </div>
                     </div>
+                </section>
 
-                    {/* Right — Enterprise Support Escalation Matrix */}
-                    <div className="escalation-card" style={{ background: '#ffffff', borderRadius: 24, padding: '40px', border: '1px solid #e2e8f0', boxShadow: '0 20px 60px -15px rgba(0,0,0,0.08)' }}>
-                        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 6, letterSpacing: '-0.02em' }}>Enterprise Support Architecture</h2>
-                        <p style={{ fontSize: 14, color: '#64748b', fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: 32, lineHeight: 1.6 }}>
-                            We don&apos;t just sell software; we partner in your operations. Our 3-tier support system ensures your lab never faces downtime.
-                        </p>
+                {/* Immediate WhatsApp + Support Escalation */}
+                <section className="section-band-white">
+                    <div className="site-container">
+                        <div className="contact-split-grid">
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                                <SectionHeader
+                                    title="Need immediate assistance"
+                                    subtitle="Message our official WhatsApp desk for demos, analyzer compatibility checks, or data export questions."
+                                    maxWidth={480}
+                                />
 
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-                            {/* L1 Support */}
-                            <div style={{ display: 'flex', gap: 16 }}>
-                                <div style={{ width: 48, height: 48, borderRadius: 14, background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                    <Headphones size={22} />
-                                </div>
-                                <div>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
-                                        <h4 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>L1 Helpdesk &amp; Training</h4>
-                                        <span style={{ fontSize: 11, fontWeight: 700, background: '#dcfce7', color: '#16a34a', padding: '2px 8px', borderRadius: 100, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>&lt; 15 Min SLA</span>
+                                <a
+                                    href="https://wa.me/919045757272?text=Hi%2C%20I%20want%20to%20know%20more%20about%20OnePath%20Lab%20software"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn-primary"
+                                    style={{ width: 'fit-content' }}
+                                >
+                                    <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+                                    <span>Chat with sales / support</span>
+                                </a>
+
+                                <div className="surface-card" style={{ background: 'var(--bg-page)', marginTop: 8 }}>
+                                    <div style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 14 }}>
+                                        Service commitments
                                     </div>
-                                    <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, margin: 0, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                                        For day-to-day operational queries, report template adjustments, billing issues, and immediate staff training needs.
-                                    </p>
+                                    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                                        {[
+                                            'Free onboarding & zero-loss data migration',
+                                            'Dedicated onboarding engineer during launch',
+                                            'No long-term lock-in contracts',
+                                            'Under 15-minute response SLA on active channels',
+                                            'Staff training sessions for reception & technicians',
+                                        ].map((pt) => (
+                                            <li key={pt} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, color: 'var(--text-secondary)' }}>
+                                                <Check size={15} strokeWidth={1.75} style={{ color: 'var(--positive)', marginTop: 3, flexShrink: 0 }} aria-hidden="true" />
+                                                <span>{pt}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
                             </div>
 
-                            <div style={{ height: 1, background: '#f1f5f9', width: '100%' }} />
+                            <div className="surface-card" style={{ padding: 28 }}>
+                                <h2 style={{ fontSize: 20, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 6 }}>
+                                    Three-tier support escalation
+                                </h2>
+                                <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 24px' }}>
+                                    Structured engineering escalation so day-to-day queries and hardware issues resolve quickly.
+                                </p>
 
-                            {/* L2 Support */}
-                            <div style={{ display: 'flex', gap: 16 }}>
-                                <div style={{ width: 48, height: 48, borderRadius: 14, background: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                    <Settings size={22} />
-                                </div>
-                                <div>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
-                                        <h4 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>L2 Clinical Engineering</h4>
-                                        <span style={{ fontSize: 11, fontWeight: 700, background: '#fef3c7', color: '#d97706', padding: '2px 8px', borderRadius: 100, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>&lt; 2 Hr SLA</span>
-                                    </div>
-                                    <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, margin: 0, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                                        For machine interfacing errors, bi-directional connectivity setup, complex API integrations, and database migrations.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div style={{ height: 1, background: '#f1f5f9', width: '100%' }} />
-
-                            {/* L3 Support */}
-                            <div style={{ display: 'flex', gap: 16 }}>
-                                <div style={{ width: 48, height: 48, borderRadius: 14, background: '#ecfdf5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                    <UserCog size={22} />
-                                </div>
-                                <div>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
-                                        <h4 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#0f172a', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>L3 Account Management</h4>
-                                        <span style={{ fontSize: 11, fontWeight: 700, background: '#f1f5f9', color: '#475569', padding: '2px 8px', borderRadius: 100, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>Direct Line</span>
-                                    </div>
-                                    <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, margin: 0, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
-                                        Your dedicated Success Manager for multi-branch scaling, custom feature requests, enterprise contract renewals, and strategic planning.
-                                    </p>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                                    {[
+                                        {
+                                            icon: <Headphones size={18} strokeWidth={1.5} aria-hidden="true" />,
+                                            title: 'L1 Helpdesk & training',
+                                            sla: '< 15 min SLA',
+                                            desc: 'Daily operational queries, letterhead layout adjustments, billing questions, and staff walkthroughs.',
+                                        },
+                                        {
+                                            icon: <Settings size={18} strokeWidth={1.5} aria-hidden="true" />,
+                                            title: 'L2 Clinical engineering',
+                                            sla: '< 2 hr SLA',
+                                            desc: 'Analyzer interfacing setup, ASTM/HL7 bridge configuration, API integrations, and database imports.',
+                                        },
+                                        {
+                                            icon: <UserCog size={18} strokeWidth={1.5} aria-hidden="true" />,
+                                            title: 'L3 Account management',
+                                            sla: 'Direct line',
+                                            desc: 'Multi-branch expansion, custom workflow requirements, enterprise contracts, and renewal planning.',
+                                        },
+                                    ].map((tier, idx) => (
+                                        <div
+                                            key={tier.title}
+                                            style={{
+                                                display: 'flex',
+                                                gap: 14,
+                                                paddingTop: idx > 0 ? 20 : 0,
+                                                borderTop: idx > 0 ? '1px solid var(--border-hairline)' : 'none',
+                                            }}
+                                        >
+                                            <span style={{
+                                                width: 36,
+                                                height: 36,
+                                                borderRadius: 8,
+                                                background: 'var(--bg-raised)',
+                                                color: 'var(--brand-navy)',
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                flexShrink: 0,
+                                            }}>
+                                                {tier.icon}
+                                            </span>
+                                            <div style={{ flex: 1 }}>
+                                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 4, flexWrap: 'wrap' }}>
+                                                    <h3 style={{ fontSize: 15.5, fontWeight: 500, color: 'var(--text-primary)' }}>{tier.title}</h3>
+                                                    <span className="font-mono-meta" style={{ fontSize: 12, color: 'var(--accent-ink)', background: 'var(--accent-tint)', padding: '2px 8px', borderRadius: 6 }}>
+                                                        {tier.sla}
+                                                    </span>
+                                                </div>
+                                                <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{tier.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ── Interactive FAQs ── */}
-            <ContactFaq />
-
+                <ContactFaq />
+            </main>
             <Footer />
 
             <style>{`
-        @media (max-width: 768px) {
-          .contact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-        }
-        @media (max-width: 640px) {
-          .escalation-card { padding: 24px 16px !important; border-radius: 18px !important; }
-        }
-      `}</style>
-        </main>
+                .contact-cards-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 16px;
+                }
+                .contact-split-grid {
+                    display: grid;
+                    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+                    gap: 40px;
+                    align-items: start;
+                }
+                @media (max-width: 980px) {
+                    .contact-cards-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                    .contact-split-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+                @media (max-width: 560px) {
+                    .contact-cards-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            `}</style>
+        </>
     )
 }

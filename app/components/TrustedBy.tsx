@@ -1,109 +1,130 @@
 'use client'
+
 import React from 'react'
 
-export default function TrustedBy() {
-    const logos = [
-        'Indian Path Lab', 'Star Pathology Lab', 'Nosran Diagnostics',
-        'Max Hospital', 'Saksham Hospital', 'Darul Shifa Clinic', 'Zarrah Clinic', 'New Life Nursing Home'
-    ]
+const labs = [
+    'Indian Path Lab',
+    'Star Pathology Lab',
+    'Nosran Diagnostics',
+    'Max Hospital',
+    'Saksham Hospital',
+    'Darul Shifa Clinic',
+    'Zarrah Clinic',
+    'New Life Nursing Home',
+]
 
-    const allLogos = [...logos, ...logos]
+export default function TrustedBy() {
+    const repeatedLabs = [...labs, ...labs]
 
     return (
-        <section className="trustedby-section" style={{
-            background: '#ffffff',
-            borderTop: '1px solid #e2e8f0',
-            borderBottom: '1px solid #e2e8f0',
-            padding: '40px 0',
-            overflow: 'hidden',
-            width: '100%',
-            boxSizing: 'border-box',
-        }}>
-            <div className="trustedby-title" style={{
-                textAlign: 'center',
-                marginBottom: 28,
-                fontSize: 12.5,
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: '#64748b',
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                padding: '0 16px',
-            }}>
-                Trusted by 200+ diagnostic labs across India
+        <section className="trusted-band" aria-label="Diagnostic centers using OnePath Lab">
+            <div className="site-container">
+                <div className="trusted-header">
+                    <span className="trusted-dot" aria-hidden="true" />
+                    <span className="trusted-title">
+                        Trusted by 200+ pathology labs across India
+                    </span>
+                </div>
             </div>
 
-            <div className="scroll-container" style={{
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                alignItems: 'center',
-                width: '100%'
-            }}>
-
-                <div className="mask-left" style={{
-                    position: 'absolute', left: 0, top: 0, bottom: 0, width: 120,
-                    background: 'linear-gradient(to right, #ffffff, transparent)',
-                    zIndex: 2, pointerEvents: 'none',
-                }} />
-                <div className="mask-right" style={{
-                    position: 'absolute', right: 0, top: 0, bottom: 0, width: 120,
-                    background: 'linear-gradient(to left, #ffffff, transparent)',
-                    zIndex: 2, pointerEvents: 'none',
-                }} />
-
-                <div
-                    className="logo-track"
-                    style={{
-                        display: 'flex',
-                        width: 'max-content',
-                        animation: 'scrollLeft 36s linear infinite'
-                    }}
-                >
-                    {allLogos.map((name, i) => (
-                        <div
-                            key={i}
-                            className="trusted-logo-item"
-                            style={{
-                                padding: '0 32px',
-                                fontSize: 17,
-                                fontWeight: 700,
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                color: '#94a3b8',
-                                whiteSpace: 'nowrap',
-                                transition: 'color 0.2s ease',
-                                cursor: 'default',
-                                display: 'flex',
-                                alignItems: 'center'
-                            }}
-                            onMouseEnter={e => {
-                                e.currentTarget.style.color = '#2563eb'
-                            }}
-                            onMouseLeave={e => {
-                                e.currentTarget.style.color = '#94a3b8'
-                            }}
-                        >
+            <div className="trusted-scroller">
+                <div className="trusted-track">
+                    {repeatedLabs.map((name, i) => (
+                        <span key={`${name}-${i}`} className="trusted-item" aria-hidden={i >= labs.length}>
                             {name}
-                        </div>
+                        </span>
                     ))}
                 </div>
             </div>
 
             <style>{`
-                @keyframes scrollLeft {
-                    0% { transform: translateX(0); }
-                    100% { transform: translateX(-50%); }
+                .trusted-band {
+                    background: var(--bg-surface);
+                    border-top: 1px solid var(--border-hairline);
+                    border-bottom: 1px solid var(--border-hairline);
+                    padding: 18px 0 22px;
+                    overflow: hidden;
                 }
-                
-                .scroll-container:hover .logo-track {
-                    animation-play-state: paused !important;
+                .trusted-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    margin-bottom: 14px;
+                    text-align: center;
                 }
-
+                .trusted-dot {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: var(--accent);
+                    flex-shrink: 0;
+                }
+                .trusted-title {
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: var(--text-secondary);
+                    letter-spacing: 0.01em;
+                }
+                .trusted-scroller {
+                    position: relative;
+                    overflow: hidden;
+                    width: 100%;
+                    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+                    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+                }
+                .trusted-track {
+                    display: flex;
+                    align-items: center;
+                    width: max-content;
+                    animation: trustedScroll 42s linear infinite;
+                }
+                .trusted-scroller:hover .trusted-track {
+                    animation-play-state: paused;
+                }
+                .trusted-item {
+                    padding: 0 32px;
+                    font-size: 15px;
+                    font-weight: 500;
+                    color: var(--text-secondary);
+                    white-space: nowrap;
+                }
+                @keyframes trustedScroll {
+                    from {
+                        transform: translateX(0);
+                    }
+                    to {
+                        transform: translateX(-50%);
+                    }
+                }
                 @media (max-width: 640px) {
-                    .trustedby-section { padding: 28px 0 !important; }
-                    .trustedby-title { font-size: 11px !important; margin-bottom: 20px !important; }
-                    .trusted-logo-item { padding: 0 18px !important; font-size: 14px !important; }
-                    .mask-left, .mask-right { width: 40px !important; }
+                    .trusted-band {
+                        padding: 16px 0 18px;
+                    }
+                    .trusted-item {
+                        padding: 0 20px;
+                        font-size: 14px;
+                    }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .trusted-scroller {
+                        mask-image: none;
+                        -webkit-mask-image: none;
+                    }
+                    .trusted-track {
+                        animation: none;
+                        width: 100%;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                        gap: 12px 24px;
+                        padding-inline: 16px;
+                    }
+                    .trusted-item {
+                        padding: 0;
+                    }
+                    .trusted-item[aria-hidden='true'] {
+                        display: none;
+                    }
                 }
             `}</style>
         </section>

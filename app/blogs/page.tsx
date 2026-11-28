@@ -28,7 +28,7 @@ export default function BlogsPage() {
     return (
         <>
             <Navbar />
-            <main style={{ background: '#f8fafc', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+            <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
                 <BlogsClient />
             </main>
             <Footer />

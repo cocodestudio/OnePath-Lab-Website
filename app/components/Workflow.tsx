@@ -1,202 +1,169 @@
-'use client'
 import { Server, AlertCircle, UserCheck, FileSignature, Send } from 'lucide-react'
+import { SectionHeader } from './PagePrimitives'
 
 const steps = [
     {
         number: '01',
-        icon: <Server size={20} />,
-        title: 'Bi-directional Machine Bridge',
-        desc: 'Test parameters are automatically fetched from 200+ analyzers via ASTM/HL7 bridge with real-time reagent stock deduction, eliminating manual typing.',
+        icon: <Server size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Bi-directional machine bridge',
+        desc: 'Test parameters flow from 200+ analyzers over ASTM and HL7 while reagent pack stock deducts automatically.',
     },
     {
         number: '02',
-        icon: <AlertCircle size={20} />,
-        title: 'AI Delta Checks & Panic Flags',
-        desc: 'Dual AI copilot automatically calculates derived parameters, flags abnormal panic values, and compares results against past patient history.',
+        icon: <AlertCircle size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'AI delta checks & panic flags',
+        desc: 'Derived parameters compute automatically, panic values trigger alerts, and readings compare against patient history.',
     },
     {
         number: '03',
-        icon: <UserCheck size={20} />,
-        title: 'Technician Verification',
-        desc: 'Lab technicians cross-verify fetched results, inspect accessioned tube barcodes & reagent batch validity, and prepare the NABL-formatted draft report.',
+        icon: <UserCheck size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Technician verification',
+        desc: 'Lab technicians cross-check fetched results, tube barcodes, and reagent batch validity before draft release.',
     },
     {
         number: '04',
-        icon: <FileSignature size={20} />,
-        title: 'Digital Signature & ABDM Sync',
-        desc: 'Pathologists authorize reports with a secure digital signature, automatically pushing data to the Ayushman Bharat (ABDM) National Health Locker.',
+        icon: <FileSignature size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Digital signature & ABDM sync',
+        desc: 'Pathologists authorize reports with digital signatures, linking FHIR diagnostic records to the ABDM Health Locker.',
     },
     {
         number: '05',
-        icon: <Send size={20} />,
-        title: 'Instant WhatsApp & QR Dispatch',
-        desc: 'Final NABL-format PDF reports with dynamic verification QR codes are delivered within seconds to patient and doctor WhatsApp.',
+        icon: <Send size={16} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'WhatsApp & dynamic QR dispatch',
+        desc: 'Final NABL-format PDF reports with cryptographic QR codes deliver to patient and doctor WhatsApp in seconds.',
     },
 ]
 
 export default function Workflow() {
     return (
-        <section
-            id="workflow"
-            className="workflow-section"
-            style={{
-                padding: '96px 20px',
-                background: '#ffffff',
-                position: 'relative',
-                overflow: 'hidden',
-                width: '100%',
-                boxSizing: 'border-box',
-            }}
-        >
-            <div style={{
-                position: 'absolute',
-                width: 'min(600px, 100%)', height: 'min(600px, 100%)',
-                background: 'radial-gradient(circle, rgba(37,99,235,0.05) 0%, transparent 70%)',
-                top: '50%', left: '50%',
-                transform: 'translate(-50%, -50%)',
-                pointerEvents: 'none',
-            }} />
-
-            <div className="container" style={{ position: 'relative', zIndex: 1, maxWidth: 920, margin: '0 auto', boxSizing: 'border-box' }}>
-
-                {/* Header Section */}
-                <div style={{ textAlign: 'center', marginBottom: 'clamp(40px, 8vw, 60px)', padding: '0 10px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
-                        <div className="section-badge">
-                            <span className="badge-tag">[ LIFECYCLE ]</span>
-                            <span className="badge-dot" />
-                            <span className="badge-desc">End-to-End Operational Pipeline</span>
-                        </div>
+        <section id="workflow" className="section-band">
+            <div className="site-container">
+                <div className="workflow-layout">
+                    <div className="workflow-intro">
+                        <SectionHeader
+                            eyebrow="Operational sequence"
+                            title="Five steps from sample to signed PDF"
+                            subtitle="Every step stays logged in an immutable NABL audit trail without manual re-typing."
+                            maxWidth={540}
+                        />
                     </div>
-                    <h2 style={{
-                        fontSize: 'clamp(28px, 5.5vw, 42px)',
-                        fontWeight: 800,
-                        marginBottom: 14,
-                        color: '#0f172a',
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        letterSpacing: '-0.03em',
-                        wordBreak: 'break-word',
-                        lineHeight: 1.2,
-                    }}>
-                        End-to-End Automated <span style={{
-                            background: 'linear-gradient(135deg, #2563eb, #7c3aed)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                        }}>Workflow</span>
-                    </h2>
-                    <p style={{
-                        color: '#64748b',
-                        maxWidth: 520,
-                        margin: '0 auto',
-                        fontSize: 'clamp(14.5px, 2.5vw, 17px)',
-                        lineHeight: 1.65,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif"
-                    }}>
-                        From analyzer reading to patient WhatsApp delivery — fully automated, human-verified, and dispatched in minutes.
-                    </p>
-                </div>
 
-                {/* Steps Mapping */}
-                <div style={{ maxWidth: 760, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
-                    {steps.map((step, i) => (
-                        <div
-                            key={step.number}
-                            className="workflow-step"
-                            style={{
-                                display: 'flex',
-                                gap: 'clamp(14px, 3.5vw, 22px)',
-                                alignItems: 'flex-start',
-                                position: 'relative',
-                                width: '100%',
-                                boxSizing: 'border-box'
-                            }}
-                        >
-                            {/* Left: Icon & Line */}
-                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
-                                <div className="step-icon-box" style={{
-                                    width: 'clamp(44px, 9vw, 54px)',
-                                    height: 'clamp(44px, 9vw, 54px)',
-                                    borderRadius: 14,
-                                    background: '#ffffff',
-                                    border: '1.5px solid #e2e8f0',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    color: '#2563eb',
-                                    flexDirection: 'column',
-                                    gap: 2,
-                                    boxShadow: '0 4px 12px rgba(15,23,42,0.04)',
-                                    transition: 'all 0.25s ease',
-                                    zIndex: 2,
-                                    position: 'relative'
-                                }}>
-                                    <span style={{ color: '#94a3b8', fontSize: 'clamp(9px, 2vw, 10px)', fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                    <ol className="workflow-list">
+                        {steps.map((step, i) => (
+                            <li key={step.number} className="workflow-row">
+                                <div className="workflow-rail">
+                                    <div className="workflow-badge font-mono-meta">
                                         {step.number}
-                                    </span>
-                                    {step.icon}
+                                    </div>
+                                    {i < steps.length - 1 && <div className="workflow-line" aria-hidden="true" />}
                                 </div>
 
-                                {/* Vertical Connecting Line */}
-                                {i < steps.length - 1 && (
-                                    <div className="connecting-line" style={{
-                                        width: 2,
-                                        height: 'clamp(32px, 8vw, 48px)',
-                                        background: 'linear-gradient(to bottom, #cbd5e1, rgba(203,213,225,0.25))',
-                                        margin: '6px 0',
-                                        borderRadius: 2,
-                                    }} />
-                                )}
-                            </div>
-
-                            {/* Right: Text Content */}
-                            <div className="step-content" style={{
-                                padding: 'clamp(2px, 1vw, 8px) 0 32px 0',
-                                flex: 1,
-                                minWidth: 0,
-                                transition: 'transform 0.25s ease',
-                            }}>
-                                <h3 style={{
-                                    fontSize: 'clamp(16px, 4vw, 19px)',
-                                    fontWeight: 700,
-                                    marginBottom: 6,
-                                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                    color: '#0f172a',
-                                    wordBreak: 'break-word',
-                                    letterSpacing: '-0.02em',
-                                }}>
-                                    {step.title}
-                                </h3>
-                                <p style={{
-                                    color: '#64748b',
-                                    fontSize: 'clamp(13.5px, 2.5vw, 15px)',
-                                    lineHeight: 1.65,
-                                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                    margin: 0,
-                                }}>
-                                    {step.desc}
-                                </p>
-                            </div>
-                        </div>
-                    ))}
+                                <div className="workflow-card">
+                                    <div className="workflow-card-head">
+                                        <span className="workflow-icon">{step.icon}</span>
+                                        <h3 className="workflow-title">{step.title}</h3>
+                                    </div>
+                                    <p className="workflow-desc">{step.desc}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </div>
 
-            <style dangerouslySetInnerHTML={{
-                __html: `
-                .workflow-step:hover .step-icon-box {
-                    border-color: #93c5fd !important;
-                    box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.2) !important;
-                    transform: translateY(-2px);
+            <style>{`
+                .workflow-layout {
+                    display: grid;
+                    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.38fr);
+                    gap: 48px;
+                    align-items: start;
                 }
-                .workflow-step:hover .step-content {
-                    transform: translateX(3px);
+                .workflow-intro {
+                    position: sticky;
+                    top: 88px;
                 }
-
-                @media (max-width: 768px) {
-                    .workflow-section { padding: 56px 16px !important; }
-                    .workflow-step:hover .step-content { transform: none; } 
+                @media (max-width: 960px) {
+                    .workflow-layout {
+                        grid-template-columns: 1fr;
+                        gap: 8px;
+                    }
+                    .workflow-intro {
+                        position: static;
+                    }
                 }
-            `}} />
+                .workflow-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+                .workflow-row {
+                    display: grid;
+                    grid-template-columns: 44px minmax(0, 1fr);
+                    gap: 16px;
+                    align-items: stretch;
+                }
+                .workflow-rail {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                }
+                .workflow-badge {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 10px;
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-strong);
+                    color: var(--brand-navy);
+                    font-size: 13px;
+                    font-weight: 500;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                .workflow-line {
+                    width: 1px;
+                    flex: 1;
+                    min-height: 20px;
+                    background: var(--border-hairline);
+                    margin: 6px 0;
+                }
+                .workflow-card {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border-hairline);
+                    border-radius: 12px;
+                    padding: 20px 24px;
+                    margin-bottom: 16px;
+                    box-shadow: var(--shadow-sm);
+                }
+                .workflow-row:last-child .workflow-card {
+                    margin-bottom: 0;
+                }
+                .workflow-card-head {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-bottom: 6px;
+                }
+                .workflow-icon {
+                    color: var(--accent-ink);
+                    display: inline-flex;
+                    flex-shrink: 0;
+                }
+                .workflow-title {
+                    font-size: 16.5px;
+                    font-weight: 500;
+                    color: var(--text-primary);
+                }
+                .workflow-desc {
+                    font-size: 14px;
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                    margin: 0;
+                }
+            `}</style>
         </section>
     )
 }
