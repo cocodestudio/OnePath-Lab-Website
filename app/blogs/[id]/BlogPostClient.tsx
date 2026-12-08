@@ -206,7 +206,14 @@ export default function BlogPostClient({
 
                         <div
                             className="blog-article-body"
-                            dangerouslySetInnerHTML={{ __html: blog.content || blog.excerpt || '' }}
+                            dangerouslySetInnerHTML={{
+                                __html: String(blog.content || blog.excerpt || '')
+                                    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+                                    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+                                    .replace(/<(?:object|embed|svg|math|form|meta)\b[^>]*>(?:[\s\S]*?<\/(?:object|embed|svg|math|form)>)?/gi, '')
+                                    .replace(/[\s/\\"'`]+on[a-zA-Z0-9_]+\s*=\s*(?:'[^']*'|"[^"]*"|`[^`]*`|[^\s>]+)/gi, '')
+                                    .replace(/(href|src|xlink:href|action)\s*=\s*(['"]?)\s*(?:&#?\w+;|\s)*(?:javascript|vbscript):/gi, '$1=$2about:blank#blocked:')
+                            }}
                         />
 
                         {/* Editorial Sign-off */}
