@@ -6,8 +6,8 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, Server } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'LIS Analyzer Integration & Bi-directional Machine Interfacing Software | OnePath Lab',
-    description: 'Pathology software with machine interface for 200+ hematology, biochemistry, and immunoassay analyzers (Sysmex, Mindray, Erba, Roche, Abbott). Automated LIS software with bidirectional ASTM/HL7 interfacing and 0% transcription errors.',
+    title: 'LIS Analyzer Integration & Machine Bridge | OnePath Lab',
+    description: 'Bi-directional machine interfacing LIS for 200+ Sysmex, Mindray, Erba, Roche & Abbott analyzers over ASTM/HL7 with zero manual typing.',
     keywords: [
         'pathology software with machine interface',
         'LIS analyzer integration software',

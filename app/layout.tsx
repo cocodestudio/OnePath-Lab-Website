@@ -23,8 +23,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'OnePath Lab | Best Pathology Lab Software & Cloud LIS Software in India',
-  description: "India's cloud Pathology Lab Software & Laboratory Information System (LIS/LIMS) for diagnostic centres. Bi-directional analyzer interfacing (200+ models), barcode sample tracking, billing, ABDM/ABHA M1 integration, NABL audit trails, and automated WhatsApp PDF reports from ₹499/month.",
+  title: 'Pathology Lab Software & Cloud LIS in India | OnePath Lab',
+  description: "Cloud pathology lab software & LIS in India: 200+ analyzer interfacing, barcode tracking, billing, ABDM M1 & WhatsApp PDF reports from ₹499/month.",
   keywords: [
     'pathology lab software',
     'pathology laboratory software',

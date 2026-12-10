@@ -6,8 +6,8 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, Wallet, CreditCard, ScanBarcode } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'B2B Pathology Lab Management & Collection Centre Software | OnePath Lab',
-    description: 'B2B pathology lab management software and collection centre LIS in India. Manage multi-branch labs, satellite collection centres, outsourcing, tiered rate lists, and prepaid partner wallets with deduct-and-print control.',
+    title: 'B2B Pathology & Collection Centre Software | OnePath Lab',
+    description: 'Manage B2B pathology franchises & collection centres with prepaid deduct-and-print wallets, tiered rate lists & barcoded sample tracking.',
     keywords: [
         'B2B pathology lab management software',
         'collection centre management software',

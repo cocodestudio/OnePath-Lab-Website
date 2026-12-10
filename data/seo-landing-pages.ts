@@ -4,9 +4,9 @@ export const seoLandingPages: Record<string, SeoLandingPageConfig> = {
     'small-lab-software': {
         slug: '/small-lab-software',
         breadcrumbName: 'Small Lab & Single-Doctor Software',
-        metaTitle: 'Pathology Software for Small Lab & Single Doctor Diagnostic Centre | OnePath Lab',
+        metaTitle: 'Pathology Software for Small Labs India | OnePath Lab',
         metaDescription:
-            'Affordable cloud pathology software for small labs and single-doctor diagnostic centres in India. Starting at ₹499/month (₹5,999/year) with zero setup fee, billing, barcode tracking, WhatsApp reports, and 7-day free trial.',
+            'Affordable pathology software for small labs & single-doctor centres from ₹499/month. Zero setup fee, cloud backup, billing & 7-day free trial.',
         keywords: [
             'pathology software for small lab',
             'lab software for small diagnostic centre',
@@ -138,9 +138,9 @@ export const seoLandingPages: Record<string, SeoLandingPageConfig> = {
     'barcode-sample-tracking': {
         slug: '/barcode-sample-tracking',
         breadcrumbName: 'Barcode & Sample Tracking',
-        metaTitle: 'Pathology Barcode & Laboratory Sample Tracking Software | OnePath Lab LIS',
+        metaTitle: 'Lab Barcode & Sample Tracking Software | OnePath Lab',
         metaDescription:
-            'Eliminate sample identification errors and delayed reports with OnePath barcode sample management, sample accessioning, vial tracking, and laboratory TAT monitoring software.',
+            'Pathology software with barcode stickers, vial accessioning, sample tracking & real-time laboratory TAT monitoring to stop sample mix-ups.',
         keywords: [
             'pathology software with barcode',
             'barcode sample management software',
@@ -261,9 +261,9 @@ export const seoLandingPages: Record<string, SeoLandingPageConfig> = {
     'lab-billing-referral': {
         slug: '/lab-billing-referral',
         breadcrumbName: 'Billing & Doctor Referral Portal',
-        metaTitle: 'Pathology Billing Software & Doctor Referral Commission LIS | OnePath Lab',
+        metaTitle: 'Pathology Billing & Doctor Referral LIS | OnePath Lab',
         metaDescription:
-            'Fast pathology billing software, GST invoicing, Cash/UPI counter tally, patient dues ledger, and automated doctor referral commission management with a dedicated Doctor Portal.',
+            'Fast pathology billing software with Cash/UPI split tally, patient dues ledger, Doctor Portal & automated referral commission calculation.',
         keywords: [
             'pathology billing software',
             'lab billing software',
@@ -385,9 +385,9 @@ export const seoLandingPages: Record<string, SeoLandingPageConfig> = {
     'nabl-qc-compliance': {
         slug: '/nabl-qc-compliance',
         breadcrumbName: 'NABL QC, Audit Trail & Inventory',
-        metaTitle: 'NABL Compliant LIS Software India | Quality Control, Audit Trail & Reagent Stock - OnePath',
+        metaTitle: 'NABL Compliant LIS, QC & Audit Software | OnePath Lab',
         metaDescription:
-            'NABL ISO 15189 compliant LIS software in India with immutable pathology audit trails, digital pathologist signatures, QC workflows, and reagent inventory & expiry management.',
+            'NABL ISO 15189 compliant LIS software in India with immutable audit trails, digital pathologist signatures, QC logs & reagent expiry alerts.',
         keywords: [
             'NABL laboratory management software',
             'NABL compliant LIS software India',
@@ -509,9 +509,9 @@ export const seoLandingPages: Record<string, SeoLandingPageConfig> = {
     'multi-branch-hospital-lis': {
         slug: '/multi-branch-hospital-lis',
         breadcrumbName: 'Multi-Branch & Hospital LIS',
-        metaTitle: 'Multi-Branch Pathology & Hospital LIS Software | Diagnostic Chain ERP - OnePath',
+        metaTitle: 'Multi-Branch & Hospital LIS Software | OnePath Lab',
         metaDescription:
-            'Multi-location pathology lab management software, diagnostic chain ERP, hospital LIS software, and outsourcing management with real-time branch dashboards and analytics.',
+            'Multi-location pathology software, hospital LIS & diagnostic chain ERP with outsourced test tracking and live branch MIS dashboards.',
         keywords: [
             'multi branch pathology software',
             'multi location lab management software',
@@ -637,9 +637,9 @@ export const seoLandingPages: Record<string, SeoLandingPageConfig> = {
     'pathology-lab-ka-software': {
         slug: '/pathology-lab-ka-software',
         breadcrumbName: 'Pathology Lab Ka Software (Hindi/Hinglish)',
-        metaTitle: 'Pathology Lab Ka Software | Report Banane, Billing & Price Guide India - OnePath Lab',
+        metaTitle: 'Pathology Lab Ka Software & Price India | OnePath Lab',
         metaDescription:
-            'Best pathology lab ka software India me: blood test report banane ka software, lab billing software, barcode & WhatsApp report bhejne ki suvidha ₹499/month se shuru. Free 7-day demo lein.',
+            'Best pathology lab ka software India me: blood test report, lab billing, barcode aur WhatsApp PDF ₹499/month se shuru. 7-day free trial lein.',
         keywords: [
             'pathology lab ka software',
             'pathology software kitne ka hai',

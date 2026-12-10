@@ -6,8 +6,8 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { Check, ArrowRight, Mail, Phone } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Pathology Lab Software Price in India | LIS & LIMS Plans from ₹499/mo - OnePath Lab',
-    description: 'Transparent pathology lab software price in India with zero setup fees. 6-Month Plan at ₹3,999 (₹666/mo), 1-Year Plan at ₹5,999 (₹499/mo — under ₹500/month), and Enterprise plans. Includes analyzer interfacing, WhatsApp reports, ABDM M1, and a 7-day free trial.',
+    title: 'Pathology Lab Software Price in India | OnePath Lab',
+    description: 'Transparent pathology lab software pricing in India: ₹3,999/6 mo or ₹5,999/year (₹499/mo). Zero setup fee, analyzer sync & 7-day free trial.',
     keywords: [
         'pathology lab software price',
         'pathology software price in India',

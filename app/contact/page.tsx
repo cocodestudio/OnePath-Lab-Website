@@ -6,8 +6,8 @@ import { PageHero, SectionHeader } from '../components/PagePrimitives'
 import { Mail, Phone, MapPin, MessageCircle, Clock, Check, Headphones, Settings, UserCog } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Contact Sales & 24/7 Technical Support | OnePath Lab LIS',
-    description: 'Get in touch with OnePath Lab. Connect with our dedicated sales & clinical onboarding engineers via WhatsApp, call (+91 9045757272), or email. 24/7 emergency support for active diagnostic laboratories.',
+    title: 'Contact Sales & 24/7 LIS Support | OnePath Lab',
+    description: 'Contact OnePath Lab sales and LIS onboarding engineers on WhatsApp, phone (+91 9045757272), or email for 24/7 pathology lab support.',
     alternates: {
         canonical: 'https://onepathlab.com/contact',
     },

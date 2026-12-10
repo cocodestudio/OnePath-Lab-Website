@@ -6,8 +6,8 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, Send, QrCode, FileText } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Pathology Software with WhatsApp Reports & QR Verification | OnePath Cloud LIS',
-    description: 'Automatic lab report software with WhatsApp integration. Deliver digitally signed diagnostic PDF reports directly to patient and doctor WhatsApp in 4 seconds with QR verification and patient portal access.',
+    title: 'Pathology Software with WhatsApp Reports | OnePath Lab',
+    description: 'Automatic lab report software with WhatsApp integration. Send digitally signed diagnostic PDFs with QR verification in 4 seconds.',
     keywords: [
         'pathology software with WhatsApp integration',
         'lab software with WhatsApp reports',

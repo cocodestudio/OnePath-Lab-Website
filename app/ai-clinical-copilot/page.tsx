@@ -6,8 +6,8 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, Activity, ShieldAlert, TrendingUp, AlertTriangle, FileText, Cpu } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Dual AI Clinical Copilot for Pathology Labs | Auto-Impressions & Delta Checks | OnePath',
-    description: 'Next-gen Dual Gemini + Groq AI Clinical Copilot for diagnostic laboratories. Generates instant clinical impressions, calculates patient delta checks against past history, and warns of critical panic values.',
+    title: 'Dual AI Clinical Copilot for Pathology | OnePath Lab',
+    description: 'AI pathology software with Gemini & Groq clinical copilot for automated impressions, historical patient delta checks & panic value alerts.',
     keywords: [
         'AI pathology software',
         'AI clinical copilot LIS',

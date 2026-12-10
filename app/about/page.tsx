@@ -15,8 +15,8 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'About OnePath Lab | Mission, Leadership & Cloud Pathology Story',
-    description: 'Learn how OnePath Lab is modernizing Indian diagnostics with AI-powered, ABDM-certified cloud LIS software. Founded by healthcare engineers and pathologists in Ludhiana, Punjab.',
+    title: 'About OnePath Lab | Cloud Pathology Software Team India',
+    description: 'OnePath Lab builds ABDM-certified cloud LIS software in Ludhiana, India for 200+ diagnostic centres, pathologists & lab technicians.',
     keywords: [
         'about onepath lab',
         'pathology software company india',

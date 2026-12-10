@@ -17,8 +17,8 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Why OnePath? Best Cloud Pathology Lab Software vs Legacy Desktop LIMS in India',
-    description: 'Compare OnePath Cloud Pathology Lab Software vs offline desktop LIMS. Built for pathologists, technicians, and NABL labs with 0% typing errors, 200+ analyzer sync, ABDM M1 certification, and 99.9% cloud uptime.',
+    title: 'Why OnePath? Cloud LIS vs Desktop LIMS | OnePath Lab',
+    description: 'Compare OnePath Cloud Pathology Software vs offline desktop LIMS. Zero typing errors, 200+ analyzer sync, ABDM M1 & 99.9% AWS Mumbai uptime.',
     keywords: [
         'best pathology lab software in India',
         'cloud based pathology software',

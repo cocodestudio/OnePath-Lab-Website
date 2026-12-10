@@ -5,8 +5,8 @@ import BlogsClient from './BlogsClient'
 import LabProblemGuides from '../components/LabProblemGuides'
 
 export const metadata: Metadata = {
-    title: 'Pathology Lab Guides, Problem Playbooks & LIS Insights Blog | OnePath Lab',
-    description: 'Clinical articles, pathology software guides for small labs, analyzer interfacing tutorials, NABL ISO 15189 checklists, barcode sample tracking, and diagnostic lab management strategies.',
+    title: 'Pathology Lab Guides & LIS Insights Blog | OnePath Lab',
+    description: 'Practical pathology lab software guides, analyzer interfacing tutorials, NABL ISO 15189 checklists & diagnostic workflow playbooks for India.',
     keywords: [
         'pathology lab software guides',
         'pathology software for small lab',

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Best LIS & LIMS Software in India | Pathology Laboratory Management System - OnePath Lab',
+  title: 'Best LIS & LIMS Software in India | OnePath Lab',
   description:
-    'OnePath Lab is India’s cloud Laboratory Information System (LIS/LIMS) for clinical pathology labs, diagnostic centres, and hospital chains. Features bi-directional analyzer interfacing (ASTM/HL7), barcode sample tracking, WhatsApp report delivery, NABL ISO 15189 audit trails, and lab billing.',
+    'NABL compliant cloud LIS & LIMS software for Indian diagnostic centres. 200+ analyzer interfacing, barcode tracking, billing & WhatsApp reports.',
   keywords: [
     'LIS software',
     'LIS software India',

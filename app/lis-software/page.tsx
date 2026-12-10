@@ -27,8 +27,8 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Best Cloud LIS Software in India | Laboratory Information System | OnePath Lab',
-    description: 'Modern, NABL ISO 15189 compliant cloud LIS software for diagnostic and pathology labs. Bi-directional machine interfacing for 200+ analyzers, WhatsApp report delivery, multi-branch control & DPDP compliance.',
+    title: 'Best LIS & LIMS Software in India | OnePath Lab',
+    description: 'NABL compliant cloud LIS & LIMS software for Indian diagnostic centres. 200+ analyzer interfacing, barcode tracking, billing & WhatsApp reports.',
     alternates: {
         canonical: 'https://onepathlab.com/lis-software',
     },

@@ -217,9 +217,43 @@ test('critical SEO files remain present and populated', () => {
   for (const key of seoSlugs.map((s) => s.slice(1))) {
     const cfg = seoPages.seoLandingPages[key]
     assert.ok(cfg, `Missing SEO landing page config for ${key}`)
-    assert.ok(cfg.metaTitle.length >= 30, `${key} metaTitle too short`)
-    assert.ok(cfg.metaDescription.length >= 80, `${key} metaDescription too short`)
+    assert.ok(cfg.metaTitle.length >= 35 && cfg.metaTitle.length <= 65, `${key} metaTitle (${cfg.metaTitle.length}) must be 35-65 chars`)
+    assert.ok(cfg.metaDescription.length >= 110 && cfg.metaDescription.length <= 160, `${key} metaDescription (${cfg.metaDescription.length}) must be 110-160 chars`)
     assert.ok(Array.isArray(cfg.faqs) && cfg.faqs.length >= 3, `${key} must define at least 3 FAQs`)
+  }
+})
+
+test('all static page metadata titles and descriptions satisfy Bing and Google length limits', () => {
+  const metadataFiles = [
+    'app/layout.tsx',
+    'app/lis-software/layout.tsx',
+    'app/lis-software/page.tsx',
+    'app/pricing/page.tsx',
+    'app/trial/page.tsx',
+    'app/whatsapp-reports/page.tsx',
+    'app/machine-interfacing/page.tsx',
+    'app/abdm-abha/page.tsx',
+    'app/b2b-franchise/page.tsx',
+    'app/ai-clinical-copilot/page.tsx',
+    'app/why-onepath/page.tsx',
+    'app/blogs/page.tsx',
+    'app/about/page.tsx',
+    'app/contact/page.tsx',
+  ]
+
+  for (const rel of metadataFiles) {
+    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    const metaMatch = content.match(/export const metadata:\s*Metadata\s*=\s*\{[\s\S]*?(?=\n\s*openGraph:|\n\s*keywords:|\n\s*authors:|\n\s*alternates:)/)
+    assert.ok(metaMatch, `${rel} must define top-level metadata title and description`)
+    const block = metaMatch[0]
+    const titleMatch = block.match(/title:\s*(['"`])([\s\S]*?)\1/)
+    const descMatch = block.match(/description:\s*\r?\n?\s*(['"`])([\s\S]*?)\1/)
+    assert.ok(titleMatch, `${rel} missing top-level metadata title`)
+    assert.ok(descMatch, `${rel} missing top-level metadata description`)
+    const tLen = titleMatch[2].length
+    const dLen = descMatch[2].length
+    assert.ok(tLen >= 35 && tLen <= 65, `${rel} title length ${tLen} out of 35-65 range`)
+    assert.ok(dLen >= 110 && dLen <= 160, `${rel} description length ${dLen} out of 110-160 range`)
   }
 })
 

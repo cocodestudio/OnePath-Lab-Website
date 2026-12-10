@@ -6,8 +6,8 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, HeartPulse, Database, Zap } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'ABDM Compliant Laboratory Software India & ABHA Integrated LIS | OnePath Lab',
-    description: 'Diagnostic lab software with ABDM integration and ABHA M1 certification in India. Generate ABHA IDs via Aadhaar/Mobile OTP, sync FHIR diagnostic records to National Health Locker, and claim Govt DHIS cash incentives.',
+    title: 'ABDM & ABHA Integrated LIS Software India | OnePath Lab',
+    description: 'ABDM M1 certified pathology lab software in India. Generate ABHA IDs via OTP, sync Health Locker FHIR records & track Govt DHIS payouts.',
     keywords: [
         'diagnostic lab software with ABDM integration',
         'LIS software with ABHA integration',
