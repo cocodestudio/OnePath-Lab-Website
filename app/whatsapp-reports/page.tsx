@@ -6,16 +6,18 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, Send, QrCode, FileText } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Automated WhatsApp Lab Reports & Dynamic QR Verification | OnePath Cloud LIS',
-    description: 'Deliver tamper-proof diagnostic PDF reports directly to patient and doctor WhatsApp in 4 seconds. Features dynamic authenticity QR codes, doctor digital signatures, and 98% patient open rates.',
+    title: 'Pathology Software with WhatsApp Reports & QR Verification | OnePath Cloud LIS',
+    description: 'Automatic lab report software with WhatsApp integration. Deliver digitally signed diagnostic PDF reports directly to patient and doctor WhatsApp in 4 seconds with QR verification and patient portal access.',
     keywords: [
+        'pathology software with WhatsApp integration',
+        'lab software with WhatsApp reports',
+        'pathology report generation software',
+        'automatic lab report software',
+        'pathology software with digital signature',
+        'pathology software with patient portal',
+        'lab software with patient WhatsApp delivery',
         'whatsapp lab reports',
-        'automated whatsapp pdf pathology',
-        'digital signature pathology report',
         'QR code report verification',
-        'official whatsapp business api LIS',
-        'instant lab report delivery',
-        'pathology whatsapp software',
     ],
     alternates: {
         canonical: 'https://onepathlab.com/whatsapp-reports',
@@ -112,8 +114,8 @@ export default function WhatsappReportsPage() {
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
                 <PageHero
                     eyebrow="Official Meta WhatsApp Business API"
-                    title="WhatsApp PDF reports with dynamic QR verification"
-                    subtitle="Send pathologist-signed diagnostic PDFs straight to patient and referring doctor WhatsApp in under 4 seconds, cutting pre-printed paper stationery costs."
+                    title="Pathology report software with WhatsApp integration & QR verification"
+                    subtitle="Automatic lab report generation and WhatsApp delivery in under 4 seconds. Send pathologist-signed diagnostic PDFs straight to patients and referring doctors while cutting stationery costs."
                     actions={
                         <>
                             <Link href="/trial" className="btn-primary">

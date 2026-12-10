@@ -17,17 +17,17 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Why OnePath Lab LIS? | Cloud Pathology Software vs Legacy Desktop LIMS',
-    description: 'Discover why 200+ NABL & ISO accredited pathology labs across India switched from offline legacy LIMS to OnePath Cloud LIS. 0% typing error, bi-directional analyzer sync, ABDM M1 certified, and 99.99% uptime.',
+    title: 'Why OnePath? Best Cloud Pathology Lab Software vs Legacy Desktop LIMS in India',
+    description: 'Compare OnePath Cloud Pathology Lab Software vs offline desktop LIMS. Built for pathologists, technicians, and NABL labs with 0% typing errors, 200+ analyzer sync, ABDM M1 certification, and 99.9% cloud uptime.',
     keywords: [
-        'why onepath lab',
+        'best pathology lab software in India',
+        'cloud based pathology software',
+        'online pathology lab software',
+        'pathology software for pathologists',
+        'laboratory software for technicians',
         'cloud lis vs offline lims',
-        'pathology lab software comparison',
-        'best pathology software india',
         'nabl compliant lis software',
         'abdm certified lis software',
-        'machine interfacing pathology software',
-        'affordable pathology lims',
     ],
     alternates: {
         canonical: 'https://onepathlab.com/why-onepath',

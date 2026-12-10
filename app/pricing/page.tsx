@@ -6,17 +6,21 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { Check, ArrowRight, Mail, Phone } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'OnePath Lab LIS Pricing & Plans | Transparent B2B Pathology Software Rates',
-    description: 'Transparent, affordable pricing for diagnostic labs. 6-Month Plan at ₹3,999 total (₹666/mo), 1-Year Plan at ₹5,999 total (₹499/mo), and Custom Enterprise Plans for multi-year hospital chains. 7-day free trial, no credit card required.',
+    title: 'Pathology Lab Software Price in India | LIS & LIMS Plans from ₹499/mo - OnePath Lab',
+    description: 'Transparent pathology lab software price in India with zero setup fees. 6-Month Plan at ₹3,999 (₹666/mo), 1-Year Plan at ₹5,999 (₹499/mo — under ₹500/month), and Enterprise plans. Includes analyzer interfacing, WhatsApp reports, ABDM M1, and a 7-day free trial.',
     keywords: [
-        'pathology software pricing',
-        'LIS software cost india',
-        'lims pricing',
-        'onepath lab plans',
-        'affordable pathology software',
-        'laboratory software subscription',
-        'enterprise hospital LIS',
-        'multi year pathology software licensing',
+        'pathology lab software price',
+        'pathology software price in India',
+        'pathology lab software price in India',
+        'LIS software price in India',
+        'LIMS software price in India',
+        'diagnostic centre software price',
+        'pathology software monthly pricing',
+        'pathology software annual price',
+        'pathology software under 500 rupees',
+        'pathology software with no setup fee',
+        'affordable pathology software India',
+        'laboratory software subscription plans',
     ],
     alternates: {
         canonical: 'https://onepathlab.com/pricing',
@@ -38,8 +42,12 @@ export const metadata: Metadata = {
 
 const pricingFaqs = [
     {
-        q: 'Are there any hidden costs or per-test royalties?',
-        a: 'Zero. Unlike vendors who charge per patient or per report, OnePath uses a flat subscription fee whether your lab registers 50 or 5,000 patients per day.',
+        q: 'What is the pathology lab software price in India with OnePath Lab?',
+        a: 'OnePath offers two standard subscription plans with zero setup fees: 6-Month Growth at ₹3,999 total (₹666/month) and 1-Year Pro at ₹5,999 total (₹499/month effective, under ₹500/month). Multi-branch hospital chains can request custom multi-year enterprise pricing.',
+    },
+    {
+        q: 'Are there any hidden costs, setup fees, or per-test royalties?',
+        a: 'Zero. Unlike vendors who charge setup fees, per-patient fees, or per-report royalties, OnePath uses a flat subscription fee whether your lab registers 50 or 5,000 patients per day.',
     },
     {
         q: 'Do you charge extra for connecting lab analyzers?',
@@ -157,9 +165,9 @@ export default function PricingPage() {
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
                 <PageHero
                     eyebrow="Predictable subscription pricing · Zero setup fees"
-                    title="Straightforward plans for diagnostic labs of every size"
-                    subtitle="Start with a full-access 7-day trial. No credit card required, no per-patient royalties, and free migration from your existing database."
-                    badges={['Unlimited patients & tests', '200+ analyzers included', 'ABDM M1 certified']}
+                    title="Pathology lab software pricing in India, starting at ₹499/month"
+                    subtitle="Compare our 6-month (₹3,999), 1-year (₹5,999 — under ₹500/month), and Enterprise LIS plans. Zero setup fee, no per-patient royalties, and free 7-day trial."
+                    badges={['Unlimited patients & tests', '200+ analyzers included', 'ABDM M1 certified', 'No setup fee']}
                 />
 
                 {/* Plans Grid with Aligned Price Baselines */}

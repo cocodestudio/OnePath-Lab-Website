@@ -6,17 +6,19 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, Server } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Bi-directional Machine Interfacing LIS | Connect 200+ Analyzers (Sysmex, Mindray, Erba)',
-    description: 'Connect your laboratory hematology, biochemistry, and immunoassay analyzers directly to OnePath Cloud LIS. Supports 200+ instruments via RS232, TCP/IP, ASTM, and HL7 with 0% transcription errors.',
+    title: 'LIS Analyzer Integration & Bi-directional Machine Interfacing Software | OnePath Lab',
+    description: 'Pathology software with machine interface for 200+ hematology, biochemistry, and immunoassay analyzers (Sysmex, Mindray, Erba, Roche, Abbott). Automated LIS software with bidirectional ASTM/HL7 interfacing and 0% transcription errors.',
     keywords: [
+        'pathology software with machine interface',
+        'LIS analyzer integration software',
+        'laboratory instrument integration software',
+        'bidirectional analyzer interfacing software',
+        'analyzer integration LIS software',
+        'automated LIS software',
         'machine interfacing LIS',
-        'bi-directional analyzer interfacing',
         'sysmex LIS integration',
         'mindray machine interface pathology',
         'erba chem analyzer LIS',
-        'ASTM E1381 LIS',
-        'HL7 laboratory interface',
-        'automated lab test results transfer',
     ],
     alternates: {
         canonical: 'https://onepathlab.com/machine-interfacing',
@@ -134,9 +136,9 @@ export default function MachineInterfacingPage() {
             <Navbar />
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
                 <PageHero
-                    eyebrow="ASTM & HL7 middleware"
-                    title="Direct analyzer interfacing with zero manual typing"
-                    subtitle="Connect hematology, biochemistry, immunoassay, and electrolyte instruments straight to OnePath Cloud LIS over RS232 serial or LAN TCP/IP."
+                    eyebrow="ASTM & HL7 analyzer integration middleware"
+                    title="Bi-directional LIS analyzer integration & machine interfacing"
+                    subtitle="Connect 200+ hematology, biochemistry, immunoassay, and electrolyte instruments straight to OnePath automated LIS software over RS232 serial or LAN TCP/IP with zero manual typing."
                     actions={
                         <>
                             <Link href="/trial" className="btn-primary">

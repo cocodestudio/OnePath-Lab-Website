@@ -27,5 +27,21 @@ export const faqsData: FAQItem[] = [
     {
         question: "How does the 7-Day Free Trial work? Are there setup fees?",
         answer: "You get full, unrestricted access to the complete OnePath Lab LIS suite for 7 days. No credit card is required, and there are zero setup fees. You can register patients, test machine interfacing, customize letterheads, and dispatch WhatsApp reports immediately upon signing up."
+    },
+    {
+        question: "What is the pathology lab software price in India for OnePath Lab?",
+        answer: "OnePath Lab offers transparent subscription pricing with zero setup fees: ₹3,999 total for 6 months (₹666/month) and ₹5,999 total for 1 year (₹499/month effective — under ₹500/month). All core modules including unlimited patients, billing, barcode tracking, ABDM M1, and analyzer interfacing are included."
+    },
+    {
+        question: "Is OnePath suitable for small pathology labs and single-doctor diagnostic centres?",
+        answer: "Yes. Small and independent pathology labs can start in minutes from any Windows PC, laptop, or tablet without expensive servers. You get fast patient registration, automated lab report generation, GST billing, and WhatsApp report delivery from day one."
+    },
+    {
+        question: "Does it include pathology billing, barcode tracking, and doctor referral commission?",
+        answer: "Yes. Every registration supports instant barcode tube labels, Cash/UPI split billing, patient dues tracking, and automated referring doctor commission ledgers with a dedicated Doctor Portal."
+    },
+    {
+        question: "Can Indian lab technicians use OnePath easily without heavy IT training?",
+        answer: "Yes. OnePath is designed for Indian pathology receptionists, technicians, and pathologists with simple workflows, pre-loaded test masters, Hindi/English onboarding support over WhatsApp and phone, and free data migration within 24 hours."
     }
 ]

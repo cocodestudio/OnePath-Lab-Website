@@ -23,20 +23,25 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'OnePath Lab | Cloud LIS & Pathology Lab Software in India (ABDM Ready)',
-  description: "Cloud Laboratory Information System (LIS) for Indian pathology labs and diagnostic centers. Bi-directional machine interfacing for 200+ analyzers, ABDM/ABHA M1 sync, dual AI clinical copilot, automated WhatsApp PDF reports, and prepaid B2B franchise billing. Start a 7-day free trial.",
+  title: 'OnePath Lab | Best Pathology Lab Software & Cloud LIS Software in India',
+  description: "India's cloud Pathology Lab Software & Laboratory Information System (LIS/LIMS) for diagnostic centres. Bi-directional analyzer interfacing (200+ models), barcode sample tracking, billing, ABDM/ABHA M1 integration, NABL audit trails, and automated WhatsApp PDF reports from ₹499/month.",
   keywords: [
-    'Pathology Lab Software',
-    'Best LIS Software India',
-    'Laboratory Information System Software',
-    'Cloud Pathology Software',
-    'ABDM LIS Software',
-    'ABHA Integrated Lab Software',
-    'NABL Lab Software',
-    'Pathology Software with WhatsApp',
-    'Bi-directional Analyzer Interfacing Software',
-    'Diagnostic Lab Management Software',
-    'LIS Software Free Trial India'
+    'pathology lab software',
+    'pathology laboratory software',
+    'diagnostic lab software',
+    'diagnostic centre software',
+    'LIS software India',
+    'LIMS software India',
+    'laboratory information system',
+    'cloud based pathology software',
+    'best pathology lab software in India',
+    'pathology billing software',
+    'pathology software with WhatsApp integration',
+    'pathology software with barcode',
+    'ABDM compliant laboratory software India',
+    'NABL compliant LIS software India',
+    'pathology lab software price in India',
+    'LIS software free trial'
   ],
   authors: [{ name: 'OnePath Lab Technologies' }],
   creator: 'OnePath Lab',
@@ -91,7 +96,7 @@ const jsonLd = {
       operatingSystem: 'Cloud, Web, Windows, Android, iOS',
       applicationCategory: 'HealthCareApplication',
       applicationSubCategory: 'Laboratory Information System (LIS)',
-      description: 'Cloud Laboratory Information System (LIS) for Indian pathology and diagnostic labs with analyzer interfacing and ABDM integration.',
+      description: 'Cloud Pathology Lab Software and Laboratory Information System (LIS/LIMS) for Indian diagnostic centres with analyzer interfacing, barcode tracking, billing, and ABDM integration.',
       url: 'https://onepathlab.com',
       offers: {
         '@type': 'Offer',

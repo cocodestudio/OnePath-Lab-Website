@@ -4,10 +4,13 @@ import Footer from '../components/Footer'
 import TrialForm from './TrialForm'
 
 export const metadata: Metadata = {
-  title: 'Start 7-Day Free Trial | OnePath Lab Cloud LIS (No Credit Card Required)',
-  description: 'Instant full access to OnePath Lab Cloud LIS for 7 days. Features 200+ analyzer machine interfacing, ABDM/ABHA M1 sync, dual AI clinical copilot, and automated WhatsApp PDF reports. Zero setup fees.',
+  title: 'Pathology Lab Software Demo & 7-Day Free Trial | OnePath Cloud LIS India',
+  description: 'Book an online pathology lab software demo or start your 7-day LIS software free trial instantly. Zero setup fee, no credit card required — test 200+ analyzer interfacing, barcode tracking, ABDM M1, and WhatsApp PDF reports.',
   keywords: [
+    'pathology software demo',
+    'pathology lab software online demo',
     'LIS software free trial',
+    'pathology software demo free',
     'pathology lab software trial',
     'cloud pathology LIS trial india',
     'diagnostic lab software signup',

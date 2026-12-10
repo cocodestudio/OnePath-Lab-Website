@@ -55,11 +55,11 @@ export default function Hero() {
                         </div>
 
                         <h1 className="hero-headline">
-                            Pathology reporting built for clinical speed
+                            Pathology lab software built for clinical speed
                         </h1>
 
                         <p className="hero-subhead">
-                            OnePath connects lab analyzers over ASTM and HL7, checks deltas against patient history, and dispatches QR-verified PDF reports on WhatsApp.
+                            Cloud LIS and diagnostic lab management software for India. Connect 200+ analyzers over ASTM/HL7, track barcoded samples, automate billing, and send QR-verified PDF reports on WhatsApp.
                         </p>
 
                         <div className="hero-actions">

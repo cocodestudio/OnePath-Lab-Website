@@ -140,9 +140,9 @@ export default function LISSoftware() {
             <Navbar />
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
                 <PageHero
-                    eyebrow="Cloud Laboratory Information System"
-                    title="Complete cloud LIS software for Indian diagnostic labs"
-                    subtitle="Automate patient intake, bi-directional analyzer interfacing, clinical delta checks, NABL audit trails, and instant WhatsApp delivery from one cloud workspace."
+                    eyebrow="Cloud Laboratory Information System (LIS / LIMS)"
+                    title="Complete cloud LIS & LIMS software for Indian diagnostic centres"
+                    subtitle="Automate patient intake, barcode sample tracking, bi-directional analyzer interfacing, pathology billing, clinical delta checks, NABL audit trails, and instant WhatsApp delivery from one cloud workspace."
                     actions={
                         <>
                             <a href="https://lis.onepathlab.com" target="_blank" rel="noreferrer" className="btn-primary">

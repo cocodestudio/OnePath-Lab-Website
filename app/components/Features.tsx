@@ -58,25 +58,25 @@ const operationalCapabilities = [
         icon: <ScanBarcode size={16} strokeWidth={1.5} aria-hidden="true" />,
         title: 'Smart barcode accessioning',
         desc: 'Instant tube barcodes for EDTA, serum, and fluoride vials from intake to disposal.',
-        href: '/lis-software',
+        href: '/barcode-sample-tracking',
     },
     {
         icon: <Users size={16} strokeWidth={1.5} aria-hidden="true" />,
-        title: 'Front-desk reception portal',
-        desc: '30-second intake, cash/UPI billing, token queues, and strict doctor-only report locks.',
-        href: '/lis-software',
+        title: 'Front-desk billing & doctor portal',
+        desc: '30-second intake, cash/UPI billing, doctor commissions, and strict report locks.',
+        href: '/lab-billing-referral',
     },
     {
         icon: <Boxes size={16} strokeWidth={1.5} aria-hidden="true" />,
         title: 'Reagents & cold-chain stock',
         desc: 'Batch tracking, 2–8°C storage logs, low-stock warnings, and expiry alerts.',
-        href: '/lis-software',
+        href: '/nabl-qc-compliance',
     },
     {
         icon: <FileText size={16} strokeWidth={1.5} aria-hidden="true" />,
         title: 'NABL ISO 15189 audit trail',
         desc: 'Immutable user logs, QC sign-offs, and role-based access control.',
-        href: '/why-onepath',
+        href: '/nabl-qc-compliance',
     },
 ]
 

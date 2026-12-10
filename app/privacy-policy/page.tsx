@@ -1,7 +1,7 @@
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { PageHero } from '../components/PagePrimitives'
-import { ShieldCheck, Lock, Eye, Server, AlertCircle, Scale, UserCheck, FileText, Clock } from 'lucide-react'
+import { ShieldCheck, Lock, Eye, Server, AlertCircle, Scale, UserCheck, Clock } from 'lucide-react'
 
 const sections = [
     {
@@ -61,15 +61,6 @@ const sections = [
             { head: 'Right to access & data portability', body: 'Authorized lab administrators can export full clinical histories, patient master lists, test catalogs, and financial ledgers in CSV and PDF formats anytime from Settings > Data Export.' },
             { head: 'Right to rectification & correction', body: 'Inaccurate patient demographics or test parameters can be rectified directly through authorized lab workflows, with revisions logged in immutable audit history.' },
             { head: 'Right to withdraw consent & nominate', body: 'Patients retain the statutory right to withdraw consent for non-essential communications and nominate an individual to exercise their rights under the Act.' },
-        ],
-    },
-    {
-        icon: <FileText size={18} strokeWidth={1.5} aria-hidden="true" />,
-        title: '7. Advertising, cookies & third-party vendors (Google AdSense)',
-        content: [
-            { head: 'Third-party advertising & cookies', body: 'Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this or other websites.' },
-            { head: 'Personalized advertising opt-out', body: 'Users may opt out of personalized advertising by visiting Google Ads Settings (https://www.google.com/settings/ads) or www.aboutads.info.' },
-            { head: 'Zero patient clinical data sharing', body: 'Diagnostic test parameters, medical reports, and protected health information (PHI) are strictly isolated and never shared with advertising partners or ad networks.' },
         ],
     },
 ]

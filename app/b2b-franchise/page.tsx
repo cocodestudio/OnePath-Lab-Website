@@ -6,16 +6,17 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, Wallet, CreditCard, ScanBarcode } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'B2B Franchise & Collection Center LIS | Prepaid Partner Wallet | OnePath Lab',
-    description: 'Scale your diagnostic laboratory network with OnePath B2B Franchise Portal. Multi-branch management, prepaid partner wallet with automated deduct-and-print, tiered B2B rate lists, and live sample tracking.',
+    title: 'B2B Pathology Lab Management & Collection Centre Software | OnePath Lab',
+    description: 'B2B pathology lab management software and collection centre LIS in India. Manage multi-branch labs, satellite collection centres, outsourcing, tiered rate lists, and prepaid partner wallets with deduct-and-print control.',
     keywords: [
-        'b2b franchise pathology software',
-        'collection center LIS',
+        'B2B pathology lab management software',
+        'collection centre management software',
+        'pathology collection centre software',
+        'multi branch pathology software',
+        'pathology outsourcing management software',
+        'pathology referral management software',
         'prepaid partner wallet lab software',
-        'hub and spoke diagnostic network',
-        'lab collection center management',
         'b2b rate list pathology',
-        'deduct and print pathology software',
     ],
     alternates: {
         canonical: 'https://onepathlab.com/b2b-franchise',
@@ -111,9 +112,9 @@ export default function B2bFranchisePage() {
             <Navbar />
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
                 <PageHero
-                    eyebrow="Hub & spoke franchise network"
-                    title="Scale collection centers with prepaid partner wallets"
-                    subtitle="Run 5 to 500+ satellite collection centers without overdue credit follow-ups. Deduct-and-print wallet gating ensures wholesale test fees clear before reports print."
+                    eyebrow="Hub & spoke B2B collection centre network"
+                    title="B2B pathology lab & collection centre management software"
+                    subtitle="Run 5 to 500+ satellite collection centres and franchise branches without overdue receivables. Prepaid deduct-and-print wallets, custom B2B rate lists, and outsourced batch tracking built in."
                     actions={
                         <>
                             <Link href="/trial" className="btn-primary">

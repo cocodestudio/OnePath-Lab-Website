@@ -1,25 +1,25 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Best LIS Software in India | Pathology Lab Management System - OnePath Lab',
+  title: 'Best LIS & LIMS Software in India | Pathology Laboratory Management System - OnePath Lab',
   description:
-    'OnePath Lab is India’s #1 AI-powered Laboratory Information System (LIS) for clinical pathology labs, diagnostic centers, and hospital chains. Features automated bi-directional analyzer interfacing (ASTM/HL7), smart barcode tracking, WhatsApp report delivery, NABL ISO 15189 compliance, and instant billing.',
+    'OnePath Lab is India’s cloud Laboratory Information System (LIS/LIMS) for clinical pathology labs, diagnostic centres, and hospital chains. Features bi-directional analyzer interfacing (ASTM/HL7), barcode sample tracking, WhatsApp report delivery, NABL ISO 15189 audit trails, and lab billing.',
   keywords: [
     'LIS software',
     'LIS software India',
-    'best LIS software',
+    'LIMS software India',
+    'best LIS software in India',
+    'best pathology lab software in India',
     'laboratory information system',
-    'laboratory information management system',
-    'pathology lab software',
-    'pathology management software',
-    'pathology reporting software',
-    'clinical lab software',
-    'diagnostic lab software',
-    'NABL compliant lab software',
+    'diagnostic centre software',
+    'pathology laboratory software',
+    'pathology report generation software',
+    'clinical laboratory software',
+    'NABL compliant LIS software India',
     'ASTM HL7 analyzer interfacing',
-    'blood test reporting software',
+    'blood test lab software',
     'pathology billing software',
-    'OnePath Lab LIS',
+    'laboratory dashboard and analytics software',
   ],
   alternates: {
     canonical: 'https://onepathlab.com/lis-software',
@@ -57,32 +57,43 @@ export default function LisSoftwareLayout({
 }) {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'OnePath Lab LIS',
-    operatingSystem: 'Cloud, Web, Windows, macOS, Linux, Android, iOS',
-    applicationCategory: 'HealthApplication, BusinessApplication',
-    softwareVersion: '3.4.0',
-    description:
-      'India’s #1 AI-powered Laboratory Information System (LIS) for diagnostic pathology labs, phlebotomy centers, and hospital networks.',
-    url: 'https://onepathlab.com/lis-software',
-    offers: {
-      '@type': 'Offer',
-      price: '3999',
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '412',
-      bestRating: '5',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'OnePath Lab Technologies',
-      url: 'https://onepathlab.com',
-      logo: 'https://onepathlab.com/logo.png',
-    },
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://onepathlab.com' },
+          { '@type': 'ListItem', position: 2, name: 'LIS Software India', item: 'https://onepathlab.com/lis-software' },
+        ],
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'OnePath Lab LIS',
+        operatingSystem: 'Cloud, Web, Windows, macOS, Linux, Android, iOS',
+        applicationCategory: 'HealthApplication, BusinessApplication',
+        softwareVersion: '3.4.0',
+        description:
+          'Cloud Laboratory Information System (LIS/LIMS) for Indian diagnostic pathology labs, collection centres, and hospital networks.',
+        url: 'https://onepathlab.com/lis-software',
+        offers: {
+          '@type': 'Offer',
+          price: '3999',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+        },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.9',
+          reviewCount: '412',
+          bestRating: '5',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'OnePath Lab Technologies',
+          url: 'https://onepathlab.com',
+          logo: 'https://onepathlab.com/logo.png',
+        },
+      },
+    ],
   }
 
   return (

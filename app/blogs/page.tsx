@@ -2,10 +2,18 @@ import type { Metadata } from 'next'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import BlogsClient from './BlogsClient'
+import LabProblemGuides from '../components/LabProblemGuides'
 
 export const metadata: Metadata = {
-    title: 'Pathology & Clinical Laboratory Insights Blog | OnePath Lab',
-    description: 'Expert clinical articles, analyzer interfacing tutorials, NABL ISO 15189 accreditation checklists, and diagnostic laboratory management strategies.',
+    title: 'Pathology Lab Guides, Problem Playbooks & LIS Insights Blog | OnePath Lab',
+    description: 'Clinical articles, pathology software guides for small labs, analyzer interfacing tutorials, NABL ISO 15189 checklists, barcode sample tracking, and diagnostic lab management strategies.',
+    keywords: [
+        'pathology lab software guides',
+        'pathology software for small lab',
+        'NABL laboratory software checklist',
+        'LIS analyzer integration guide',
+        'pathology lab ka software',
+    ],
     alternates: {
         canonical: 'https://onepathlab.com/blogs',
     },
@@ -30,6 +38,7 @@ export default function BlogsPage() {
             <Navbar />
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
                 <BlogsClient />
+                <LabProblemGuides />
             </main>
             <Footer />
         </>

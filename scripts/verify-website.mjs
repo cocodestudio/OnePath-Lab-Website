@@ -127,12 +127,22 @@ test('all App Router pages include accessible main-content landmark', () => {
     'app/privacy-policy/page.tsx',
     'app/terms/page.tsx',
     'app/trial/page.tsx',
+    'app/small-lab-software/page.tsx',
+    'app/barcode-sample-tracking/page.tsx',
+    'app/lab-billing-referral/page.tsx',
+    'app/nabl-qc-compliance/page.tsx',
+    'app/multi-branch-hospital-lis/page.tsx',
+    'app/pathology-lab-ka-software/page.tsx',
   ]
+
+  const seoTemplate = fs.readFileSync(path.join(ROOT, 'app/components/SeoLandingTemplate.tsx'), 'utf8')
+  const templateHasMain = seoTemplate.includes('id="main-content"')
 
   for (const rel of routes) {
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    const hasMain = content.includes('id="main-content"') || (content.includes('SeoLandingTemplate') && templateHasMain)
     assert.ok(
-      content.includes('id="main-content"'),
+      hasMain,
       `${rel} must define id="main-content" on its primary landmark`
     )
   }
@@ -189,6 +199,35 @@ test('critical SEO files remain present and populated', () => {
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8')
     assert.ok(content.trim().length > 0, `${rel} must remain non-empty`)
   }
+
+  const sitemap = fs.readFileSync(path.join(ROOT, 'app/sitemap.ts'), 'utf8')
+  const seoSlugs = [
+    '/small-lab-software',
+    '/barcode-sample-tracking',
+    '/lab-billing-referral',
+    '/nabl-qc-compliance',
+    '/multi-branch-hospital-lis',
+    '/pathology-lab-ka-software',
+  ]
+  for (const slug of seoSlugs) {
+    assert.ok(sitemap.includes(slug), `sitemap.ts must include ${slug}`)
+  }
+
+  const seoPages = loadTsModule('data/seo-landing-pages.ts')
+  for (const key of seoSlugs.map((s) => s.slice(1))) {
+    const cfg = seoPages.seoLandingPages[key]
+    assert.ok(cfg, `Missing SEO landing page config for ${key}`)
+    assert.ok(cfg.metaTitle.length >= 30, `${key} metaTitle too short`)
+    assert.ok(cfg.metaDescription.length >= 80, `${key} metaDescription too short`)
+    assert.ok(Array.isArray(cfg.faqs) && cfg.faqs.length >= 3, `${key} must define at least 3 FAQs`)
+  }
+})
+
+test('privacy policy does not contain removed Google AdSense advertising clause', () => {
+  const privacy = fs.readFileSync(path.join(ROOT, 'app/privacy-policy/page.tsx'), 'utf8')
+  assert.ok(!/AdSense/i.test(privacy), 'privacy-policy/page.tsx must not reference AdSense')
+  assert.ok(!/Advertising, cookies/i.test(privacy), 'privacy-policy/page.tsx must not include Advertising section')
+  assert.ok(privacy.includes('Statutory compliance with DPDP Act'), 'Other privacy policy sections must remain intact')
 })
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed`)

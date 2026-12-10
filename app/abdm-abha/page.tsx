@@ -6,17 +6,17 @@ import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../component
 import { ArrowRight, HeartPulse, Database, Zap } from 'lucide-react'
 
 export const metadata: Metadata = {
-    title: 'Govt. ABDM & ABHA M1 Certified LIS | Earn DHIS Cash Incentives | OnePath Lab',
-    description: 'Official ABDM Milestone 1 (M1) certified cloud LIS for Indian pathology laboratories. Generate ABHA IDs via Aadhaar/Mobile OTP, push diagnostic reports to National Health Locker, and claim Govt DHIS cash incentives up to ₹500/day.',
+    title: 'ABDM Compliant Laboratory Software India & ABHA Integrated LIS | OnePath Lab',
+    description: 'Diagnostic lab software with ABDM integration and ABHA M1 certification in India. Generate ABHA IDs via Aadhaar/Mobile OTP, sync FHIR diagnostic records to National Health Locker, and claim Govt DHIS cash incentives.',
     keywords: [
+        'diagnostic lab software with ABDM integration',
+        'LIS software with ABHA integration',
+        'ABDM compliant laboratory software India',
+        'ABDM integrated pathology laboratory software',
         'abdm certified lis',
         'abha integration pathology',
-        'ayushman bharat digital mission LIS',
         'dhis cash incentive diagnostic lab',
-        'national health locker lab report',
-        'abdm milestone 1 LIMS',
         'HFR registered laboratory software',
-        'nabl abdm pathology',
     ],
     alternates: {
         canonical: 'https://onepathlab.com/abdm-abha',
@@ -113,8 +113,8 @@ export default function AbdmAbhaPage() {
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
                 <PageHero
                     eyebrow="NHA Milestone 1 (M1) & HFR certified"
-                    title="Govt. ABDM M1 certified LIS with DHIS incentive tracking"
-                    subtitle="Generate patient ABHA IDs in seconds, link verified FHIR reports to the National Health Locker, and track Government DHIS payouts directly inside OnePath."
+                    title="ABDM compliant laboratory software & ABHA integrated LIS"
+                    subtitle="Generate patient ABHA IDs in seconds, push verified HL7 FHIR reports to the National Health Locker, and track Government DHIS payouts directly inside OnePath."
                     actions={
                         <>
                             <Link href="/trial" className="btn-primary">
