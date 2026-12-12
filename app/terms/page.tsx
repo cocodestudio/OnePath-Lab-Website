@@ -69,6 +69,14 @@ const sections = [
             { head: 'Health data confidentiality', body: 'Clinical test values, patient reports, and protected health information are strictly isolated and never accessible to advertising networks.' },
         ],
     },
+    {
+        icon: <FileText size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: '8. Governing law & dispute resolution',
+        content: [
+            { head: 'Applicable law', body: 'These Terms and Conditions are governed by and construed in accordance with the laws of India, including the Information Technology Act, 2000 and the DPDP Act, 2023.' },
+            { head: 'Jurisdiction', body: 'Subject to amicable resolution via our support and grievance desk, disputes shall be subject to the exclusive jurisdiction of the competent courts in Ludhiana, Punjab.' },
+        ],
+    },
 ]
 
 export default function TermsAndConditions() {

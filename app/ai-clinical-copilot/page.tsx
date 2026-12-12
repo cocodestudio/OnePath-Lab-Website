@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../components/PagePrimitives'
-import { ArrowRight, Activity, ShieldAlert, TrendingUp, AlertTriangle, FileText, Cpu } from 'lucide-react'
+import { ArrowRight, Activity, ShieldAlert, TrendingUp, AlertTriangle, FileText, Cpu, CheckCircle2, SlidersHorizontal } from 'lucide-react'
 
 export const metadata: Metadata = {
     title: 'Dual AI Clinical Copilot for Pathology | OnePath Lab',
@@ -89,6 +89,16 @@ const pillars = [
         title: 'Derived clinical ratio formulas',
         desc: 'Computes eGFR (CKD-EPI), De Ritis ratio (AST/ALT), Albumin-to-Globulin ratio, and Friedewald LDL automatically without manual math.',
     },
+    {
+        icon: <CheckCircle2 size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Reflex & confirmatory test prompts',
+        desc: 'Flags follow-up panels—such as elevated TSH prompting Free T4 or positive screens needing confirmatory titers—before sign-off.',
+    },
+    {
+        icon: <SlidersHorizontal size={18} strokeWidth={1.5} aria-hidden="true" />,
+        title: 'Unit & physiological sanity checks',
+        desc: 'Verifies analyzer unit conversions (mg/dL vs mmol/L) and biological plausibility bounds so stray decimal shifts never reach patients.',
+    },
 ]
 
 export default function AiClinicalCopilotPage() {
@@ -152,7 +162,7 @@ export default function AiClinicalCopilotPage() {
                     <div className="site-container">
                         <SectionHeader
                             eyebrow="Clinical guardrails"
-                            title="Six automated checks before pathologist sign-off"
+                            title="Eight automated checks before pathologist sign-off"
                         />
 
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 16 }}>

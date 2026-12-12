@@ -3,11 +3,11 @@ import Link from 'next/link'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { PageHero, SectionHeader, FaqSection, BottomCtaBand } from '../components/PagePrimitives'
-import { Check, ArrowRight, Mail, Phone } from 'lucide-react'
+import { Check, ArrowRight, Phone } from 'lucide-react'
 
 export const metadata: Metadata = {
     title: 'Pathology Lab Software Price in India | OnePath Lab',
-    description: 'Transparent pathology lab software pricing in India: ₹3,999/6 mo or ₹5,999/year (₹499/mo). Zero setup fee, analyzer sync & 7-day free trial.',
+    description: 'Transparent pathology lab software pricing in India: ₹17,099/6 mo, ₹29,000/year, or custom white-label LIS. Zero setup fee & 7-day free trial.',
     keywords: [
         'pathology lab software price',
         'pathology software price in India',
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
         'LIS software price in India',
         'LIMS software price in India',
         'diagnostic centre software price',
-        'pathology software monthly pricing',
+        'white label pathology software India',
+        'custom pathology lab software',
         'pathology software annual price',
-        'pathology software under 500 rupees',
         'pathology software with no setup fee',
         'affordable pathology software India',
         'laboratory software subscription plans',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     },
     openGraph: {
         title: 'OnePath Lab LIS Pricing | Transparent Pathology Software Plans',
-        description: 'No per-test fees, no expensive server AMC. Explore our 6-Month, 1-Year, and Custom Multi-Year Enterprise Organization plans.',
+        description: 'No per-test fees, no expensive server AMC. Explore our 6-Month (₹17,099), 1-Year (₹29,000), and Custom White-Label Software plans.',
         url: 'https://onepathlab.com/pricing',
         siteName: 'OnePath Lab LIS',
         locale: 'en_IN',
@@ -36,14 +36,22 @@ export const metadata: Metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'OnePath Lab LIS Pricing & Plans',
-        description: 'Cloud LIS starting at ₹3,999 for 6 months. Machine interfacing, WhatsApp reports, and ABDM M1 certification included.',
+        description: 'Cloud LIS starting at ₹17,099 for 6 months or ₹29,000/year, plus Custom White-Label Software built for your lab brand.',
     },
 }
 
 const pricingFaqs = [
     {
         q: 'What is the pathology lab software price in India with OnePath Lab?',
-        a: 'OnePath offers two standard subscription plans with zero setup fees: 6-Month Growth at ₹3,999 total (₹666/month) and 1-Year Pro at ₹5,999 total (₹499/month effective, under ₹500/month). Multi-branch hospital chains can request custom multi-year enterprise pricing.',
+        a: 'OnePath offers two standard all-inclusive plans with zero setup fees: 6-Month Growth at ₹17,099 total and 1-Year Pro at ₹29,000 total (saving ₹5,198 compared to half-yearly billing). For labs and chains wanting their own brand identity and tailored workflows, we also build Custom White-Label Software.',
+    },
+    {
+        q: 'What is the difference between the 6-Month and 1-Year plans?',
+        a: 'Both the 6-Month (₹17,099) and 1-Year (₹29,000) plans include our complete Cloud LIS feature set — unlimited patients, 200+ analyzer interfacing, ABDM M1, Dual AI copilot, WhatsApp PDF reports, and B2B franchise wallets. The 1-Year plan gives you annual continuity and saves ₹5,198 over two 6-month renewals.',
+    },
+    {
+        q: 'What is included in the Custom Software (White-Label) plan?',
+        a: 'Under Custom Software, we develop and deploy the platform tailored to your requirements — complete white-labelling with your own logo, brand name, and custom domain, bespoke diagnostic workflows, custom HIS/ERP/API integrations, and dedicated cloud or on-premise hosting.',
     },
     {
         q: 'Are there any hidden costs, setup fees, or per-test royalties?',
@@ -54,60 +62,37 @@ const pricingFaqs = [
         a: 'No. Bi-directional machine interfacing for hematology, biochemistry, and immunoassay analyzers is included in every plan with remote configuration at zero setup fee.',
     },
     {
-        q: 'What happens when included WhatsApp report credits finish?',
-        a: 'You can top up WhatsApp credits directly inside your dashboard at ₹0.25 per message without interrupting patient report delivery.',
-    },
-    {
-        q: 'How does the Enterprise Organization plan work for multi-year contracts?',
-        a: 'Diagnostic chains and hospital networks seeking 2-year, 3-year, or 5-year agreements receive volume pricing, dedicated account managers, and custom HIS/EHR API integrations. Call or email our enterprise desk for a tailored agreement.',
-    },
-    {
-        q: 'Can we upgrade from the 6-Month plan to the 1-Year or Enterprise plan later?',
-        a: 'Yes. You can switch plans anytime from account settings, and the pro-rated remaining balance applies toward your upgrade.',
+        q: 'Can we upgrade from the 6-Month plan to the 1-Year or Custom Software plan later?',
+        a: 'Yes. You can switch plans anytime from account settings or request a custom white-label migration, and your remaining subscription balance is adjusted pro-rata.',
     },
 ]
 
 const comparisonRows: Array<{ cat?: string; f?: string; p6?: string; p1?: string; pe?: string }> = [
     { cat: 'Capacity & infrastructure' },
-    { f: 'Daily patient registrations', p6: 'Unlimited', p1: 'Unlimited', pe: 'Unlimited' },
-    { f: 'Diagnostic report generation', p6: 'Unlimited', p1: 'Unlimited', pe: 'Unlimited' },
-    { f: 'Concurrent staff logins', p6: 'Unlimited', p1: 'Unlimited', pe: 'Unlimited' },
-    { f: 'Multi-branch hub & spoke server', p6: 'Up to 3 centers', p1: 'Unlimited centers', pe: 'Unlimited + multi-city' },
-    { f: 'Automated cloud backups', p6: 'Daily snapshots', p1: 'Hourly + daily snapshots', pe: 'Continuous replication' },
+    { f: 'Daily patient registrations & reports', p6: 'Unlimited', p1: 'Unlimited', pe: 'Unlimited (Dedicated infra)' },
+    { f: 'Concurrent staff & pathologist logins', p6: 'Unlimited', p1: 'Unlimited', pe: 'Unlimited + custom RBAC' },
+    { f: 'Multi-branch & B2B franchise network', p6: 'Unlimited centers', p1: 'Unlimited centers', pe: 'Unlimited + multi-city custom rules' },
+    { f: 'Cloud hosting & automated backups', p6: 'AWS Mumbai + daily backups', p1: 'AWS Mumbai + hourly & daily', pe: 'Dedicated private cloud / on-prem' },
 
-    { cat: 'Analyzer interfacing & hardware' },
-    { f: 'Bi-directional machine bridge (200+ analyzers)', p6: 'Included (ASTM / HL7)', p1: 'Included (ASTM / HL7)', pe: 'Custom protocols & local nodes' },
-    { f: 'Barcode tube accessioning', p6: 'Yes (EDTA, serum, etc.)', p1: 'Yes', pe: 'Yes + high-speed batching' },
-    { f: 'Zero-typing result injection', p6: 'Yes', p1: 'Yes', pe: 'Yes' },
+    { cat: 'Branding & white-label customization' },
+    { f: 'Your own logo, brand name & custom domain', p6: 'Report letterhead & QR', p1: 'Report letterhead & QR', pe: '100% White-label software & portals' },
+    { f: 'Custom feature & workflow development', p6: 'Standard LIS suite', p1: 'Standard LIS suite', pe: 'Built to your exact lab requirements' },
+    { f: 'Custom HIS / EHR / ERP / Tally APIs', p6: 'Standard webhooks', p1: 'Standard webhooks', pe: 'Bespoke bi-directional integrations' },
 
-    { cat: 'Front-desk & reagent inventory' },
-    { f: 'Front-desk receptionist portal', p6: 'Yes (edit locks active)', p1: 'Yes (multi-counter queues)', pe: 'Enterprise front-office' },
-    { f: 'Reagent stock & expiry alerts', p6: 'Batch & expiry tracking', p1: '2–8°C cold-chain & alerts', pe: 'Multi-warehouse purchase orders' },
+    { cat: 'Analyzer interfacing & lab operations' },
+    { f: 'Bi-directional machine sync (200+ analyzers)', p6: 'Included (ASTM / HL7)', p1: 'Included (ASTM / HL7)', pe: 'Custom protocols & local bridge nodes' },
+    { f: 'Barcode tube accessioning & queue', p6: 'Included', p1: 'Included', pe: 'Included + high-speed batching' },
+    { f: 'Front-desk portal & reagent stock alerts', p6: 'Included (2–8°C & expiry)', p1: 'Included (2–8°C & expiry)', pe: 'Multi-warehouse PO & custom alerts' },
 
-    { cat: 'ABDM (Govt. of India) & ABHA' },
-    { f: 'ABDM Milestone 1 (M1) certified', p6: 'Yes', p1: 'Yes', pe: 'Yes' },
-    { f: 'Instant ABHA ID creation (Aadhaar / mobile)', p6: 'Yes', p1: 'Yes', pe: 'Yes' },
-    { f: 'National Health Locker (PHR) sync', p6: 'Yes', p1: 'Yes', pe: 'Yes' },
-    { f: 'Govt. DHIS cash incentive reports', p6: 'Standard', p1: 'Real-time tracking', pe: 'Automated treasury exports' },
+    { cat: 'ABDM, AI copilot & patient reporting' },
+    { f: 'Govt. ABDM M1, ABHA ID & DHIS incentives', p6: 'Included', p1: 'Included', pe: 'Included + treasury exports' },
+    { f: 'Dual AI clinical copilot & delta checks', p6: 'Included + panic alerts', p1: 'Included + panic alerts', pe: 'Custom clinical rules & AI models' },
+    { f: 'WhatsApp PDF reports & verification QR', p6: 'Included + digital sign', p1: 'Included + digital sign', pe: 'Own WhatsApp Green Tick sender ID' },
 
-    { cat: 'AI clinical copilot & safety' },
-    { f: 'AI out-of-range clinical impression', p6: 'Standard', p1: 'Dual Gemini + Groq AI', pe: 'Custom clinical rules' },
-    { f: 'Historical delta checks', p6: 'Not included', p1: 'Yes (auto-flagged)', pe: 'Multi-facility history' },
-    { f: 'Critical panic value alerts', p6: 'Not included', p1: 'Yes (instant alert)', pe: 'SMS, WhatsApp & audio alarm' },
-
-    { cat: 'Patient experience & reporting' },
-    { f: 'WhatsApp Business API credits', p6: '1,500 credits', p1: '3,500 credits', pe: 'Custom volume + sender ID' },
-    { f: 'Dynamic authenticity verification QR', p6: 'Yes', p1: 'Yes', pe: 'Yes' },
-    { f: 'Digital pathologist signatures', p6: 'Yes', p1: 'Yes', pe: 'Multi-tier sign-off matrix' },
-
-    { cat: 'B2B franchise & billing' },
-    { f: 'Prepaid partner wallet (deduct-and-print)', p6: 'Up to 3 centers', p1: 'Unlimited centers', pe: 'Unlimited + credit lines' },
-    { f: 'Multi-tier referral commissions', p6: 'Yes', p1: 'Yes', pe: 'Yes + automated payout sync' },
-    { f: 'Financial MIS & GST billing', p6: 'Yes', p1: 'Yes', pe: 'Yes + ERP export' },
-
-    { cat: 'Support & onboarding' },
-    { f: 'Free historical data migration', p6: 'Within 48 hrs', p1: 'Priority (within 24 hrs)', pe: 'Dedicated engineer on-call' },
-    { f: 'Support response SLA', p6: 'Within 2 hours', p1: '< 15 min priority', pe: 'Dedicated manager (< 10 min)' },
+    { cat: 'Billing, support & onboarding' },
+    { f: 'GST billing, referrals & prepaid wallets', p6: 'Included', p1: 'Included', pe: 'Custom payout & ERP accounting' },
+    { f: 'Historical data migration & training', p6: 'Free remote onboarding', p1: 'Priority migration & training', pe: 'On-site / dedicated engineer team' },
+    { f: 'Support response SLA', p6: 'Priority WhatsApp & phone', p1: 'Priority 15-min SLA', pe: 'Dedicated account manager (< 10 min)' },
 ]
 
 export default function PricingPage() {
@@ -130,7 +115,7 @@ export default function PricingPage() {
                     {
                         '@type': 'Offer',
                         name: '6-Month Growth Plan',
-                        price: '3999',
+                        price: '17099',
                         priceCurrency: 'INR',
                         priceValidUntil: '2027-12-31',
                         availability: 'https://schema.org/InStock',
@@ -139,7 +124,7 @@ export default function PricingPage() {
                     {
                         '@type': 'Offer',
                         name: '1-Year Pro Plan',
-                        price: '5999',
+                        price: '29000',
                         priceCurrency: 'INR',
                         priceValidUntil: '2027-12-31',
                         availability: 'https://schema.org/InStock',
@@ -165,9 +150,9 @@ export default function PricingPage() {
             <main id="main-content" tabIndex={-1} style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
                 <PageHero
                     eyebrow="Predictable subscription pricing · Zero setup fees"
-                    title="Pathology lab software pricing in India, starting at ₹499/month"
-                    subtitle="Compare our 6-month (₹3,999), 1-year (₹5,999 — under ₹500/month), and Enterprise LIS plans. Zero setup fee, no per-patient royalties, and free 7-day trial."
-                    badges={['Unlimited patients & tests', '200+ analyzers included', 'ABDM M1 certified', 'No setup fee']}
+                    title="Pathology lab software pricing built for every diagnostic lab"
+                    subtitle="Compare our 6-month (₹17,099), 1-year (₹29,000), and Custom White-Label Software plans. Zero setup fee, no per-patient royalties, and a free 7-day trial."
+                    badges={['Unlimited patients & tests', '200+ analyzers included', 'ABDM M1 certified', 'White-label option']}
                 />
 
                 {/* Plans Grid with Aligned Price Baselines */}
@@ -178,37 +163,37 @@ export default function PricingPage() {
                             <article className="plan-panel">
                                 <div className="plan-header">
                                     <div className="plan-meta-row">
-                                        <span className="plan-tier-tag">Starter lab</span>
+                                        <span className="plan-tier-tag">Half-yearly plan</span>
                                     </div>
                                     <h2 className="plan-name">6-Month Growth</h2>
                                     <p className="plan-summary">
-                                        For new diagnostic labs and solo pathologists moving off paper or desktop installs.
+                                        Complete Cloud LIS suite for diagnostic labs seeking flexible 6-month billing with zero setup fees.
                                     </p>
                                 </div>
 
                                 <div className="plan-price-block">
                                     <div className="plan-price-row">
-                                        <span className="plan-price tabular-nums">₹3,999</span>
+                                        <span className="plan-price tabular-nums">₹17,099</span>
                                         <span className="plan-period">for 6 months</span>
                                     </div>
                                     <div className="plan-effective tabular-nums">
-                                        ₹666 / month equivalent · All core modules included
+                                        ₹2,850 / month equivalent · Full LIS suite included
                                     </div>
                                 </div>
 
                                 <ul className="plan-features">
                                     {[
-                                        'Unlimited patients & pathology reports',
-                                        '200+ machine interfacing (Sysmex, Mindray, Erba)',
-                                        '1,500 WhatsApp reports with verification QR',
-                                        'Govt. ABDM / ABHA M1 integration',
-                                        'B2B franchise portal (up to 3 collection centers)',
-                                        'AI out-of-range clinical detection',
-                                        'Daily cash, UPI & patient dues reconciliation',
-                                        'GST billing & tax invoice generation',
-                                        'Front-desk receptionist portal & barcode queue',
-                                        'Reagent inventory & expiry alerts',
-                                        'WhatsApp & phone support',
+                                        'Unlimited patient registrations & diagnostic reports',
+                                        'Bi-directional interfacing for 200+ lab analyzers (ASTM / HL7)',
+                                        'Automated WhatsApp PDF report delivery with verification QR',
+                                        'Govt. ABDM / ABHA M1 & HFR integration with DHIS tracking',
+                                        'Dual AI clinical copilot with delta checks & panic alerts',
+                                        'Multi-branch & B2B franchise portal with prepaid wallets',
+                                        'Custom doctor digital signatures & branded letterheads',
+                                        'Front-desk reception queues, barcode tube tracking & edit locks',
+                                        'Reagent batch, 2–8°C cold-chain & expiry stock alerts',
+                                        'GST billing, daily cash/UPI reconciliation & referral payouts',
+                                        'Priority WhatsApp, phone & remote onboarding support',
                                     ].map((feat) => (
                                         <li key={feat} className="plan-feat-item">
                                             <Check size={16} strokeWidth={1.5} className="plan-check" aria-hidden="true" />
@@ -227,36 +212,38 @@ export default function PricingPage() {
                             <article className="plan-panel is-recommended">
                                 <div className="plan-header">
                                     <div className="plan-meta-row">
-                                        <span className="plan-tier-tag is-accent">Recommended · Complete suite</span>
+                                        <span className="plan-tier-tag is-accent">Recommended · Best annual value</span>
                                     </div>
                                     <h2 className="plan-name">1-Year Pro</h2>
                                     <p className="plan-summary">
-                                        For established diagnostic centers maximizing throughput, AI delta safety, and DHIS claims.
+                                        Full-year Cloud LIS access for established labs locking in annual savings and priority onboarding.
                                     </p>
                                 </div>
 
                                 <div className="plan-price-block">
                                     <div className="plan-price-row">
-                                        <span className="plan-price tabular-nums">₹5,999</span>
+                                        <span className="plan-price tabular-nums">₹29,000</span>
                                         <span className="plan-period">for 12 months</span>
                                     </div>
                                     <div className="plan-effective is-accent tabular-nums">
-                                        ₹499 / month equivalent · Save 38% vs half-yearly
+                                        ₹2,417 / month equivalent · Save ₹5,198 vs half-yearly
                                     </div>
                                 </div>
 
                                 <ul className="plan-features">
                                     {[
-                                        'Everything in 6-Month Growth, plus:',
-                                        '3,500 included WhatsApp reports',
-                                        'Dual AI copilot with delta checks & panic alerts',
-                                        'Unlimited B2B franchise centers & prepaid wallets',
-                                        'Full ABDM M1 + HFR sync for DHIS cash rewards',
-                                        'Custom doctor digital signatures & QR watermarks',
-                                        'Multi-counter front-desk reception terminals',
-                                        'Cold-chain (2–8°C) reagent stock logs',
-                                        'Priority cluster for rapid PDF rendering',
-                                        'Priority 15-minute support SLA',
+                                        'All core & advanced LIS capabilities unlocked for 12 months:',
+                                        'No caps on daily bookings, test panels, or concurrent staff logins',
+                                        'Zero-typing machine sync across hematology, biochem & immunoassay',
+                                        'Instant patient report dispatch on WhatsApp with tamper-proof QR',
+                                        'ABHA ID creation, National Health Locker (PHR) & DHIS claims',
+                                        'AI-assisted clinical impressions, historical trends & critical flags',
+                                        'Hub-and-spoke collection center network with deduct-and-print wallet',
+                                        'Digital pathologist sign-off, watermarks & multi-format PDF engine',
+                                        'Multi-counter reception desk, sample barcoding & full audit trails',
+                                        'Automated reagent consumption logs & cold-chain expiry tracking',
+                                        'Tax-ready GST invoicing, doctor commission ledger & MIS reports',
+                                        'Priority 15-minute SLA & fast historical data migration',
                                     ].map((feat, i) => (
                                         <li key={feat} className={`plan-feat-item ${i === 0 ? 'is-lead' : ''}`}>
                                             <Check size={16} strokeWidth={1.75} className="plan-check is-accent" aria-hidden="true" />
@@ -271,15 +258,15 @@ export default function PricingPage() {
                                 </Link>
                             </article>
 
-                            {/* Plan 3: Enterprise */}
+                            {/* Plan 3: Custom Software (White-Label) */}
                             <article className="plan-panel">
                                 <div className="plan-header">
                                     <div className="plan-meta-row">
-                                        <span className="plan-tier-tag">Multi-year &amp; hospital chains</span>
+                                        <span className="plan-tier-tag">White-label &amp; custom built</span>
                                     </div>
-                                    <h2 className="plan-name">Enterprise Organization</h2>
+                                    <h2 className="plan-name">Custom Software</h2>
                                     <p className="plan-summary">
-                                        For diagnostic chains and hospital networks requiring 2- to 5-year locked pricing.
+                                        Tailored pathology &amp; diagnostic software developed around your brand identity, logo, and custom workflows.
                                     </p>
                                 </div>
 
@@ -288,22 +275,22 @@ export default function PricingPage() {
                                         <span className="plan-price">Custom quote</span>
                                     </div>
                                     <div className="plan-effective">
-                                        Volume licensing for 2- to 5-year agreements
+                                        100% white-labeled with your logo, name &amp; custom modules
                                     </div>
                                 </div>
 
                                 <ul className="plan-features">
                                     {[
-                                        'Unlimited hub & spoke collection center network',
-                                        'Dedicated local analyzer middleware nodes',
-                                        'Custom HIS / EHR / HL7 / FHIR API integration',
-                                        'Dedicated WhatsApp API sender ID (Green Tick support)',
-                                        'Multi-branch consolidated financial MIS',
-                                        'Multi-tier pathologist authorization matrix',
-                                        'Custom letterhead layouts & white-label portals',
-                                        'Dedicated account manager (< 10 min critical SLA)',
-                                        'On-site or structured remote staff training',
-                                        'Priority custom engineering requests',
+                                        'Complete white-labelling with your brand name, logo & custom domain',
+                                        'Branded doctor, B2B partner & patient report download portals',
+                                        'Custom feature development & tailored diagnostic workflows',
+                                        'Private cloud or on-premise server deployment with full ownership',
+                                        'Custom HIS / EHR / Tally / HL7 / FHIR API integrations',
+                                        'Your own official WhatsApp Business API sender ID (Green Tick)',
+                                        'Bespoke report layouts, watermarks & multi-tier sign-off matrix',
+                                        'Unlimited multi-city branches, franchises & custom billing rules',
+                                        'Dedicated engineering team & account manager (< 10 min SLA)',
+                                        'On-site / remote staff training & priority roadmap requests',
                                     ].map((feat) => (
                                         <li key={feat} className="plan-feat-item">
                                             <Check size={16} strokeWidth={1.5} className="plan-check" aria-hidden="true" />
@@ -312,20 +299,10 @@ export default function PricingPage() {
                                     ))}
                                 </ul>
 
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                                    <a
-                                        href="mailto:support@onepathlab.com?subject=Enterprise%20Multi-Year%20Inquiry%20for%20OnePath%20LIS"
-                                        className="btn-primary"
-                                        style={{ width: '100%' }}
-                                    >
-                                        <Mail size={15} strokeWidth={1.5} aria-hidden="true" />
-                                        <span>Email enterprise sales</span>
-                                    </a>
-                                    <a href="tel:+919045757272" className="btn-secondary tabular-nums" style={{ width: '100%' }}>
-                                        <Phone size={15} strokeWidth={1.5} aria-hidden="true" />
-                                        <span>Call +91 9045757272</span>
-                                    </a>
-                                </div>
+                                <a href="tel:+919045757272" className="btn-secondary tabular-nums" style={{ width: '100%' }}>
+                                    <Phone size={15} strokeWidth={1.5} aria-hidden="true" />
+                                    <span>Call +91 9045757272</span>
+                                </a>
                             </article>
                         </div>
                     </div>
@@ -342,14 +319,14 @@ export default function PricingPage() {
                         <div className="table-scroll" role="region" aria-labelledby="pricing-matrix-caption" tabIndex={0}>
                             <table className="data-table" style={{ minWidth: 720 }}>
                                 <caption id="pricing-matrix-caption" className="visually-hidden">
-                                    Side-by-side comparison of 6-Month Growth, 1-Year Pro, and Enterprise plans
+                                    Side-by-side comparison of 6-Month Growth, 1-Year Pro, and Custom Software plans
                                 </caption>
                                 <thead>
                                     <tr>
                                         <th scope="col" style={{ width: '38%' }}>Capability</th>
-                                        <th scope="col" style={{ width: '20%' }}>6-Month (₹3,999)</th>
-                                        <th scope="col" style={{ width: '22%', color: 'var(--brand-navy)', fontWeight: 600 }}>1-Year Pro (₹5,999)</th>
-                                        <th scope="col" style={{ width: '20%' }}>Enterprise</th>
+                                        <th scope="col" style={{ width: '20%' }}>6-Month (₹17,099)</th>
+                                        <th scope="col" style={{ width: '22%', color: 'var(--brand-navy)', fontWeight: 600 }}>1-Year Pro (₹29,000)</th>
+                                        <th scope="col" style={{ width: '20%' }}>Custom Software</th>
                                     </tr>
                                 </thead>
                                 <tbody>

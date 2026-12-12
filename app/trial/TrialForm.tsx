@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import {
   Mail, Lock, User, Phone, Building2, Users, CheckCircle2, ArrowRight,
-  ShieldCheck, Activity, ChevronDown, Tag, AlertCircle, Check, Eye, EyeOff
+  ShieldCheck, Activity, ChevronDown, Tag, AlertCircle, Check, Eye, EyeOff, X
 } from 'lucide-react'
 import { useToast } from '../components/ui/toast'
 
@@ -31,6 +31,7 @@ export default function TrialForm() {
   const [hasReadTerms, setHasReadTerms] = useState(false)
   const [hasReadPrivacy, setHasReadPrivacy] = useState(false)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
+  const [showPolicyPopup, setShowPolicyPopup] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [isAutoApproved, setIsAutoApproved] = useState(false)
@@ -101,6 +102,17 @@ export default function TrialForm() {
     }
   }, [isOtpSent])
 
+  useEffect(() => {
+    if (!showPolicyPopup) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowPolicyPopup(false)
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [showPolicyPopup])
+
   const isPolicyUnlocked = hasReadTerms && hasReadPrivacy
 
   // Password validation rules matching backend AuthController.php
@@ -124,18 +136,12 @@ export default function TrialForm() {
 
   const handleAgreementAreaClick = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement
-    if (target.closest('a') || target.closest('input')) {
+    if (target.closest('a')) {
       return
     }
     if (!isPolicyUnlocked) {
       e.preventDefault()
-      if (!hasReadTerms && !hasReadPrivacy) {
-        toast.warning('Agreement Locked', 'Please review both Terms of Service and Privacy Policy to unlock the agreement checkbox.')
-      } else if (!hasReadTerms) {
-        toast.warning('Terms Required', 'Please review the Terms of Service to unlock the agreement checkbox.')
-      } else {
-        toast.warning('Privacy Policy Required', 'Please review the Privacy Policy to unlock the agreement checkbox.')
-      }
+      setShowPolicyPopup(true)
     }
   }
 
@@ -600,56 +606,6 @@ export default function TrialForm() {
                   </div>
                 </div>
 
-                {/* Plan Selection after 7-day trial */}
-                <fieldset className="trial-fieldset">
-                  <div className="trial-label-row" style={{ marginBottom: 10 }}>
-                    <legend className="trial-label" style={{ marginBottom: 0 }}>
-                      Plan after 7-day trial
-                    </legend>
-                    <span className="trial-plan-note">1st month free on activation</span>
-                  </div>
-
-                  <div className="trial-plan-grid">
-                    <button
-                      type="button"
-                      aria-pressed={selectedPlan === '6month'}
-                      disabled={isOtpSent || isSendingOtp}
-                      onClick={() => setSelectedPlan('6month')}
-                      className={`trial-plan-card ${selectedPlan === '6month' ? 'selected' : ''}`}
-                    >
-                      <div className="trial-plan-top">
-                        <span className="trial-plan-name">6 Months</span>
-                        {selectedPlan === '6month' && (
-                          <CheckCircle2 size={17} color="var(--brand-navy)" aria-hidden="true" />
-                        )}
-                      </div>
-                      <div className="trial-plan-price tabular-nums">
-                        ₹3,999 <span>total</span>
-                      </div>
-                      <p className="trial-plan-desc">6 months access, billed once. All core LIS modules included.</p>
-                    </button>
-
-                    <button
-                      type="button"
-                      aria-pressed={selectedPlan === '1year'}
-                      disabled={isOtpSent || isSendingOtp}
-                      onClick={() => setSelectedPlan('1year')}
-                      className={`trial-plan-card ${selectedPlan === '1year' ? 'selected' : ''}`}
-                    >
-                      <div className="trial-plan-top">
-                        <span className="trial-plan-name">1 Year · Recommended</span>
-                        {selectedPlan === '1year' && (
-                          <CheckCircle2 size={17} color="var(--brand-navy)" aria-hidden="true" />
-                        )}
-                      </div>
-                      <div className="trial-plan-price tabular-nums">
-                        ₹5,999 <span>total</span>
-                      </div>
-                      <p className="trial-plan-desc">Full year access, billed once. Includes AI delta checks &amp; multi-center support.</p>
-                    </button>
-                  </div>
-                </fieldset>
-
                 {/* Explicit DPDP Act Consent Checkbox with Read Tracking */}
                 <div
                   onClick={handleAgreementAreaClick}
@@ -686,15 +642,18 @@ export default function TrialForm() {
                     <input
                       id="trial-agreement"
                       type="checkbox"
-                      disabled={!isPolicyUnlocked}
+                      aria-disabled={!isPolicyUnlocked}
                       checked={agreedToTerms}
                       onChange={(e) => {
-                        if (isPolicyUnlocked) {
-                          setAgreedToTerms(e.target.checked)
-                          if (e.target.checked) {
-                            setError('')
-                            toast.success('Consent Accepted', 'DPDP Act Data Processing Agreement accepted.')
-                          }
+                        if (!isPolicyUnlocked) {
+                          e.preventDefault()
+                          setShowPolicyPopup(true)
+                          return
+                        }
+                        setAgreedToTerms(e.target.checked)
+                        if (e.target.checked) {
+                          setError('')
+                          toast.success('Consent Accepted', 'DPDP Act Data Processing Agreement accepted.')
                         }
                       }}
                       className="trial-checkbox"
@@ -1232,79 +1191,6 @@ export default function TrialForm() {
           margin: 2px 0 0;
         }
 
-        .trial-plan-note {
-          font-size: 0.75rem;
-          font-weight: 600;
-          color: var(--accent-ink);
-        }
-
-        .trial-plan-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px;
-        }
-
-        .trial-plan-card {
-          border: 1px solid var(--border-strong);
-          background: var(--bg-surface);
-          border-radius: 8px;
-          padding: 16px;
-          text-align: left;
-          cursor: pointer;
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          transition: border-color 140ms ease, background-color 140ms ease;
-        }
-
-        .trial-plan-card:hover:not(:disabled) {
-          border-color: var(--brand-navy);
-        }
-
-        .trial-plan-card.selected {
-          border: 2px solid var(--brand-navy);
-          background: #f4f7fb;
-          padding: 15px;
-        }
-
-        .trial-plan-card:disabled {
-          cursor: not-allowed;
-          opacity: 0.75;
-        }
-
-        .trial-plan-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 8px;
-        }
-
-        .trial-plan-name {
-          font-size: 0.8125rem;
-          font-weight: 600;
-          color: var(--text-primary);
-        }
-
-        .trial-plan-price {
-          font-size: 1.5rem;
-          font-weight: 600;
-          color: var(--brand-navy);
-          letter-spacing: -0.02em;
-        }
-
-        .trial-plan-price span {
-          font-size: 0.8125rem;
-          font-weight: 500;
-          color: var(--text-muted);
-        }
-
-        .trial-plan-desc {
-          margin: 0;
-          font-size: 0.8125rem;
-          color: var(--text-secondary);
-          line-height: 1.45;
-        }
-
         .trial-consent-box {
           padding: 14px 16px;
           border-radius: 8px;
@@ -1685,12 +1571,213 @@ export default function TrialForm() {
         }
 
         @media (max-width: 600px) {
-          .trial-grid-2,
-          .trial-plan-grid {
+          .trial-grid-2 {
             grid-template-columns: 1fr;
           }
         }
+
+        .trial-policy-backdrop {
+          position: fixed;
+          inset: 0;
+          z-index: 120;
+          background: rgba(11, 21, 34, 0.56);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+        }
+
+        .trial-policy-modal {
+          width: 100%;
+          max-width: 440px;
+          background: var(--bg-surface);
+          border: 1px solid var(--border-strong);
+          border-radius: 14px;
+          padding: 24px;
+          box-shadow: 0 20px 50px rgba(11, 21, 34, 0.22);
+        }
+
+        .trial-policy-modal-head {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 12px;
+          margin-bottom: 10px;
+        }
+
+        .trial-policy-modal-title {
+          margin: 0;
+          font-size: 1.0625rem;
+          font-weight: 600;
+          color: var(--text-primary);
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .trial-policy-modal-close {
+          background: transparent;
+          border: none;
+          padding: 4px;
+          color: var(--text-muted);
+          cursor: pointer;
+          border-radius: 6px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .trial-policy-modal-close:hover {
+          background: var(--bg-raised);
+          color: var(--text-primary);
+        }
+
+        .trial-policy-modal-desc {
+          margin: 0 0 16px;
+          font-size: 0.875rem;
+          line-height: 1.55;
+          color: var(--text-secondary);
+        }
+
+        .trial-policy-modal-list {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .trial-policy-modal-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 10px 12px;
+          border-radius: 8px;
+          border: 1px solid var(--border-hairline);
+          background: var(--bg-page);
+        }
+
+        .trial-policy-modal-name {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: var(--text-primary);
+        }
+
+        .trial-policy-modal-link {
+          font-size: 0.8125rem;
+          font-weight: 600;
+          color: var(--brand-navy);
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .trial-policy-modal-link:hover {
+          text-decoration: underline;
+        }
+
+        .trial-policy-modal-done {
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: var(--accent-ink);
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
       `}</style>
+
+      {showPolicyPopup && (
+        <div
+          className="trial-policy-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="trial-policy-modal-title"
+          onClick={() => setShowPolicyPopup(false)}
+        >
+          <div className="trial-policy-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="trial-policy-modal-head">
+              <h3 id="trial-policy-modal-title" className="trial-policy-modal-title">
+                <Lock size={17} color="var(--brand-navy)" aria-hidden="true" />
+                <span>Read Privacy Policy &amp; Terms first</span>
+              </h3>
+              <button
+                type="button"
+                aria-label="Close popup"
+                className="trial-policy-modal-close"
+                onClick={() => setShowPolicyPopup(false)}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+
+            <p className="trial-policy-modal-desc">
+              Before ticking &ldquo;I agree&rdquo;, please open and read both our Terms of Service and Privacy Policy. Once both are reviewed, the checkbox will unlock automatically.
+            </p>
+
+            <div className="trial-policy-modal-list">
+              <div className="trial-policy-modal-row">
+                <span className="trial-policy-modal-name">Terms of Service</span>
+                {hasReadTerms ? (
+                  <span className="trial-policy-modal-done">
+                    <CheckCircle2 size={14} aria-hidden="true" />
+                    Reviewed
+                  </span>
+                ) : (
+                  <Link
+                    href="/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      setHasReadTerms(true)
+                      if (hasReadPrivacy) {
+                        setShowPolicyPopup(false)
+                      }
+                    }}
+                    className="trial-policy-modal-link"
+                  >
+                    Read Terms <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+
+              <div className="trial-policy-modal-row">
+                <span className="trial-policy-modal-name">Privacy Policy</span>
+                {hasReadPrivacy ? (
+                  <span className="trial-policy-modal-done">
+                    <CheckCircle2 size={14} aria-hidden="true" />
+                    Reviewed
+                  </span>
+                ) : (
+                  <Link
+                    href="/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      setHasReadPrivacy(true)
+                      if (hasReadTerms) {
+                        setShowPolicyPopup(false)
+                      }
+                    }}
+                    className="trial-policy-modal-link"
+                  >
+                    Read Privacy Policy <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ width: '100%' }}
+              onClick={() => setShowPolicyPopup(false)}
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

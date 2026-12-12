@@ -264,6 +264,19 @@ test('privacy policy does not contain removed Google AdSense advertising clause'
   assert.ok(privacy.includes('Statutory compliance with DPDP Act'), 'Other privacy policy sections must remain intact')
 })
 
+test('pricing and trial pages reflect updated plans and policy popup', () => {
+  const pricing = fs.readFileSync(path.join(ROOT, 'app/pricing/page.tsx'), 'utf8')
+  assert.ok(pricing.includes('₹17,099'), 'pricing/page.tsx must show ₹17,099 for 6-month plan')
+  assert.ok(pricing.includes('₹29,000'), 'pricing/page.tsx must show ₹29,000 for 1-year plan')
+  assert.ok(pricing.includes('Custom Software'), 'pricing/page.tsx must include Custom Software plan')
+  assert.ok(/white-labell?ing/i.test(pricing), 'pricing/page.tsx must describe white-labelling in Custom Software')
+
+  const trialForm = fs.readFileSync(path.join(ROOT, 'app/trial/TrialForm.tsx'), 'utf8')
+  assert.ok(!trialForm.includes('1st month free on activation'), 'TrialForm must not show 1st month free on activation')
+  assert.ok(!trialForm.includes('Plan after 7-day trial'), 'TrialForm must not show pricing plan cards')
+  assert.ok(trialForm.includes('trial-policy-modal'), 'TrialForm must include policy reminder popup modal')
+})
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed`)
 if (failed > 0) {
   process.exit(1)

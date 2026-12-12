@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { PageHero, SectionHeader, BottomCtaBand } from '../components/PagePrimitives'
@@ -43,16 +44,17 @@ export const metadata: Metadata = {
 }
 
 const team = [
-    { name: 'Moh Abuzar', role: 'CEO & Co-founder', initials: 'MA', desc: '6+ years in software engineering, bringing reliable cloud infrastructure to regional diagnostic labs.' },
-    { name: 'Dr. Mohd Zaid', role: 'Lab Specialist & Pathologist', initials: 'MZ', desc: 'MSc Pathology. Guides clinical reporting structures, biological intervals, and NABL compliance workflows.' },
-    { name: 'Adeel Ahmad', role: 'Lead Architect', initials: 'AA', desc: '6+ years building high-volume cloud systems, HL7/ASTM bridges, and multi-tenant LIS pipelines.' },
-    { name: 'Dr. Muzammil', role: 'Head · Operations & Onboarding', initials: 'DM', desc: 'Trained and onboarded staff across 200+ laboratories with hands-on diagnostic workflow experience.' },
+    { name: 'Mr. Moh Abuzar', role: 'CEO & Co-founder', initials: 'MA', image: '/team/moh-abuzar.jpg', desc: '6+ years in software engineering, bringing reliable cloud infrastructure to regional diagnostic labs.' },
+    { name: 'Mr. Vishal M. Hingve', role: 'Medical Laboratory Technologist |  LIS Specialist', initials: 'MZ', image: '/team/dr-mohd-zaid.jpg', desc: 'MSc Pathology. Guides clinical reporting structures, biological intervals, and NABL compliance workflows.' },
+    { name: 'Mr. Adeel Ahmad', role: 'Lead Architect', initials: 'AA', image: '/team/adeel-ahmad.jpg', desc: '6+ years building high-volume cloud systems, HL7/ASTM bridges, and multi-tenant LIS pipelines.' },
+    { name: 'Dr. Muzammil', role: 'Head · Operations & Onboarding', initials: 'DM', image: '/team/dr-muzammil.jpg', desc: 'Trained and onboarded staff across 200+ laboratories with hands-on diagnostic workflow experience.' },
 ]
 
 const milestones = [
     { year: '2024', title: 'Founded in Ludhiana', desc: 'Started with a clear mandate: replace crash-prone local desktop software with a browser-based laboratory reporting platform.' },
     { year: '2025', title: '100+ labs & analyzer bridge', desc: 'Crossed 100 diagnostic labs and shipped our RS232/TCP-IP bi-directional machine interfacing agent.' },
     { year: '2026', title: 'Dual AI & ABDM M1 certification', desc: 'Launched dual clinical delta checks, Government ABDM/ABHA M1 integration, and automated Meta WhatsApp PDF delivery.' },
+    { year: 'Today', title: '200+ labs & NABL compliance suite', desc: 'Powering 100K+ monthly reports across India with multi-branch B2B wallets, ISO 15189 audit trails, and dedicated onboarding.' },
 ]
 
 const values = [
@@ -62,6 +64,8 @@ const values = [
     { icon: <Users size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Responsive support', desc: 'Labs cannot pause during morning specimen rush. Direct engineer onboarding and phone support keep centers running.' },
     { icon: <Heart size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Patient clarity', desc: 'Patients waiting on lab findings deserve clean, verifiable reports delivered without waiting in counter queues.' },
     { icon: <Check size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Accessible pricing', desc: 'Single-doctor clinics in Tier-3 towns receive the same analyzer interfacing and ABDM compliance as multi-branch chains.' },
+    { icon: <Server size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Zero-downtime reliability', desc: 'Multi-zone AWS Mumbai architecture and automated 4-hour backups keep morning collection rushes uninterrupted.' },
+    { icon: <Clock size={18} strokeWidth={1.5} aria-hidden="true" />, title: 'Continuous clinical updates', desc: 'New analyzer drivers, NABL report formats, and ABDM schema updates ship seamlessly with zero manual installs.' },
 ]
 
 export default function AboutUs() {
@@ -215,23 +219,19 @@ export default function AboutUs() {
 
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 16 }}>
                             {team.map((t) => (
-                                <div key={t.name} className="surface-card">
-                                    <div className="font-mono-meta" style={{
-                                        width: 44,
-                                        height: 44,
-                                        borderRadius: 10,
-                                        background: 'var(--brand-navy)',
-                                        color: '#ffffff',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        fontSize: 14,
-                                        fontWeight: 500,
-                                        marginBottom: 16,
-                                    }}>
-                                        {t.initials}
+                                <div key={t.name} className="surface-card team-card">
+                                    <div className="team-avatar-shell">
+                                        <div className="team-avatar-frame">
+                                            <Image
+                                                src={t.image}
+                                                alt={`${t.name} — ${t.role}`}
+                                                width={192}
+                                                height={192}
+                                                className="team-avatar-img"
+                                            />
+                                        </div>
                                     </div>
-                                    <div style={{ fontSize: 16, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 2 }}>{t.name}</div>
+                                    <div style={{ fontSize: 16.5, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 2 }}>{t.name}</div>
                                     <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--accent-ink)', marginBottom: 10 }}>{t.role}</div>
                                     <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{t.desc}</p>
                                 </div>
@@ -261,6 +261,38 @@ export default function AboutUs() {
                     display: grid;
                     grid-template-columns: repeat(2, minmax(0, 1fr));
                     gap: 16px;
+                }
+                .team-card {
+                    display: flex;
+                    flex-direction: column;
+                }
+                .team-avatar-shell {
+                    width: 104px;
+                    height: 104px;
+                    padding: 5px;
+                    border-radius: 50% 50% 50% 18px;
+                    background: linear-gradient(135deg, var(--brand-navy) 0%, var(--accent) 100%);
+                    box-shadow: 0 10px 24px rgba(15, 53, 87, 0.14);
+                    margin-bottom: 18px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .team-avatar-frame {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    overflow: hidden;
+                    background: var(--bg-surface);
+                    border: 2.5px solid #ffffff;
+                }
+                .team-avatar-img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center 15%;
+                    display: block;
+                    border-radius: 50%;
                 }
                 @media (max-width: 860px) {
                     .about-story-grid,

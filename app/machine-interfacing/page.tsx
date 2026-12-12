@@ -78,6 +78,14 @@ const supportedAnalyzers = [
         category: 'Electrolyte, coagulation & urine analyzers',
         brands: 'Cornley, Caretium, Stago Coagulation, Sysmex CA series, Erba ECL, Dirui Urine Analyzers, Urometer series, Medica EasyLyte',
     },
+    {
+        category: 'HbA1c, ESR & HPLC chromatography systems',
+        brands: 'Bio-Rad (D-10, Variant II), Tosoh (G8, G11), Arkray Adams HA-8180, Alifax (Roller 20, Test 1), SD Biosensor F200, Meril AutoQuant',
+    },
+    {
+        category: 'Blood gas (ABG), microbiology & POCT readers',
+        brands: 'Radiometer (ABL80, ABL800), bioMérieux (Vitek 2, BacT/ALERT, Mini Vidas), Abbott i-STAT, Boditech Ichroma II, Siemens RAPIDPoint',
+    },
 ]
 
 const protocolSteps = [
